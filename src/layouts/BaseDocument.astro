@@ -6,6 +6,9 @@
 
 import { ViewTransitions } from 'astro:transitions';
 import { getFaviconPath, withBase } from '../lib/routes';
+import dock from '../assets/desktop/dock.webp';
+import covers from '../assets/desktop/cover-flow.webp';
+import wallpaper from '../assets/desktop/leopard.webp';
 
 interface Props {
   title: string;
@@ -54,9 +57,31 @@ const fullTitle = `${title} | 怀旧数字博物馆`;
     <link rel="icon" type="image/x-icon" href={getFaviconPath()} />
 
     <ViewTransitions fallback="swap" />
-    <script is:inline>
+    <script is:inline define:vars={{ macImages: [dock.src, covers.src, wallpaper.src] }}>
+      // The saved skin is known before CSS can discover its background images.
+      function loadMacImages() {
+        for (const src of macImages) {
+          const image = new Image();
+          image.fetchPriority = 'high';
+          image.src = src;
+        }
+      }
       try {
         if (localStorage.getItem('crt_enabled') === 'true') document.documentElement.dataset.crt = 'on';
+        if (localStorage.getItem('museum-desktop-skin') === 'osx') {
+          loadMacImages();
+        } else if (!navigator.connection?.saveData) {
+          document.addEventListener('DOMContentLoaded', () => {
+            const choice = document.querySelector('[data-skin-choice="osx"]');
+            const prepare = () => {
+              choice.removeEventListener('pointerenter', prepare);
+              choice.removeEventListener('focus', prepare);
+              loadMacImages();
+            };
+            choice?.addEventListener('pointerenter', prepare);
+            choice?.addEventListener('focus', prepare);
+          }, { once: true });
+        }
       } catch {}
     </script>
   </head>
