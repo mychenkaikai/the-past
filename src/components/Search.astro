@@ -17,6 +17,8 @@ const previewPosts = import.meta.env.DEV ? (await getPublishedPosts()).map(({slu
 </div>
 
 <script>
+  import { cachedArticles } from '../lib/reader-cache';
+
   interface Hit { url: string; meta: { title: string; description?: string }; content?: string }
   type Result = { data: () => Promise<Hit> };
 
@@ -25,16 +27,20 @@ const previewPosts = import.meta.env.DEV ? (await getPublishedPosts()).map(({slu
     const status = box.querySelector('p')!;
     const list = box.querySelector('ol')!;
     const pageSize = 10;
+    let articles: (Hit & {text: string})[] | undefined;
     let pending = 0;
     let version = 0;
 
     async function find(query: string): Promise<Result[]> {
-      if (import.meta.env.DEV) {
-        const preview: (Hit & {text: string})[] = JSON.parse(box.dataset.preview!);
+      articles ??= import.meta.env.DEV ? JSON.parse(box.dataset.preview!) : cachedArticles();
+      if (articles) {
         const terms = query.toLowerCase().split(/\s+/);
-        return preview.filter(hit => terms.every(term => hit.text.includes(term)))
+        const titleMatch = (hit: Hit) => terms.every(term => hit.meta.title.toLowerCase().includes(term));
+        return articles.filter(hit => terms.every(term => hit.text.includes(term)))
+          .sort((a, b) => Number(titleMatch(b)) - Number(titleMatch(a)))
           .map(hit => ({ data: async () => hit }));
       }
+      // Use Pagefind when the reading bundle is missing, still loading, or disabled.
       const pagefind = await import(/* @vite-ignore */ box.dataset.bundle!);
       const { results }: { results: Result[] } = await pagefind.search(query);
       // A continuous Chinese phrase can be split into unrelated single-word hits.

@@ -12,6 +12,31 @@ interface CacheConfig {
   seed: Bundle;
 }
 
+let reader: Bundle | undefined;
+
+// Parse only on the first search. Template content is inert, so indexing
+// captions and paragraphs won't load images, embeds or their scripts.
+export function cachedArticles() {
+  if (!reader?.pages) return;
+  const template = document.createElement('template');
+  const articles = [];
+  for (const [path, page] of Object.entries(reader.pages)) {
+    if (!normalizePathname(path).startsWith('/posts/')) continue;
+    template.innerHTML = page.body;
+    const article = template.content.querySelector('article[data-pagefind-body]');
+    if (!article) return;
+    article.querySelectorAll('[data-pagefind-ignore]').forEach(node => node.remove());
+    const description = article.querySelector('[data-pagefind-meta="description"]')?.textContent ?? '';
+    articles.push({
+      url: path + '/',
+      meta: { title: page.title, description },
+      text: (article.textContent ?? '').toLowerCase(),
+      date: article.querySelector('time')?.dateTime ?? '',
+    });
+  }
+  return articles.sort((a, b) => b.date.localeCompare(a.date));
+}
+
 function fromBundle(bundle: Bundle, key: string) {
   const entry = bundle.pages?.[key];
   if (!entry || !bundle.layouts?.[entry.index]) return;
@@ -47,7 +72,7 @@ export function setupReaderCache() {
   }
 
   if (!connection?.saveData) {
-    void load(config.reader);
+    void load(config.reader).then(bundle => { reader = bundle; });
     const warmTags = () => {
       if (normalizePathname(location.pathname).startsWith('/tags')) void load(config.tagIndex);
     };
