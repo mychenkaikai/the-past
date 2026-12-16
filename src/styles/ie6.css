@@ -143,11 +143,17 @@
   box-shadow: inset 1px 0 #808080, inset 2px 0 #fff;
 }
 #desktop-shell[data-ie6] .throbber i { display: none; }
-#desktop-shell[data-ie6] .throbber svg { filter: drop-shadow(-1px 1px 1px #b9ddff66); }
-#desktop-shell[data-ie6] .browser-window[aria-busy="true"] .throbber svg { animation: ie-wait .75s linear infinite; }
-@keyframes ie-wait { 50% { transform: scale(.72) rotate(12deg); opacity: .7; } }
-@media (prefers-reduced-motion: reduce) {
-  #desktop-shell[data-ie6] .browser-window[aria-busy="true"] .throbber svg { animation: none; }
+#desktop-shell[data-ie6] .ie-transfer {
+  width: 38px;
+  height: 22px;
+  background: black url('../assets/desktop/ie6-transfer.png') 0 0 / 38px auto no-repeat;
+}
+/* Keep the 64-frame cycle visible even when a cached page opens in one paint. */
+@media (prefers-reduced-motion: no-preference) {
+  #desktop-shell[data-ie6] .ie-transfer { animation: ie-transfer 4s steps(64) infinite; }
+}
+@keyframes ie-transfer {
+  to { background-position-y: calc(-64 * 22px); }
 }
 #desktop-shell[data-ie6] .browser-actions :is(a,button), #desktop-shell[data-ie6] .browser-location button,
 #desktop-shell[data-ie6] .ie-links :is(a,button) {

@@ -78,15 +78,7 @@ const address = new URL(path === '/' ? getHomePath() : Astro.url.pathname, Astro
     </details>
     <span class="throbber" aria-hidden="true">
       <i></i><i></i><i></i><i></i>
-      <svg data-ie-only viewBox="0 0 20 18" width="20" height="18" shape-rendering="crispEdges">
-        <path fill="#f44829" d="M7 3l5-2-1 6-5 2z"/>
-        <path fill="#79b344" d="M13 1l5 2-1 6-5-2z"/>
-        <path fill="#4284de" d="M6 10l5-2-1 6-5 2z"/>
-        <path fill="#fcd239" d="M12 8l5 2-1 6-5-2z"/>
-        <path stroke="#f6aa74" d="M8 4l3-1M6 5H4m1 2H3m0-2H1"/>
-        <path stroke="#58a3e1" d="M9 10l-3 1m-1 0H3m1 2H2m1-3H1"/>
-        <path stroke="#eee" opacity=".55" d="M12 2l-2 13M5 10l5-2"/>
-      </svg>
+      <span data-ie-only class="ie-transfer"></span>
     </span>
   </div>
   <div class="browser-actions">

@@ -20,6 +20,8 @@
 
 [工具栏图标](../public/icons/desktop/ie6-tools.svg)由站点绘制，常态灰色，悬停显示彩色。Windows 98 使用银灰窗口和深蓝到亮蓝的标题栏，Windows 2000 使用暖灰窗口和深蓝到浅蓝的标题栏。字体按客户端可用的系统字体回退。
 
+右上角的[动画帧图](../src/assets/desktop/ie6-transfer.png)以 [Windows 98 旗帜](https://commons.wikimedia.org/wiki/File:Windows_98_stacked_logo.svg)为造型参考。黑框、弧形窗格和七排尾迹逐渐卷成自转的地球，再展开为旗帜。转场由本站重绘。在 38 × 22 的显示区域内，64 帧以 4 秒为周期循环，翻页无需等待。系统开启“减少动态效果”时停在旗帜首帧。
+
 ## 站点适配
 
 - 地址栏只接受本站地址。站内导航仍走阅读缓存。普通文章链接可以复制和直接访问。
