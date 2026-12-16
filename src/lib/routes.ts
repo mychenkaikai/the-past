@@ -42,8 +42,8 @@ export function getHomePath() {
   return withBase('/');
 }
 
-export function getArchivePath() {
-  return withBase('/archive');
+export function getArchivePath(category?: string) {
+  return withBase(category ? `/archive/${encodeURIComponent(category)}` : '/archive');
 }
 
 export function getTagIndexPath() {
@@ -63,7 +63,7 @@ export function getPostPath(slug: string) {
 }
 
 export function getFaviconPath() {
-  return withBase('/icons/favicon.ico');
+  return withBase('/icons/desktop/win98/computer.ico');
 }
 
 export function getPagefindAssetPath(assetName: string) {

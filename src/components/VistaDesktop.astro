@@ -1,6 +1,8 @@
 ---
 import VistaIcon from './VistaIcon.astro';
 import '../styles/desktop-skins.css';
+import DesktopReadingList from './DesktopReadingList.astro';
+import { getPublishedPosts, getTags } from '../lib/posts';
 import { getAboutPath, getArchivePath, getTagIndexPath, withBase } from '../lib/routes';
 const skins = [
   { id: 'vista', name: 'Windows Vista', detail: '2007 · Aero 玻璃', label: 'Vista', image: '/images/vista/aurora.svg' },
@@ -15,10 +17,11 @@ const shortcuts = [
   { icon: 'network', label: '网络', action: 'network' },
   { icon: 'recycle', label: '回收站', action: 'recycle' },
 ];
+const posts = await getPublishedPosts();
 const destinations = [
-  { icon: 'documents', title: '文章归档', description: '打开收藏的文字与回忆', href: getArchivePath() },
-  { icon: 'pictures', title: '标签索引', description: '按主题浏览数字藏品', href: getTagIndexPath() },
-  { icon: 'person', title: '关于我', description: '认识这张桌面的主人', href: getAboutPath() },
+  { icon: 'documents', title: '文章归档', description: `${posts.length} 篇随笔，按年份浏览`, href: getArchivePath() },
+  { icon: 'pictures', title: '标签索引', description: `从 ${getTags(posts).length} 个标签里找`, href: getTagIndexPath() },
+  { icon: 'person', title: '关于本站', description: '这张桌面的来历', href: getAboutPath() },
 ];
 ---
 <div id="desktop-shell" class="vista-desktop" data-vista-desktop data-desktop-skin="vista" style={`--wallpaper: url('${withBase('/images/vista/aurora.svg')}'); --xp-wallpaper: url('${withBase('/images/desktop/xp.svg')}'); --osx-wallpaper: url('${withBase('/images/desktop/osx.svg')}')`}>
@@ -44,45 +47,63 @@ const destinations = [
       </div>
     </header>
     <div class="navigation-bar">
-      <button class="back-button" data-back aria-label="返回欢迎中心" title="返回欢迎中心">←</button>
-      <span class="forward-button" aria-hidden="true">→</span>
+      <button class="back-button" data-back aria-label="后退" title="后退" disabled>←</button>
+      <button class="forward-button" data-forward aria-label="前进" title="前进" disabled>→</button>
       <span class="navigation-caret" aria-hidden="true">▾</span>
-      <div class="address-bar"><VistaIcon name="computer" size={16}/><span>桌面</span><span class="crumb-arrow">›</span><span data-address>欢迎中心</span><span class="address-dropdown">▾</span></div>
+      <div class="address-bar"><VistaIcon name="computer" size={16}/><button data-open="welcome">桌面</button><span class="crumb-arrow">›</span><span data-address>欢迎中心</span></div>
       <button class="help-button" data-open="help" aria-label="帮助" title="桌面使用帮助">?</button>
     </div>
     <div class="window-interior">
       <section data-view="welcome">
         <div class="welcome-banner">
-          <div class="welcome-copy"><h1>欢迎中心</h1><p>从这里开始，找回熟悉的时光。</p><div class="system-information"><strong>怀旧数字博物馆</strong><span data-skin-description>Windows Vista 风格桌面</span><span>文字、影像，以及那些值得留下的记忆</span></div></div>
-          <div class="welcome-computer"><VistaIcon name="computer" size={132}/></div>
+          <img class="desk-illustration" src={withBase('/images/desktop/writing-desk.svg')} width="320" height="112" alt="" />
+          <div class="welcome-copy">
+            <h1>怀旧数字博物馆</h1>
+            <p>从放学路上的小卖部，写到家里的旧电脑。</p>
+            <button class="desktop-search" data-site-search-trigger aria-haspopup="dialog">
+              <svg width="15" height="15" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <circle cx="7" cy="7" r="5"/><path d="M11 11l5 5"/>
+              </svg>
+              搜索文章
+            </button>
+          </div>
         </div>
-        <div class="section-heading"><span>开始使用</span><span class="item-count">3 个项目</span></div>
-        <div class="welcome-links">{destinations.map(item => <a class="welcome-link" href={item.href}><VistaIcon name={item.icon} size={46}/><span><strong>{item.title}</strong><small>{item.description}</small></span></a>)}</div>
-        <div class="section-heading"><span>让桌面更有你的感觉</span></div>
-        <div class="personalize-links">
-          <button data-open="appearance"><VistaIcon name="paint" size={38}/><span>个性化桌面<small>调整窗口颜色与背景</small></span></button>
-          <button data-toggle-gadgets><VistaIcon name="pictures" size={38}/><span>Windows 边栏<small>显示或隐藏桌面小工具</small></span></button>
-          <button data-open="help"><VistaIcon name="network" size={38}/><span>探索这张桌面<small>一些熟悉的操作方式</small></span></button>
+        <DesktopReadingList {posts} />
+        <nav class="welcome-links" aria-label="浏览本站">
+          {destinations.map(item =>
+            <a class="welcome-link" href={item.href}>
+              <VistaIcon name={item.icon} size={40}/>
+              <span><strong>{item.title}</strong><small>{item.description}</small></span>
+            </a>
+          )}
+        </nav>
+        <div class="welcome-bottom">
+          <span class="tiny-flag" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span data-skin-brand>Windows Vista</span>
+          <div class="personalize-links">
+            <button data-open="appearance">更换桌面</button>
+            <button data-toggle-gadgets>隐藏边栏</button>
+            <button data-open="help">帮助</button>
+          </div>
         </div>
-        <div class="welcome-bottom"><span class="tiny-flag" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span data-skin-brand>Windows <b>Vista</b></span><span class="welcome-note">留一点时间，给过去。</span></div>
       </section>
 
       <section data-view="files" hidden>
         <div class="explorer-toolbar">组织 <span>▾</span><i></i>个人文件夹</div>
-        <div class="explorer-layout"><aside class="explorer-sidebar"><strong>收藏夹链接</strong><button data-open="welcome">桌面</button><a href={getArchivePath()}>文档</a><a href={getTagIndexPath()}>图片与标签</a><hr/><span>文件夹</span></aside><div class="explorer-files">{destinations.map(item => <a href={item.href}><VistaIcon name={item.icon} size={64}/><span>{item.title}</span></a>)}</div></div>
+        <div class="explorer-layout"><aside class="explorer-sidebar"><strong>收藏夹链接</strong><button data-open="welcome">桌面</button><a href={getArchivePath()}>文档</a><a href={getTagIndexPath()}>标签索引</a><hr/><span>文件夹</span></aside><div class="explorer-files">{destinations.map(item => <a href={item.href}><VistaIcon name={item.icon} size={64}/><span>{item.title}</span></a>)}</div></div>
       </section>
-      <section data-view="network" hidden><div class="simple-panel"><VistaIcon name="network" size={72}/><h1>网络和共享中心</h1><p>沿着这些入口，继续探索数字博物馆。</p><div class="network-map"><span>这台计算机</span><span>━━━━</span><span>数字博物馆</span></div><a class="native-button" href={getArchivePath()}>浏览文章归档</a></div></section>
-      <section data-view="recycle" hidden><div class="explorer-toolbar">组织 <span>▾</span><i></i>回收站</div><div class="empty-folder"><VistaIcon name="recycle" size={64}/><p>回收站是空的。</p><small>值得珍藏的回忆，都好好留着。</small></div></section>
+      <section data-view="network" hidden><div class="simple-panel"><VistaIcon name="network" size={72}/><h1>网络和共享中心</h1><p>本机已连接到怀旧数字博物馆。</p><div class="network-map"><span>这台计算机</span><span>━━━━</span><span>数字博物馆</span></div><a class="native-button" href={getArchivePath()}>浏览文章归档</a></div></section>
+      <section data-view="recycle" hidden><div class="explorer-toolbar">组织 <span>▾</span><i></i>回收站</div><div class="empty-folder"><VistaIcon name="recycle" size={64}/><p>回收站是空的。</p></div></section>
       <section data-view="appearance" hidden>
-        <div class="skin-panel"><h1>桌面主题</h1><p>熟悉的电脑，不同的年代。选择一套外观，立即换上。</p>
+        <div class="skin-panel"><h1>桌面主题</h1><p>选择桌面外观。阅读页的主题可以在页脚另选。</p>
           <div class="skin-choices" role="group" aria-label="桌面主题">{skins.map(skin => <button class="skin-choice" data-skin-choice={skin.id} aria-pressed={skin.id === 'vista'}><span class:list={['skin-preview', `skin-preview--${skin.id}`]} style={skin.image ? `background-image: url('${withBase(skin.image)}')` : undefined}><span class="mini-window"><span class="mini-title">{skin.label}<i>×</i></span><span class="mini-content"><i></i><i></i><i></i></span></span><span class="mini-taskbar"></span></span><strong>{skin.name}</strong><small>{skin.detail}</small><span class="skin-check" aria-hidden="true">✓</span></button>)}</div>
           <p class="skin-save-status" data-skin-status role="status">当前主题：Windows Vista</p>
         </div>
         <div class="appearance-panel" data-vista-options><h2>Vista 窗口颜色和外观</h2><p>为这张桌面选择一种颜色。</p><div class="color-options" role="group" aria-label="窗口颜色"><button data-color="blue" class="selected" aria-pressed="true" title="冰蓝" aria-label="冰蓝" style="--swatch:#72b4d7"></button><button data-color="teal" aria-pressed="false" title="青绿" aria-label="青绿" style="--swatch:#6fbaa6"></button><button data-color="graphite" aria-pressed="false" title="石墨" aria-label="石墨" style="--swatch:#77838b"></button><button data-color="rose" aria-pressed="false" title="玫瑰" aria-label="玫瑰" style="--swatch:#c79eae"></button></div><label class="transparency-option"><input type="checkbox" data-transparency checked/> 启用透明效果</label><h2>桌面背景</h2><button class="wallpaper-choice" data-wallpaper aria-pressed="false"><img src={withBase('/images/vista/aurora.svg')} alt="蓝绿极光桌面背景" width="144" height="90"/><span>Windows Aurora</span><small>点击切换蓝色 / 绿色极光</small></button></div>
       </section>
-      <section data-view="help" hidden><div class="simple-panel help-panel"><h1>熟悉的桌面，再次相遇。</h1><p>欢迎回来。可以从这几个地方开始：</p><ul><li>点击左侧桌面图标，打开对应窗口。</li><li>拖动标题栏，调整窗口位置。</li><li>右上角可以最小化、最大化和关闭窗口。</li><li>点击任务栏中的“欢迎中心”，重新打开窗口。</li><li>打开左下角的开始菜单，或在“个性化”里换一种颜色。</li></ul><p class="help-footnote">这是一张可以交互的网页桌面。</p></div></section>
+      <section data-view="help" hidden><div class="simple-panel help-panel"><h1>桌面使用帮助</h1><p>点选文章标题即可阅读。按 / 键可以搜索文章。</p><ul><li>点击桌面图标，打开对应窗口。</li><li>拖动标题栏，调整窗口位置。</li><li>标题栏可以最小化、最大化和关闭窗口。</li><li>点击任务栏的窗口图标，重新打开窗口。</li><li>点击“更换桌面”，切换 Windows 和 Mac 外观。</li></ul></div></section>
     </div>
-    <div class="window-status"><VistaIcon name="computer" size={17}/><span data-status>欢迎使用数字博物馆</span><span class="resize-grip" aria-hidden="true">◢</span></div>
+    <div class="window-status"><VistaIcon name="computer" size={17}/><span data-status>怀旧数字博物馆</span><span class="resize-grip" aria-hidden="true">◢</span></div>
   </main>
 
   <aside class="windows-sidebar" data-gadgets aria-label="Windows 边栏小工具">
@@ -90,14 +111,13 @@ const destinations = [
     <div class="clock-gadget" role="img" aria-label="时钟" data-clock-label><div class="clock-face">{Array.from({length:12}, (_, i) => <span class="clock-tick" style={`--tick:${i}`}></span>)}<span class="clock-number n12">12</span><span class="clock-number n3">3</span><span class="clock-number n6">6</span><span class="clock-number n9">9</span><span class="clock-brand">QUARTZ</span><i class="clock-hand hour-hand" data-hour-hand></i><i class="clock-hand minute-hand" data-minute-hand></i><i class="clock-hand second-hand" data-second-hand></i><i class="clock-pin"></i></div></div>
     <figure class="photo-gadget"><div class="photo-mat"><img src={withBase('/images/vista/landscape.svg')} width="480" height="300" alt="青山间蜿蜒的小路"/></div><figcaption>远方的风景</figcaption></figure>
     <div class="calendar-gadget"><div class="calendar-top" data-calendar-month></div><strong data-calendar-day></strong><span data-calendar-weekday></span><div class="calendar-bottom" data-calendar-year></div></div>
-    <div class="sidebar-caption">慢一点，也很好。</div>
   </aside>
 
   <div class="desktop-signature"><span data-signature-brand>Windows Vista</span><span class="signature-edition">怀旧数字博物馆</span></div>
 
   <section class="start-menu" data-start-menu hidden aria-label="开始菜单">
-    <div class="start-programs"><div class="start-program-list">{[{icon:'computer', label:'欢迎中心', action:'welcome'}, {icon:'folder',label:'个人文件夹',action:'files'}, {icon:'paint',label:'个性化',action:'appearance'}, {icon:'network',label:'网络和共享中心',action:'network'}, {icon:'recycle',label:'回收站',action:'recycle'}].map(item => <button data-open={item.action} data-program={item.label}><VistaIcon name={item.icon} size={34}/><span>{item.label}</span></button>)}<div class="start-separator"></div>{destinations.map(item => <a href={item.href} data-program={item.title}><VistaIcon name={item.icon} size={34}/><span>{item.title}</span></a>)}<p class="start-empty" data-start-empty hidden>没有找到匹配的项目</p></div><button class="all-programs" data-all-programs><span>▸</span> 所有程序</button><div class="start-search"><input type="search" placeholder="开始搜索" aria-label="搜索开始菜单" data-start-search/><span aria-hidden="true">⌕</span></div></div>
-    <div class="start-places"><div class="user-tile"><VistaIcon name="person" size={55}/></div><strong class="user-name">时光访客</strong><button data-open="files">文档</button><a href={getTagIndexPath()}>图片</a><a href={getArchivePath()}>文章</a><div class="places-divider"></div><button data-open="welcome">计算机</button><button data-open="network">网络</button><div class="places-divider"></div><button data-open="appearance">个性化</button><button data-toggle-gadgets>Windows 边栏</button><button data-open="help">帮助和支持</button><div class="start-power"><button data-show-desktop title="显示桌面" aria-label="显示桌面">⏻</button><button data-dismiss-start title="关闭开始菜单" aria-label="关闭开始菜单">▸</button></div></div>
+    <div class="start-programs"><div class="start-program-list">{[{icon:'computer', label:'欢迎中心', action:'welcome'}, {icon:'folder',label:'个人文件夹',action:'files'}, {icon:'paint',label:'个性化',action:'appearance'}, {icon:'network',label:'网络和共享中心',action:'network'}, {icon:'recycle',label:'回收站',action:'recycle'}].map(item => <button data-open={item.action} data-program={item.label}><VistaIcon name={item.icon} size={34}/><span>{item.label}</span></button>)}<div class="start-separator"></div>{destinations.map(item => <a href={item.href} data-program={item.title}><VistaIcon name={item.icon} size={34}/><span>{item.title}</span></a>)}<p class="start-empty" data-start-empty hidden>没有找到匹配的项目</p></div><button class="all-programs" data-all-programs><span>▸</span> 所有程序</button><div class="start-search"><input type="search" placeholder="搜索菜单" aria-label="搜索开始菜单" data-start-search/><span aria-hidden="true">⌕</span></div></div>
+    <div class="start-places"><div class="user-tile"><VistaIcon name="person" size={55}/></div><strong class="user-name">时光访客</strong><button data-open="files">文档</button><a href={getTagIndexPath()}>标签</a><a href={getArchivePath()}>文章</a><div class="places-divider"></div><button data-open="welcome">计算机</button><button data-open="network">网络</button><div class="places-divider"></div><button data-open="appearance">个性化</button><button data-toggle-gadgets>Windows 边栏</button><button data-open="help">帮助和支持</button><div class="start-power"><button data-show-desktop title="显示桌面" aria-label="显示桌面">⏻</button><button data-dismiss-start title="关闭开始菜单" aria-label="关闭开始菜单">▸</button></div></div>
   </section>
 
   <footer class="vista-taskbar">
@@ -121,10 +141,8 @@ const destinations = [
     const applySkin = (skin: string, save = true) => {
       if (!skinNames[skin]) skin = 'vista';
       root.dataset.desktopSkin = skin;
-      root.querySelector('.welcome-copy h1')!.textContent = skin === 'osx' ? '欢迎使用 Mac' : '欢迎中心';
       root.querySelector('.desktop-shortcut[data-open="appearance"] > span')!.textContent = skin === 'osx' ? '系统偏好设置' : '个性化';
       root.querySelectorAll<HTMLButtonElement>('[data-skin-choice]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.skinChoice === skin)));
-      root.querySelector('[data-skin-description]')!.textContent = `${skinNames[skin]} 风格桌面`;
       root.querySelector('[data-skin-brand]')!.textContent = skinNames[skin];
       root.querySelector('[data-signature-brand]')!.textContent = skinNames[skin];
       root.querySelector<HTMLElement>('[data-vista-options]')!.hidden = skin !== 'vista';
@@ -138,31 +156,52 @@ const destinations = [
     root.querySelectorAll<HTMLButtonElement>('[data-skin-choice]').forEach(button => button.addEventListener('click', () => applySkin(button.dataset.skinChoice!)));
     applySkin(root.dataset.desktopSkin || 'vista', false);
     window.addEventListener('storage', event => {if(event.key === 'museum-desktop-skin') applySkin(event.newValue || 'vista', false);});
-    let current = 'welcome';
+    const back = root.querySelector<HTMLButtonElement>('[data-back]')!;
+    const forward = root.querySelector<HTMLButtonElement>('[data-forward]')!;
+    const views = ['welcome'];
+    let position = 0;
     const closeStart = () => { start.hidden = true; startToggle.setAttribute('aria-expanded', 'false'); };
     const showWindow = () => { win.hidden = false; task.classList.add('active'); win.focus({preventScroll:true}); };
     const hideWindow = () => { win.hidden = true; task.classList.remove('active'); task.focus({preventScroll:true}); };
-    const open = (view: string) => {
-      if (!names[view]) return;
-      current = view;
+    const showView = () => {
+      const view = views[position];
+      back.disabled = position === 0;
+      forward.disabled = position === views.length - 1;
       root.querySelectorAll<HTMLElement>('[data-view]').forEach(panel => panel.hidden = panel.dataset.view !== view);
       ['[data-caption]', '[data-address]', '[data-taskbar-title]'].forEach(selector => { root.querySelector(selector)!.textContent = names[view]; });
-      root.querySelector('[data-status]')!.textContent = view === 'welcome' ? '欢迎使用数字博物馆' : names[view];
+      root.querySelector('[data-status]')!.textContent = view === 'welcome' ? '怀旧数字博物馆' : names[view];
       win.setAttribute('aria-label', names[view]);
+      win.querySelector('.window-interior')!.scrollTop = 0;
       closeStart(); showWindow();
     };
-    root.querySelectorAll<HTMLElement>('[data-open]').forEach(button => button.addEventListener('click', () => open(button.dataset.open!)));
-    root.querySelector('[data-back]')!.addEventListener('click', () => open('welcome'));
+    root.querySelectorAll<HTMLElement>('[data-open]').forEach(button => button.addEventListener('click', () => {
+      const view = button.dataset.open!;
+      if (!names[view]) return;
+      if (view !== views[position]) {
+        views.splice(position + 1, views.length, view);
+        position++;
+      }
+      showView();
+    }));
+    back.addEventListener('click', () => { position--; showView(); });
+    forward.addEventListener('click', () => { position++; showView(); });
     root.querySelector('[data-minimize]')!.addEventListener('click', hideWindow);
     root.querySelector('[data-close]')!.addEventListener('click', hideWindow);
-    task.addEventListener('click', () => { closeStart(); win.hidden ? open(current) : hideWindow(); });
+    task.addEventListener('click', () => { closeStart(); win.hidden ? showWindow() : hideWindow(); });
     const maximize = root.querySelector<HTMLButtonElement>('[data-maximize]')!;
     const toggleMaximize = () => { const active = win.classList.toggle('maximized'); maximize.setAttribute('aria-label', active ? '还原' : '最大化'); maximize.title = active ? '还原' : '最大化'; };
     maximize.addEventListener('click', toggleMaximize);
     startToggle.addEventListener('click', () => { const show = start.hidden; start.hidden = !show; startToggle.setAttribute('aria-expanded', String(show)); if(show) search.focus(); });
     root.querySelector('[data-dismiss-start]')!.addEventListener('click', () => {closeStart(); startToggle.focus();});
     root.querySelectorAll('[data-show-desktop]').forEach(button => button.addEventListener('click', () => {closeStart(); hideWindow();}));
-    root.querySelectorAll('[data-toggle-gadgets]').forEach(button => button.addEventListener('click', () => { const gadgets = root.querySelector<HTMLElement>('[data-gadgets]')!; gadgets.hidden = !gadgets.hidden; closeStart(); if(gadgets.hidden) root.querySelector<HTMLButtonElement>('.personalize-links [data-toggle-gadgets]')?.focus(); }));
+    const toggleGadgets = root.querySelector<HTMLButtonElement>('.personalize-links [data-toggle-gadgets]')!;
+    root.querySelectorAll('[data-toggle-gadgets]').forEach(button => button.addEventListener('click', () => {
+      const gadgets = root.querySelector<HTMLElement>('[data-gadgets]')!;
+      gadgets.hidden = !gadgets.hidden;
+      toggleGadgets.textContent = gadgets.hidden ? '显示边栏' : '隐藏边栏';
+      closeStart();
+      if (gadgets.hidden) toggleGadgets.focus();
+    }));
     document.addEventListener('pointerdown', event => { if (!start.hidden && event.target instanceof Node && !start.contains(event.target) && !startToggle.contains(event.target)) closeStart(); });
     document.addEventListener('keydown', event => { if(event.key === 'Escape' && !start.hidden) { closeStart(); startToggle.focus(); } });
     const filterPrograms = () => { let count = 0; root.querySelectorAll<HTMLElement>('[data-program]').forEach(item => { item.hidden = !item.dataset.program!.includes(search.value.trim()); if(!item.hidden) count++; }); root.querySelector<HTMLElement>('[data-start-empty]')!.hidden = count > 0; };
@@ -224,35 +263,31 @@ const destinations = [
   .minimize-mark { width:9px; height:3px; background:white; margin-top:7px; box-shadow:0 1px 1px #234; }
   .maximize-mark { width:10px; height:9px; border:1px solid white; border-top-width:3px; box-shadow:0 1px 1px #234; }
   .navigation-bar { height:35px; display:flex; align-items:center; gap:5px; padding:0 1px 6px; }
-  .vista-desktop .back-button,.forward-button { width:26px; height:26px; border:1px solid #466e89; border-radius:50%; background:linear-gradient(#eaf7ff,#73b7e1 45%,#2574b2 50%,#80c9ee); color:#fff; font-size:21px; font-family:Arial,sans-serif !important; line-height:22px; text-align:center; box-shadow:inset 0 0 0 1px #d6f7ffb3,0 0 2px #15374a; text-shadow:0 1px 2px #285b81; }
-  .forward-button { opacity:.48; width:23px; height:23px; font-size:18px; }
+  .vista-desktop .back-button,.vista-desktop .forward-button { width:26px; height:26px; border:1px solid #466e89; border-radius:50%; background:linear-gradient(#eaf7ff,#73b7e1 45%,#2574b2 50%,#80c9ee); color:#fff; font-size:21px; font-family:Arial,sans-serif !important; line-height:22px; text-align:center; box-shadow:inset 0 0 0 1px #d6f7ffb3,0 0 2px #15374a; text-shadow:0 1px 2px #285b81; }
+  .vista-desktop .navigation-bar button:disabled { opacity:.48; cursor:default; }
   .navigation-caret { color:#224252; font-size:10px; margin:0 3px 0 0; }
   .address-bar { display:flex; align-items:center; gap:9px; height:24px; flex:1; background:#fbfdffeb; border:1px solid #597781; box-shadow:0 0 0 1px #fff8,inset 0 1px 2px #9cbdc680; padding:0 5px; }
   .crumb-arrow { color:#50717f; font-size:18px; }
-  .address-dropdown { margin-left:auto; color:#4b5961; }
+  .address-bar button:hover { text-decoration:underline; }
   .vista-desktop .help-button { background:linear-gradient(#a1d9fb,#1768b2); color:#fff; border:1px solid #30779e; border-radius:50%; width:18px; height:18px; font-weight:bold; font-family:Georgia,serif !important; line-height:15px; margin:0 4px 0 7px; }
   .window-interior { border:1px solid #557380; background:white; box-shadow:0 0 0 1px #efffff80; min-height:370px; max-height:calc(100dvh - 225px); overflow:auto; }
-  .welcome-banner { display:flex; justify-content:space-between; position:relative; min-height:175px; padding:22px 28px 20px; background:radial-gradient(ellipse at 92% 75%,#b8d9e080,transparent 60%),linear-gradient(112deg,#f6fbfd 20%,#e9f3f7 65%,#dae9ed); border-bottom:1px solid #bad0df; overflow:hidden; }
+  .welcome-banner { position:relative; padding:23px 28px; background:linear-gradient(115deg,#f9fcff,#d9ecfa); border-bottom:1px solid #bad0df; overflow:hidden; }
+  .desk-illustration { position:absolute; height:100%; width:auto; right:0; top:0; mask-image:linear-gradient(to right,transparent,#000 35%); }
   .welcome-copy { position:relative; z-index:1; }
   .vista-desktop h1 { font-size:22px; font-weight:400; color:#145288; margin:0 0 7px; line-height:1.4; }
-  .welcome-copy>p { font-size:12px; color:#516b7b; }
-  .system-information { display:flex; flex-direction:column; gap:3px; margin-top:18px; color:#526470; font-size:11px; }
-  .system-information strong { color:#334c5d; font-weight:600; font-size:12px; }
-  .welcome-computer { width:160px; display:flex; justify-content:center; align-items:center; padding-right:6px; filter:drop-shadow(0 7px 6px #7094a536); }
-  .section-heading { display:flex; gap:12px; align-items:center; color:#164f83; padding:13px 21px 8px; font-size:12px; }
-  .section-heading::after { content:''; height:1px; flex:1; background:linear-gradient(90deg,#cbdbe6,transparent); order:1; }
-  .section-heading .item-count { color:#778c98; font-size:10px; order:2; }
-  .welcome-links { display:grid; grid-template-columns:repeat(3,1fr); padding:1px 16px 12px; gap:7px; }
-  .vista-desktop .welcome-link { display:flex; gap:9px; align-items:center; border:1px solid transparent; border-radius:3px; padding:9px 4px; }
-  .welcome-link strong { font-size:12px; font-weight:400; display:block; }
-  .welcome-link small { color:#778692; font-size:10px; display:block; line-height:1.5; margin-top:4px; }
-  .vista-desktop .welcome-link:hover,.vista-desktop .personalize-links button:hover { background:linear-gradient(#f4faff,#e5f2fd); border-color:#b9d7ed; }
-  .personalize-links { display:grid; grid-template-columns:repeat(3,1fr); gap:5px; padding:1px 16px 19px; }
-  .vista-desktop .personalize-links button { display:flex; gap:8px; align-items:center; text-align:left; padding:6px 4px; color:#235484; font-size:11px; }
-  .personalize-links small { display:block; font-size:10px; color:#778692; margin-top:4px; }
-  .welcome-bottom { min-height:42px; display:flex; align-items:center; gap:7px; padding:8px 20px; background:linear-gradient(#f6fafd,#e8f1f6); border-top:1px solid #d5e2eb; font-size:15px; color:#455f6f; }
-  .welcome-bottom b { font-weight:600; }
-  .welcome-note { margin-left:auto; font-size:11px; color:#7b8d98; }
+  .welcome-copy h1 { font-size:27px; letter-spacing:.04em; color:#124a76; font-weight:600; }
+  .welcome-copy>p { font-size:14px; color:#385972; }
+  .vista-desktop .desktop-search { display:inline-flex; align-items:center; gap:7px; font-size:13px; padding:6px 14px; margin-top:14px; color:#194970; border-color:#90afc8; box-shadow:inset 0 0 0 1px #fff,0 1px 2px #33557715; background:linear-gradient(#fff,#edf6fb 50%,#d7e9f5 51%,#ebf4fb); }
+  .vista-desktop .desktop-search:hover { border-color:#4a93c3; box-shadow:inset 0 0 3px #a1d8fa; }
+  .welcome-links { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); padding:10px 0 12px; gap:6px; margin:0 22px; border-top:1px solid #d7e3ec; }
+  .vista-desktop .welcome-link { display:flex; gap:9px; align-items:center; border:1px solid transparent; border-radius:3px; padding:7px 4px; }
+  .welcome-link strong { font-size:14px; font-weight:500; display:block; }
+  .welcome-link small { color:#546d80; font-size:12px; display:block; line-height:1.5; margin-top:2px; }
+  .vista-desktop .welcome-link:hover { background:linear-gradient(#f4faff,#e5f2fd); border-color:#b9d7ed; }
+  .welcome-bottom { min-height:42px; display:flex; align-items:center; gap:7px; padding:5px 20px; background:linear-gradient(#f6fafd,#e8f1f6); border-top:1px solid #d5e2eb; font-size:14px; color:#455f6f; }
+  .personalize-links { margin-left:auto; display:flex; gap:12px; }
+  .vista-desktop .personalize-links button { color:#265473; padding:6px; font-size:12px; }
+  .personalize-links button:hover { text-decoration:underline; }
   .tiny-flag,.windows-flag { display:grid; grid-template-columns:1fr 1fr; gap:2px; transform:rotate(-10deg) skewY(3deg); }
   .tiny-flag { width:21px; height:20px; }
   .tiny-flag i:nth-child(1),.windows-flag i:nth-child(1) { background:linear-gradient(135deg,#ffaf48,#ec471f); }
@@ -263,7 +298,8 @@ const destinations = [
   .resize-grip { margin-left:auto; opacity:.6; font-size:13px; }
   .maximized { top:0 !important; left:0 !important; width:100% !important; height:calc(100% - 35px); border-radius:0; }
   .maximized .window-interior { height:calc(100% - 92px); max-height:none; }
-  .maximized .welcome-banner { min-height:210px; }
+  .maximized [data-view="welcome"] { max-width:1020px; margin:auto; }
+  .maximized .welcome-banner { min-height:180px; }
   .explorer-toolbar { background:linear-gradient(#f5fafd,#dce9f4); height:31px; border-bottom:1px solid #c1d0de; display:flex; align-items:center; gap:10px; padding:0 14px; }
   .explorer-toolbar i { height:16px; width:1px; background:#a9bccb; }
   .explorer-layout { display:grid; grid-template-columns:150px 1fr; min-height:338px; }
@@ -294,7 +330,6 @@ const destinations = [
   .wallpaper-choice small { color:#798b96; }
   .help-panel { text-align:left; }
   .help-panel ul { padding-left:19px; line-height:2.5; margin:15px 0 22px; }
-  .help-footnote { font-size:11px; }
   .windows-sidebar { position:absolute; right:0; top:0; bottom:35px; width:185px; padding:11px 23px 20px 14px; background:linear-gradient(90deg,transparent,#00141b1a 35%,#00141b4d); display:flex; flex-direction:column; align-items:center; gap:24px; color:white; }
   .sidebar-tools { display:flex; align-items:center; flex-direction:row-reverse; gap:9px; font-size:10px; width:100%; color:#ffffff8c; margin-bottom:-8px; }
   .vista-desktop .sidebar-tools button { color:#d5e8e9; width:17px; height:17px; border:1px solid #bddde24d; border-radius:50%; line-height:12px; }
@@ -315,7 +350,6 @@ const destinations = [
   .calendar-gadget strong { display:block; font-family:"Segoe UI",sans-serif !important; font-size:54px; font-weight:300; line-height:1.25; padding-top:2px; }
   .calendar-gadget>span { display:block; font-size:11px; padding-bottom:9px; color:#77796f; }
   .calendar-bottom { border-top:1px solid #d4d4c9; background:#e8e8e0; color:#85877b; font-size:10px; padding:3px; }
-  .sidebar-caption { font-size:10px; letter-spacing:2px; color:#d3e8e19c; text-shadow:0 1px 3px #000; }
   .desktop-signature { position:absolute; bottom:66px; right:29px; color:#ffffff8c; font-family:"Segoe UI",sans-serif !important; font-size:25px; font-weight:300; text-shadow:0 2px 5px #001e34; letter-spacing:-.7px; }
   .desktop-signature>span:first-child { font-weight:400; }.signature-edition { display:block; text-align:right; font-size:10px; letter-spacing:2px; color:#ffffff70; padding-top:2px; }
   .vista-taskbar { height:35px; position:absolute; bottom:0; left:0; right:0; background:linear-gradient(#61737dbd 0%,#2b3e49ed 10%,#273b48eb 46%,#0a1724f2 50%,#102e3be6); border-top:1px solid #a5c9d39c; box-shadow:0 -1px 3px #001721a6; display:flex; align-items:center; gap:8px; z-index:30; backdrop-filter:blur(15px); }
@@ -351,8 +385,45 @@ const destinations = [
   .start-power { display:flex; margin-top:auto; margin-bottom:5px; padding:5px 2px; }.vista-desktop .start-power button { color:#edd59f; background:linear-gradient(#6b87938c,#132e4477); border:1px solid #152a35; box-shadow:inset 0 0 0 1px #ffffff26; width:48px; height:26px; font-size:17px; }.vista-desktop .start-power button+button { width:24px; color:white; font-size:12px; }
   .start-empty { padding:12px 7px; color:#7c8b94; font-size:11px; }
   @media (min-width:1500px) { .aero-window { width:800px; top:17vh; left:19vw; }.windows-sidebar { width:210px; padding-right:35px; gap:30px; }.desktop-shortcuts { top:25px; left:20px; gap:24px; } }
-  @media (max-width:1100px) { .aero-window { left:115px; width:calc(100vw - 305px); top:95px; }.welcome-banner { padding:20px; }.welcome-computer { width:112px; }.welcome-computer :global(svg) { width:110px; }.welcome-links { gap:3px; padding-left:10px; padding-right:10px; }.welcome-link { flex-direction:column; align-items:flex-start !important; }.personalize-links { gap:2px; padding-left:10px; padding-right:10px; }.personalize-links :global(svg) { width:28px; }.personalize-links small { display:none; } }
-  @media (max-width:850px) { .windows-sidebar { width:160px; padding-left:10px; padding-right:12px; }.aero-window { width:calc(100vw - 265px); left:100px; }.welcome-computer { display:none; }.welcome-links { gap:0; }.welcome-link small { display:none; }.personalize-links { grid-template-columns:1fr; }.personalize-links button { padding:3px !important; }.personalize-links :global(svg) { height:26px; }.welcome-note { font-size:10px; } }
-  @media (max-width:700px) { .vista-desktop { min-height:690px; }.desktop-shortcuts { top:12px; left:8px; right:8px; flex-direction:row; gap:2px; }.vista-desktop .desktop-shortcut { width:66px; min-height:72px; font-size:11px; }.desktop-shortcut :global(svg) { width:40px; height:40px; }.aero-window { top:112px; left:12px; width:calc(100% - 24px); }.window-interior { max-height:calc(100dvh - 250px); min-height:350px; }.welcome-banner { min-height:154px; padding:20px; }.welcome-links { padding:8px 12px; }.welcome-link { align-items:center !important; gap:6px !important; }.personalize-links { grid-template-columns:1fr; padding:4px 15px 15px; }.personalize-links small { display:inline; margin-left:10px; }.personalize-links :global(svg) { width:30px; }.welcome-bottom { padding:8px 12px; }.windows-sidebar { display:none; }.desktop-signature { bottom:51px; font-size:20px; right:17px; }.quick-launch { display:none; }.vista-desktop .taskbar-window { min-width:125px; }.system-tray { gap:9px; padding-right:9px; }.tray-chevron,.tray-language { display:none; }.start-menu { width:min(390px,100%); grid-template-columns:minmax(0,1fr) 126px; max-height:calc(100% - 66px); }.start-program-list :global(svg) { width:29px; }.welcome-bottom>span:nth-child(2) { font-size:13px; }.explorer-layout { grid-template-columns:110px 1fr; }.explorer-files { padding:20px 10px; gap:12px; }.explorer-files :global(svg) { width:48px; }.simple-panel,.appearance-panel { padding:24px 18px; }.network-map { gap:10px; }.wallpaper-choice { grid-template-columns:120px 1fr !important; }.wallpaper-choice img { width:120px; height:75px; }.help-panel ul { line-height:2; }.maximized { top:0 !important; left:0 !important; }.maximized .window-interior { min-height:0; } }
+  @media (max-width:1100px) { .aero-window { left:115px; width:calc(100vw - 305px); top:95px; } }
+  @media (max-width:850px) { .windows-sidebar { width:160px; padding-left:10px; padding-right:12px; }.aero-window { width:calc(100vw - 265px); left:100px; } }
+  @media (max-width:700px) { .vista-desktop { min-height:0; }.desktop-shortcuts { top:12px; left:8px; right:8px; flex-direction:row; gap:2px; justify-content:space-evenly; }.vista-desktop .desktop-shortcut { width:20%; min-height:72px; font-size:11px; }.desktop-shortcut :global(svg) { width:40px; height:40px; }.aero-window { top:96px; left:12px; width:calc(100% - 24px); }.window-interior { max-height:calc(100dvh - 250px); min-height:350px; }.windows-sidebar { display:none; }.desktop-signature { bottom:51px; font-size:20px; right:17px; }.quick-launch { display:none; }.vista-desktop .taskbar-window { min-width:125px; }.system-tray { gap:9px; padding-right:9px; }.tray-chevron,.tray-language { display:none; }.start-menu { width:min(390px,100%); grid-template-columns:minmax(0,1fr) 126px; max-height:calc(100% - 66px); }.start-program-list :global(svg) { width:29px; }.explorer-layout { grid-template-columns:110px 1fr; }.explorer-files { padding:20px 10px; gap:12px; }.explorer-files :global(svg) { width:48px; }.simple-panel,.appearance-panel { padding:24px 18px; }.network-map { gap:10px; }.wallpaper-choice { grid-template-columns:120px 1fr !important; }.wallpaper-choice img { width:120px; height:75px; }.help-panel ul { line-height:2; }.maximized { top:0 !important; left:0 !important; }.maximized .window-interior { min-height:0; } }
+  @media (max-width:1020px) {
+    .desk-illustration { max-width:52%; object-fit:cover; object-position:80%; mask-image:linear-gradient(to right,transparent,#000 46%); }
+    .welcome-links { margin:0 14px; }
+    .welcome-link small { display:none; }
+    .welcome-copy>p { max-width:48%; }
+  }
+  @media (max-width:850px) {
+    .vista-desktop .welcome-link { flex-direction:column; gap:4px; padding:4px 0; }
+    .welcome-links { gap:0; padding:6px 0; }
+    .welcome-link strong { font-size:13px; }
+    .welcome-banner { padding:16px; }
+    .welcome-copy h1 { font-size:22px; }
+    .welcome-copy>p { max-width:55%; font-size:13px; }
+    .desk-illustration { max-width:50%; object-position:75%; }
+    .welcome-bottom { padding:4px 12px; gap:4px; font-size:12px; }
+    .personalize-links { gap:4px; }
+    .personalize-links button[data-toggle-gadgets] { display:none; }
+    .tiny-flag { width:16px; height:15px; }
+  }
+  @media (max-width:700px) {
+    .desktop-search { margin-top:9px !important; }
+    .desktop-signature { display:none; }
+    .welcome-copy h1 { font-size:clamp(18px,5vw,22px); }
+    .desk-illustration { width:50%; object-position:72%; }
+    .welcome-link :global(svg) { width:34px; height:34px; }
+    .desktop-shortcut span { white-space:nowrap; }
+    .navigation-caret { display:none; }
+    .address-bar { gap:5px; white-space:nowrap; }
+    .windows-sidebar { display:none; }
+  }
+  @media (max-width:380px) {
+    .welcome-banner { padding:12px; }
+    .welcome-copy>p { font-size:12px; }
+    .tiny-flag, .volume-tray, .network-tray, .help-button { display:none; }
+    .address-bar { overflow:hidden; }
+    .address-bar [data-address] { overflow:hidden; text-overflow:ellipsis; }
+  }
   @media (prefers-reduced-motion:reduce) { .vista-desktop :global(*) { scroll-behavior:auto; transition:none !important; } }
 </style>

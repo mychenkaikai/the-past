@@ -1,375 +1,64 @@
 ---
-/**
- * PostLayout - 文章页布局
- * 统一站点壳层下的文章内容页
- */
-
-import SiteShell from './SiteShell.astro';
-import SideNav from '../components/SideNav.astro';
-import WindowFrame from '../components/WindowFrame.astro';
+import ContentLayout from './ContentLayout.astro';
 import MusicPlayer from '../components/MusicPlayer.astro';
 import VideoBox from '../components/VideoBox.astro';
 import PostHeroMedia from '../components/PostHeroMedia.astro';
-import { getHomePath, getTagPath } from '../lib/routes';
+import { getArchivePath, getPostPath, getTagPath } from '../lib/routes';
+import type { PublishedPost } from '../lib/posts';
 
 interface Props {
-  frontmatter: {
-    title: string;
-    description: string;
-    date: Date;
-    updated?: Date;
-    theme: 'retro-web' | 'win98' | 'winxp' | 'macos9' | 'web1' | 'vista';
-    category: string;
-    subcategory?: string;
-    tags: string[];
-    mood?: string;
-    media?: {
-      bgm?: {
-        src: string;
-        title: string;
-        autoplay: boolean;
-      } | Array<{
-        src: string;
-        title: string;
-        artist?: string;
-      }>;
-      video?: {
-        platform: string;
-        id: string;
-        title: string;
-      };
-      image?: {
-        src: string;
-        alt: string;
-        caption?: string;
-        sourceUrl?: string;
-      };
-    };
-    customStyles?: {
-      backgroundColor?: string;
-      accentColor?: string;
-    };
-  };
-  slug: string;
+  post: PublishedPost;
+  related: PublishedPost[];
 }
-
-const { frontmatter, slug } = Astro.props;
-
-// 格式化日期
-const formatDate = (date: Date) => {
-  return new Intl.DateTimeFormat('zh-CN', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric'
-  }).format(date);
-};
-
+const { post, related } = Astro.props;
+const { title, description, theme, date, updated, category, subcategory, tags, mood, media } = post.data;
+const bgm = media?.bgm;
+const day = (d: Date) => d.toISOString().slice(0, 10);
 ---
+<ContentLayout {title} {description} {theme} {category}>
+  {bgm && <MusicPlayer tracks={Array.isArray(bgm) ? bgm : [bgm]} autoplay={!Array.isArray(bgm) && bgm.autoplay} />}
+  <article data-pagefind-body>
+    <header class="byline">
+      <div class="location">
+        <a href={getArchivePath(category)}>{category}</a>
+        {subcategory && <><span aria-hidden="true">/</span><a href={getArchivePath(category) + '#' + encodeURIComponent(subcategory)}>{subcategory}</a></>}
+        <time datetime={day(date)}>{day(date).replaceAll('-', ' / ')}</time>
+      </div>
+      <h1 data-pagefind-meta="title">{title}</h1>
+      <span hidden data-pagefind-meta="description">{description}</span>
+    </header>
+    <div class="prose post-content"><slot /></div>
+    {media?.image && <PostHeroMedia image={media.image} />}
+    {media?.video && <VideoBox {...media.video} />}
+    <!-- Pagefind skips footer elements. Keep the article tags in its searchable text. -->
+    <div class="post-info">
+      {tags.map(tag => <a href={getTagPath(tag)}>{tag}{' '}</a>)}
+      {mood && <span>心情 · {mood}</span>}
+      {updated && <time datetime={day(updated)}>修订于 {day(updated)}</time>}
+    </div>
+  </article>
+  <nav class="more" aria-label="延伸阅读">
+    <h2 class="group-title">接着读</h2>
+    <div class="suggestions">
+      {related.map(({slug, data}) => <a href={getPostPath(slug)}>{data.title}<small>{data.description}</small></a>)}
+    </div>
+    <a href={getArchivePath()}>查看全部文章 →</a>
+  </nav>
+</ContentLayout>
 
-<script>
-  // 阅读进度条逻辑
-  const progressContainer = document.getElementById('reading-progress');
-  const progressFill = progressContainer?.querySelector('.progress-fill') as HTMLElement;
-  
-  if (progressContainer && progressFill) {
-    window.addEventListener('scroll', () => {
-      const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const scrollPercent = (scrollTop / docHeight) * 100;
-      
-      progressFill.style.width = `${scrollPercent}%`;
-      
-      if (scrollTop > 100) {
-        progressContainer.classList.add('visible');
-      } else {
-        progressContainer.classList.remove('visible');
-      }
-    });
+<style>
+  .byline { border-bottom: 1px solid var(--rule); margin-bottom: 26px; padding-bottom: 22px; }
+  .byline time { font: 13px ui-monospace, monospace; margin-left: auto; }
+  .post-info { display: flex; flex-wrap: wrap; margin-top: 24px; gap: 8px 15px; font-size: 14px; color: var(--muted); }
+  .post-info a::before { content: '#'; }
+  .post-info span { margin-left: auto; }
+  .more { font-size: 14px; }
+  .suggestions { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 28px; margin: 18px 0; }
+  .suggestions a { font-size: 17px; }
+  .suggestions small { display: block; font-size: 14px; margin-top: 5px; color: var(--muted); }
+  @media(max-width: 560px) {
+    .suggestions { grid-template-columns: 1fr; }
+    .byline { margin-bottom: 20px; padding-bottom: 17px; }
+    .byline time { font-size: 12px; }
   }
-</script>
-
-<SiteShell 
-  title={frontmatter.title} 
-  description={frontmatter.description}
-  theme={frontmatter.theme}
->
-  <!-- 音乐播放器 -->
-  {frontmatter.media?.bgm && (
-    <MusicPlayer 
-      tracks={Array.isArray(frontmatter.media.bgm) 
-        ? frontmatter.media.bgm 
-        : [{ 
-            src: frontmatter.media.bgm.src, 
-            title: frontmatter.media.bgm.title,
-            artist: undefined
-          }]
-      }
-      autoplay={Array.isArray(frontmatter.media.bgm) ? false : frontmatter.media.bgm.autoplay}
-    />
-  )}
-
-  <!-- 主内容区：左侧导航 + 右侧文章 -->
-  <div class="main-layout">
-    <!-- 左侧分类导航 -->
-    <div class="sidebar">
-      <SideNav currentSlug={slug} />
-    </div>
-
-    <!-- 右侧文章内容 -->
-    <div class="content-area">
-      <WindowFrame title={frontmatter.title} class="article-window">
-        <!-- 文章元信息 -->
-        <div class="post-meta">
-          <div class="post-category">
-            📁 分类: {frontmatter.category}
-            {frontmatter.subcategory && (
-              <span> / {frontmatter.subcategory}</span>
-            )}
-          </div>
-          
-          <div class="post-date">
-            📅 发布于: {formatDate(frontmatter.date)}
-            {frontmatter.updated && (
-              <span> | 更新于: {formatDate(frontmatter.updated)}</span>
-            )}
-          </div>
-          
-          {frontmatter.mood && (
-            <div class="post-mood">
-              💭 心情: {frontmatter.mood}
-            </div>
-          )}
-          
-          {frontmatter.tags.length > 0 && (
-            <div class="post-tags">
-              🏷️ 标签: 
-              {frontmatter.tags.map((tag) => (
-                <a href={getTagPath(tag)} class="tag">{tag}</a>
-              ))}
-            </div>
-          )}
-        </div>
-
-        {frontmatter.media?.video && (
-          <div class="post-video" style="margin-bottom: var(--spacing-md);">
-            <VideoBox 
-              platform={frontmatter.media.video.platform as any} 
-              id={frontmatter.media.video.id}
-              title={frontmatter.media.video.title}
-            />
-          </div>
-        )}
-
-        {!frontmatter.media?.video && (
-          <PostHeroMedia
-            title={frontmatter.title}
-            category={frontmatter.category}
-            theme={frontmatter.theme}
-            tags={frontmatter.tags}
-            image={frontmatter.media?.image}
-          />
-        )}
-
-        <hr class="divider" />
-
-        <!-- 文章内容 -->
-        <article class="post-content">
-          <slot />
-        </article>
-
-        <!-- 返回首页 -->
-        <hr class="divider" />
-        <div class="post-footer">
-          <a href={getHomePath()} class="back-link">← 返回首页</a>
-        </div>
-      </WindowFrame>
-    </div>
-  </div>
-
-  <style>
-    /* 阅读进度条 */
-    .reading-progress {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      z-index: 999;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.3s;
-    }
-    
-    .reading-progress.visible {
-      opacity: 1;
-    }
-
-    .progress-bar {
-      height: 4px;
-      background: transparent;
-      width: 100%;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: var(--link-color); /* Use theme color */
-      width: 0%;
-      transition: width 0.1s;
-      box-shadow: 0 0 4px var(--link-color);
-    }
-
-    /* 主布局：左侧导航 + 右侧内容 */
-    .main-layout {
-      display: grid;
-      grid-template-columns: 280px 1fr;
-      gap: var(--spacing-md);
-      align-items: start;
-    }
-
-    .sidebar {
-      /* 侧边栏样式在 SideNav 组件中 */
-    }
-
-    .content-area {
-      min-width: 0; /* 防止内容溢出 */
-    }
-
-    .post-meta {
-      font-size: var(--font-size-sm);
-      color: var(--text-color);
-      margin-bottom: var(--spacing-md);
-    }
-
-    .post-category,
-    .post-date,
-    .post-mood,
-    .post-tags {
-      margin-bottom: var(--spacing-xs);
-    }
-
-    .post-category {
-      font-weight: bold;
-      color: var(--link-color);
-    }
-
-    .post-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--spacing-xs);
-      align-items: center;
-    }
-
-    .tag {
-      background: var(--button-bg);
-      padding: 2px 8px;
-      text-decoration: none;
-      box-shadow: var(--button-shadow);
-      font-size: var(--font-size-sm);
-    }
-
-    .tag:hover {
-      background: var(--link-hover-bg);
-      color: var(--link-hover-text);
-    }
-
-    .divider {
-      border: none;
-      border-top: 1px solid var(--border-dark);
-      border-bottom: 1px solid var(--border-light);
-      margin: var(--spacing-md) 0;
-    }
-
-    .post-content {
-      line-height: 1.8;
-    }
-
-    .post-content :global(h2) {
-      margin-top: var(--spacing-lg);
-      padding-bottom: var(--spacing-xs);
-      border-bottom: 2px solid var(--border-dark);
-    }
-
-    .post-content :global(h3) {
-      margin-top: var(--spacing-md);
-    }
-
-    .post-content :global(p) {
-      margin-bottom: var(--spacing-md);
-    }
-
-    .post-content :global(ul),
-    .post-content :global(ol) {
-      margin-bottom: var(--spacing-md);
-      padding-left: var(--spacing-lg);
-    }
-
-    .post-content :global(li) {
-      margin-bottom: var(--spacing-xs);
-    }
-
-    .post-content :global(blockquote) {
-      border-left: 4px solid var(--border-dark);
-      padding-left: var(--spacing-md);
-      margin: var(--spacing-md) 0;
-      background: rgba(0, 0, 0, 0.05);
-      padding: var(--spacing-sm) var(--spacing-md);
-    }
-
-    .post-content :global(code) {
-      background: rgba(0, 0, 0, 0.1);
-      padding: 2px 6px;
-      border-radius: 2px;
-      font-family: 'Courier New', monospace;
-      font-size: 0.9em;
-    }
-
-    .post-content :global(pre) {
-      background: rgba(0, 0, 0, 0.1);
-      padding: var(--spacing-md);
-      overflow-x: auto;
-      margin-bottom: var(--spacing-md);
-      border: 1px solid var(--border-dark);
-    }
-
-    .post-content :global(pre code) {
-      background: none;
-      padding: 0;
-    }
-
-    .post-footer {
-      text-align: center;
-    }
-
-    .back-link {
-      display: inline-block;
-      padding: var(--spacing-xs) var(--spacing-md);
-      background: var(--button-bg);
-      text-decoration: none;
-      box-shadow: var(--button-shadow);
-    }
-
-    .back-link:hover {
-      background: var(--link-hover-bg);
-      color: var(--link-hover-text);
-    }
-
-    .back-link:active {
-      box-shadow: var(--button-active-shadow);
-      transform: translate(1px, 1px);
-    }
-
-    /* 响应式 */
-    @media (max-width: 1024px) {
-      .main-layout {
-        grid-template-columns: 1fr;
-      }
-
-      .sidebar {
-        order: 2;
-      }
-
-      .content-area {
-        order: 1;
-      }
-    }
-  </style>
-</SiteShell>
+</style>

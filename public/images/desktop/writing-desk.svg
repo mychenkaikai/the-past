@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 320 112" shape-rendering="crispEdges">
+  <title>晴天，窗前的电脑桌</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#80cef6"/><stop offset=".62" stop-color="#e1f7fb"/>
+    </linearGradient>
+    <linearGradient id="screen" x2=".16" y2="1">
+      <stop stop-color="#236ab0"/><stop offset=".65" stop-color="#75cdf9"/>
+    </linearGradient>
+    <pattern id="keys" width="4" height="3" patternUnits="userSpaceOnUse">
+      <path fill="#fff9d9" d="M0 0h3v2H0z"/><path fill="#c7b9a0" d="M0 1h3v1H0z"/>
+    </pattern>
+    <g id="leaf">
+      <path fill="#2a7766" d="M1 0h7v2h3v5h-1v2H4V7H1V5H0V2h1z"/>
+      <path fill="#77b852" d="M1 0h7v2h2v3H7v1H3V5H1z"/>
+      <path fill="#cee66c" d="M2 0h5v1H5v2H1V1h1z"/>
+    </g>
+    <g id="vent" fill="#696a6f"><path d="M0 0h1v8H0zm3 0h1v8H3zm3 0h1v8H6zm3 0h1v8H9zm3 0h1v8h-1zm3 0h1v8h-1z"/></g>
+  </defs>
+  <!-- 天空、云、远处的楼房 -->
+  <path fill="url(#sky)" d="M0 0h320v112H0z"/>
+  <path fill="#fcfff4" d="M7 37h12v-6h7v-4h10v2h12v-6h5v-6h5v-5h6v-2h12v3h6v5h3v6h4v-3h12v3h6v4h4v4h8v4h12v3H7zM128 19h8v-4h7v-4h7v-1h11v3h5v4h13v3h-51zM259 29h17v-7h11v-8h7V9h16V5h10v28h-61z"/>
+  <path fill="#d6f3ff" d="M32 37h10v-4h7v2h11v-5h6v-3h7v-4h7v5h7v3h9v3h7v2h10v2H32z"/>
+  <path fill="#fff" d="M84 9h14v1H84zm34 17h15v1h-15zM18 46h20v2H18zm109-5h12v2h-12z"/>
+  <path fill="#94c8dd" d="M0 61h35v-5h16v-5h21v8h8v-4h29v-8h14v7h30v-6h38v35H0z"/>
+  <path fill="#fff9d9" d="M57 61h34v19H57zm9-4h16v4H66zm49-4h33v28h-33z"/>
+  <path fill="#6ca1b6" d="M64 64h6v4h-6zm9 0h6v4h-6zm9 0h6v4h-6zm34-7h30v2h-30zm0 5h30v2h-30z"/>
+  <path fill="#69af86" d="M0 71h29v-5h13v4h17v-3h6v6h41v-4h11v-4h9v4h27v-6h35v22H0z"/>
+  <g fill="#5a7681"><path d="M98 29h2v52h-2zM91 34h16v1H91zm2-2h1v3h-1zm11 0h1v3h-1z"/>
+    <path d="M18 26q48 23 81 8 52-1 103-27M28 34q42 20 71 2 50 0 111-21" fill="none" stroke="#6c919c" stroke-width=".7"/>
+  </g>
+  <!-- 窗框和桌面 -->
+  <path fill="#fdf6d2" d="M135 0h7v80h-7zm149 0h7v80h-7zM0 76h320v7H0z"/>
+  <path fill="#9fb4ab" d="M140 0h2v76h-2zm-7 0h1v76h-1zm155 0h3v76h-3zM0 81h320v2H0z"/>
+  <path fill="#ffc886" d="M0 83h320v29H0z"/>
+  <path fill="#ffdf9f" d="M47 83h98l-59 29H0zm110 0h94l-62 29h-90z"/>
+  <path fill="#e89c6a" d="M18 91h77v1H18zm54 12h66v1H72zM170 107h91v1h-91zm102-22h48v2h-48z"/>
+  <!-- 右侧的树 -->
+  <path fill="#508373" d="M294 0h26v72h-14v-7h-9V50h-6V20h-7V8h10z"/>
+  <g fill="#8ebf58"><path d="M274 0h46v49h-6v-8h-8V30h-13V19h-8v-8h-11z"/></g>
+  <path fill="#beda68" d="M266 0h44v5h-9v4h-12V6h-10v5h-8V7h-5zm27 14h6v7h-6zm-23 2h6v3h-6zm38 4h12v7h-12z"/>
+  <!-- 主机和显示器的投影 -->
+  <path fill="#c48360" d="M131 94h138v-4h39v6h-45v4H144zM97 91h45v2H97z"/>
+  <path fill="#444758" d="M253 33h48v2h2v55h-3v2h-45v-2h-2z"/>
+  <path fill="#949494" d="M255 35h20v54h-20z"/>
+  <path fill="#ffedbc" d="M275 35h26v54h-26z"/>
+  <path fill="#e3d2af" d="M277 37h23v50h-23z"/>
+  <path fill="#827b75" d="M278 40h20v6h-20zm0 8h20v6h-20zm3 12h15v3h-15z"/>
+  <path fill="#f6e9c9" d="M278 40h20v5h-20zm0 8h20v5h-20zm7 21h7v6h-7z"/>
+  <path fill="#545561" d="M280 42h16v1h-16zm1 18h14v2h-14zm7 11h2v3h-2z"/>
+  <path fill="#5ca578" d="M278 69h3v4h-3z"/>
+  <path fill="#418da9" d="M294 77h5v6h-5z"/>
+  <path fill="#404454" d="M173 23h68v2h7v3h6v3h6v3h3v42h-4v3h-8v3h-14v5h4v6h-60v-6h6v-5h-14v-2h-2V25h2z"/>
+  <path fill="#979392" d="M240 26h7v3h5v3h6v3h3v40h-4v3h-8v2h-9z"/>
+  <path fill="#ccc3ac" d="M240 26h5v2h5v3h5v3h5v2h-20z"/>
+  <use xlink:href="#vent" x="244" y="39"/>
+  <path fill="#bab09c" d="M189 81h44v7h6v3h-56v-3h6z"/>
+  <path fill="#7c7776" d="M189 82h45v4h-45z"/>
+  <path fill="#f6eac7" d="M175 25h64v2h2v51h-2v2h-64v-2h-2V27h2z"/>
+  <path fill="#fff9df" d="M175 25h63v2h-61v50h-4V27h2z"/>
+  <path fill="#c9c0a9" d="M238 28h3v50h-3v2h-63v-3h63z"/>
+  <path fill="#867f79" d="M179 30h56v42h-56z"/>
+  <path fill="#45495b" d="M181 32h53v38h-53z"/>
+  <path fill="url(#screen)" d="M185 34h45v2h2v30h-2v2h-45v-2h-2V36h2z"/>
+  <path fill="#fffef1" d="M202 47h5v-3h4v-3h4v2h4v3h4v2h-21zm-18-9h3v3h-3zm0 6h3v3h-3z"/>
+  <path fill="#5d993c" d="M183 53h14v2h12v3h11v3h12v6h-49z"/>
+  <path fill="#a9d64f" d="M183 53h14v2h12v3h11v2h-15v-2h-12v2h-10z"/>
+  <path fill="#2056b2" d="M183 65h49v3h-49z"/><path fill="#65ad47" d="M184 65h10v3h-10z"/>
+  <path fill="#fff" opacity=".14" d="M183 35h34l-34 22z"/>
+  <path fill="#888076" d="M181 74h7v2h-7zm42 0h8v2h-8z"/>
+  <path fill="#71ac5f" d="M233 73h3v3h-3z"/>
+  <!-- 桌上的绿植、书本和软盘 -->
+  <path fill="#3b7867" d="M123 75V55h2v10l9-12v4l-9 12v8z"/>
+  <use xlink:href="#leaf" x="114" y="49"/><use xlink:href="#leaf" x="127" y="44"/>
+  <use xlink:href="#leaf" x="105" y="56"/><use xlink:href="#leaf" x="114" y="58"/>
+  <use xlink:href="#leaf" x="129" y="56"/><use xlink:href="#leaf" x="138" y="52"/>
+  <path fill="#784f48" d="M110 69h28v7h-2v7h-2v6h-20v-6h-2v-7h-2z"/>
+  <path fill="#db7646" d="M112 71h24v4h-2v7h-2v5h-16v-5h-2v-7h-2z"/>
+  <path fill="#ffbd6b" d="M112 70h20v3h-20zm3 7h10v9h-8v-4h-2z"/>
+  <path fill="#524958" d="M74 99h33v9H74zm10-7h27v7H84z"/>
+  <path fill="#de775b" d="M74 99h32v7H74z"/><path fill="#58a7a4" d="M84 92h27v6H84z"/>
+  <path fill="#fff3d5" d="M74 101h28v4H74zm10-7h24v3H84z"/>
+  <path fill="#4a5366" d="M123 96h20l-6 9h-21z"/><path fill="#fff0da" d="M124 97h15l-3 4h-15z"/>
+  <path fill="#483f4c" d="M160 95h78l12 11v3H145v-3z"/>
+  <path fill="#fff6da" d="M161 95h76l11 11H148z"/>
+  <path fill="#827d7b" d="M161 96h75l9 9h-93z"/>
+  <path fill="url(#keys)" d="M161 96h75l9 9h-93z"/>
+  <path fill="#fff1d7" d="M172 102h32v2h-32z"/>
+  <path fill="none" stroke="#765956" d="M268 98q-3-6 11-5t5-5"/>
+  <path fill="#5c5358" d="M264 97h9v3h3v6h-16v-6h4z"/><path fill="#f5e6c2" d="M264 98h8v3h2v3h-12v-3h2z"/>
+</svg>

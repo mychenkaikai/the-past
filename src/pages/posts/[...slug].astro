@@ -1,25 +1,16 @@
 ---
-/**
- * 动态路由 - 文章详情页
- * 根据 slug 渲染对应的文章内容
- */
-
 import PostLayout from '../../layouts/PostLayout.astro';
-import { getPublishedPosts } from '../../lib/posts';
+import { getPublishedPosts, getRelatedPosts } from '../../lib/posts';
 
-// 生成所有文章的静态路径
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
-  return posts.map((post) => ({
+  return posts.map(post => ({
     params: { slug: post.slug },
-    props: { post },
+    props: { post, related: getRelatedPosts(post, posts) },
   }));
 }
 
-const { post } = Astro.props;
+const { post, related } = Astro.props;
 const { Content } = await post.render();
 ---
-
-<PostLayout frontmatter={post.data} slug={post.slug}>
-  <Content />
-</PostLayout>
+<PostLayout {post} {related}><Content /></PostLayout>

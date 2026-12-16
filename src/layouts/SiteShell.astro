@@ -1,76 +1,67 @@
 ---
-/**
- * SiteShell - 统一站点壳层
- * 集中承载顶部导航、搜索、全局覆盖层和页脚控制区
- */
-
 import BaseDocument from './BaseDocument.astro';
 import TopNav from '../components/TopNav.astro';
 import SearchModal from '../components/SearchModal.astro';
 import ThemeSelector from '../components/ThemeSelector.astro';
 import CRTOverlay from '../components/CRTOverlay.astro';
-import MobileWarning from '../components/MobileWarning.astro';
-import { normalizePathname } from '../lib/routes';
+import { normalizePathname, withBase } from '../lib/routes';
+import type { ComponentProps } from 'astro/types';
 
-interface Props {
-  title: string;
-  description?: string;
-  theme?: 'retro-web' | 'win98' | 'winxp' | 'macos9' | 'web1' | 'vista';
-  currentPath?: string;
-}
-
-const {
-  title,
-  description,
-  theme = 'retro-web',
-  currentPath = normalizePathname(Astro.url.pathname),
-} = Astro.props;
+type Props = ComponentProps<typeof BaseDocument>;
+const { desktop } = Astro.props;
 ---
 
-<BaseDocument title={title} description={description} theme={theme}>
-  <div class="site-shell" data-site-shell>
-    <MobileWarning />
+<BaseDocument {...Astro.props}>
+  <div data-site-shell>
     <CRTOverlay />
-
-    <div class="container">
-      <TopNav currentPath={currentPath} />
-      <SearchModal />
-      <slot />
-
-      <footer class="site-footer">
-        <ThemeSelector />
-        <p>© 2024 Retro Digital Museum</p>
-      </footer>
-    </div>
+    <SearchModal />
+    {desktop ? <slot /> : (
+      <div class="reader">
+        <a class="skip" href="#content">跳到正文</a>
+        <TopNav currentPath={normalizePathname(Astro.url.pathname)} />
+        <slot />
+        <footer class="site-footer">
+          <ThemeSelector />
+          <a href={withBase('/rss.xml')}>RSS 订阅</a>
+          <a href="#top">回到页首 ↑</a>
+        </footer>
+      </div>
+    )}
   </div>
 
   <script>
-    document.querySelectorAll('[data-site-shell]').forEach((shellRoot) => {
-      shellRoot.addEventListener('click', (event) => {
-        const target = event.target as HTMLElement | null;
-
-        if (target?.closest('[data-site-search-trigger]')) {
-          shellRoot.dispatchEvent(new CustomEvent('site-search:open', { bubbles: true }));
-        }
+    document.querySelectorAll<HTMLElement>('[data-site-shell]').forEach(shell => {
+      const openSearch = () => shell.dispatchEvent(new Event('site-search:open'));
+      shell.addEventListener('click', event => {
+        if (event.target instanceof Element && event.target.closest('[data-site-search-trigger]')) openSearch();
+      });
+      document.addEventListener('keydown', event => {
+        if (event.key !== '/' || event.ctrlKey || event.altKey || event.metaKey || event.isComposing) return;
+        if (event.target instanceof Element && event.target.closest('input, select, textarea, [contenteditable], dialog')) return;
+        event.preventDefault();
+        openSearch();
       });
     });
   </script>
 </BaseDocument>
 
 <style>
+  .skip { position: absolute; left: -10000px; }
+  .skip:focus { left: 1em; top: 1em; background: white; padding: 8px; z-index: 2; }
   .site-footer {
-    margin-top: 50px;
-    padding-bottom: 20px;
     display: flex;
-    flex-direction: column;
+    gap: 12px 22px;
     align-items: center;
-    gap: 10px;
-    text-align: center;
+    flex-wrap: wrap;
+    padding: 12px 18px;
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+    background: var(--panel);
+    font-size: 13px;
   }
-
-  .site-footer p {
-    font-size: 12px;
-    opacity: 0.7;
-    margin: 0;
+  .site-footer :global(.theme-controls) { margin-right: auto; }
+  @media (max-width: 560px) {
+    .site-footer { justify-content: center; }
+    .site-footer :global(.theme-controls) { margin: 0; width: 100%; justify-content: center; }
   }
 </style>

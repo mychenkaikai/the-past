@@ -5,27 +5,14 @@
  */
 ---
 
-<div id="crt-overlay" class="crt-overlay" style="display: none;">
+<div class="crt-overlay" aria-hidden="true">
   <div class="scanlines"></div>
 </div>
 
-<script>
-  // Check if CRT is enabled in localStorage
-  const overlay = document.getElementById('crt-overlay');
-  if (overlay) {
-    const enabled = localStorage.getItem('crt_enabled') === 'true';
-    overlay.style.display = enabled ? 'block' : 'none';
-
-    // Listen for toggle events
-    window.addEventListener('site-crt-toggle', (e: any) => {
-      const isEnabled = e.detail.enabled;
-      overlay.style.display = isEnabled ? 'block' : 'none';
-    });
-  }
-</script>
-
 <style>
+  :global(html[data-crt="on"]) .crt-overlay { display: block; }
   .crt-overlay {
+    display: none;
     position: fixed;
     top: 0;
     left: 0;
@@ -64,27 +51,5 @@
     }
   }
 
-  /* Flicker effect - optional, might be annoying */
-  /*
-  .crt-overlay::before {
-    content: " ";
-    display: block;
-    position: absolute;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    right: 0;
-    background: rgba(18, 16, 16, 0.1);
-    opacity: 0;
-    z-index: 2;
-    pointer-events: none;
-    animation: flicker 0.15s infinite;
-  }
-
-  @keyframes flicker {
-    0% { opacity: 0.027951730303372957; }
-    5% { opacity: 0.03893325695286576; }
-    ...
-  }
-  */
+  @media (prefers-reduced-motion: reduce) { .scanlines { animation: none; } }
 </style>

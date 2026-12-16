@@ -1,0 +1,50 @@
+---
+import type { CategoryTreeEntry } from '../lib/posts';
+import { getPostPath } from '../lib/routes';
+
+interface Props {
+  groups: [string, (CategoryTreeEntry & { category?: string })[]][];
+}
+const { groups } = Astro.props;
+---
+{groups.length > 1 &&
+  <nav class="jump" aria-label="跳到分组">
+    {groups.map(([name]) => <a href={'#' + encodeURIComponent(name)}>{name}</a>)}
+  </nav>
+}
+{groups.map(([name, posts]) => (
+  <section id={name}>
+    <h2 class="group-title">{name}<small>{posts.length} 篇</small></h2>
+    <ul>
+      {posts.map(({ slug, date, title, category }) => {
+        const day = date.toISOString().slice(0, 10);
+        return <li>
+          <a href={getPostPath(slug)}>
+            <time datetime={day}>{category ? day.slice(5) : day}</time>
+            <span>{title}</span>
+            {category && <small>{category}</small>}
+          </a>
+        </li>;
+      })}
+    </ul>
+  </section>
+))}
+{!groups.length && <p>这里还没有文章。</p>}
+
+<style>
+  .jump { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; }
+  section { scroll-margin-top: 20px; }
+  ul { list-style: none; }
+  li + li { border-top: 1px dotted var(--rule); }
+  section li a { display: flex; gap: 16px; align-items: baseline; padding: 10px 4px; font-size: 17px; }
+  section li a:visited { color: var(--link-visited); }
+  section li a:hover { background: var(--panel); text-decoration: none; }
+  a:hover span { text-decoration: underline; }
+  time { font: 13px ui-monospace, monospace; color: var(--muted); flex-shrink: 0; }
+  small { font-size: 13px; color: var(--muted); white-space: nowrap; margin-left: auto; }
+  @media (max-width: 560px) {
+    section li a { padding: 10px 0; gap: 11px; font-size: 16px; }
+    a small { display: none; }
+    time { font-size: 12px; }
+  }
+</style>

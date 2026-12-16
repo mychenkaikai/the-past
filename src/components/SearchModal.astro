@@ -1,97 +1,44 @@
 ---
 import Search from './Search.astro';
-import WindowFrame from './WindowFrame.astro';
 ---
-
-<div class="search-modal" data-search-modal-root hidden>
-  <div class="modal-overlay"></div>
-  <div class="modal-content">
-    <WindowFrame title="🔎 Find Relics">
-      <div class="search-container">
-        <Search />
-        <div class="modal-actions">
-          <button type="button" data-search-close>Close</button>
-        </div>
-      </div>
-    </WindowFrame>
+<dialog data-search-modal-root aria-label="搜索文章">
+  <div class="search-title">
+    <strong>搜索文章</strong>
+    <form method="dialog"><button type="submit" data-search-close>关闭</button></form>
   </div>
-</div>
+  <Search />
+</dialog>
 
-<script is:inline>
-  document.querySelectorAll('[data-search-modal-root]').forEach((modalRoot) => {
-    const modal = modalRoot;
-    const shellRoot = modal.closest('[data-site-shell]') || document;
-    const overlay = modal.querySelector('.modal-overlay');
-    const closeBtn = modal.querySelector('[data-search-close]');
-
-    const closeSearch = () => {
-      modal.hidden = true;
-    };
-
-    const openSearch = () => {
-      modal.hidden = false;
-
-      window.setTimeout(() => {
-        const input = modal.querySelector('input');
-
-        if (input) {
-          input.focus();
-        }
-      }, 100);
-    };
-
-    shellRoot.addEventListener('site-search:open', openSearch);
-    overlay?.addEventListener('click', closeSearch);
-    closeBtn?.addEventListener('click', closeSearch);
-
-    document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape' && !modal.hidden) {
-        closeSearch();
-      }
+<script>
+  document.querySelectorAll<HTMLDialogElement>('[data-search-modal-root]').forEach(modal => {
+    modal.closest('[data-site-shell]')?.addEventListener('site-search:open', () => {
+      modal.showModal();
+      modal.querySelector('input')?.select();
+    });
+    modal.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || event.isComposing) return;
+      event.preventDefault();
+      modal.close();
+    });
+    modal.addEventListener('click', event => {
+      if (event.target === modal) modal.close();
     });
   });
 </script>
 
-
 <style>
-  .search-modal {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 10000;
+  dialog {
+    width: min(600px, 92vw);
+    max-height: min(680px, 82dvh);
+    margin: 10dvh auto auto;
+    font: 16px/1.6 "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    border: 1px solid #456583;
+    border-radius: 6px;
+    color: #213b55;
+    background: white;
+    box-shadow: 0 10px 50px #0d253e61;
   }
-
-  .modal-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.5);
-    backdrop-filter: blur(2px);
-  }
-
-  .modal-content {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 90%;
-    max-width: 600px;
-  }
-
-  .search-container {
-    padding: 10px;
-  }
-
-  .modal-actions {
-    margin-top: 10px;
-    text-align: right;
-  }
-
-  [data-search-close] {
-    min-width: 80px;
-  }
+  dialog::backdrop { background: #071e3666; backdrop-filter: blur(3px); }
+  .search-title { padding: 10px 20px; background: linear-gradient(#e9f5ff,#d6e8f6); border-bottom: 1px solid #b7cddf; display: flex; justify-content: space-between; align-items: center; }
+  .search-title button[data-search-close] { padding: 4px 10px; background: #f6fbff; color: #284c6f; border: 1px solid #abbfce; border-radius: 3px; box-shadow: none; font: 14px/1.5 sans-serif; }
 </style>

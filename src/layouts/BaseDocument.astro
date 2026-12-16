@@ -4,9 +4,10 @@
  * 负责文档结构、SEO 元信息和全局样式加载
  */
 
-import { getFaviconPath } from '../lib/routes';
+import { getFaviconPath, withBase } from '../lib/routes';
 
 interface Props {
+  desktop?: boolean;
   title: string;
   description?: string;
   theme?: 'retro-web' | 'win98' | 'winxp' | 'macos9' | 'web1' | 'vista';
@@ -14,7 +15,8 @@ interface Props {
 
 const {
   title,
-  description = '怀旧数字博物馆 - 为高敏人群打造的精神角落',
+  desktop = false,
+  description = '写童年、旧电脑、流行歌曲和游戏的个人随笔。',
   theme = 'retro-web',
 } = Astro.props;
 
@@ -31,7 +33,7 @@ const fullTitle = `${title} | 怀旧数字博物馆`;
 ---
 
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme={theme} data-default-theme={theme}>
+<html lang="zh-CN" data-theme={theme} data-desktop={desktop || undefined}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -43,7 +45,7 @@ const fullTitle = `${title} | 怀旧数字博物馆`;
 
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={Astro.url.pathname.includes('/posts/') ? 'article' : 'website'} />
     <meta property="og:url" content={Astro.url} />
     <meta property="og:site_name" content="怀旧数字博物馆" />
 
@@ -51,12 +53,18 @@ const fullTitle = `${title} | 怀旧数字博物馆`;
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
 
+    <link rel="alternate" type="application/rss+xml" title="怀旧数字博物馆" href={withBase('/rss.xml')} />
     <link rel="icon" type="image/x-icon" href={getFaviconPath()} />
 
     <script is:inline>
-      const fallbackTheme = document.documentElement.dataset.defaultTheme || 'retro-web';
-      const savedTheme = localStorage.getItem('theme') || fallbackTheme;
-      document.documentElement.setAttribute('data-theme', savedTheme);
+      try {
+        const root = document.documentElement;
+        const saved = localStorage.getItem('theme');
+        if (!root.hasAttribute('data-desktop') && ['retro-web', 'web1', 'win98', 'winxp', 'vista', 'macos9'].includes(saved)) {
+          root.dataset.theme = saved;
+        }
+        if (localStorage.getItem('crt_enabled') === 'true') root.dataset.crt = 'on';
+      } catch {}
     </script>
   </head>
   <body>

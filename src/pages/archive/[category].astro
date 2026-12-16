@@ -1,0 +1,23 @@
+---
+import ContentLayout from '../../layouts/ContentLayout.astro';
+import PostGroups from '../../components/PostGroups.astro';
+import { getCategoryTree } from '../../lib/posts';
+import { getArchivePath } from '../../lib/routes';
+
+export async function getStaticPaths() {
+  const tree = await getCategoryTree();
+  return Object.entries(tree).map(([category, subcategories]) => ({
+    params: { category },
+    props: { groups: Object.entries(subcategories) },
+  }));
+}
+
+const { category } = Astro.params;
+const { groups } = Astro.props;
+const count = groups.reduce((sum, [, entries]) => sum + entries.length, 0);
+---
+<ContentLayout title={category} category={category} description={`收录在“${category}”里的 ${count} 篇文章。`}>
+  <div class="location"><a href={getArchivePath()}>← 文章归档</a></div>
+  <div class="heading"><h1>{category}</h1><span>共 {count} 篇</span></div>
+  <PostGroups {groups} />
+</ContentLayout>

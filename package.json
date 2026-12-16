@@ -6,7 +6,7 @@
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro check && astro build && pagefind --site dist",
-    "build:cf": "astro check && astro build",
+    "build:cf": "npm run build",
     "preview": "astro preview",
     "astro": "astro"
   },

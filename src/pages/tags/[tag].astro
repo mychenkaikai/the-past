@@ -1,72 +1,35 @@
 ---
 import ContentLayout from '../../layouts/ContentLayout.astro';
-import WindowFrame from '../../components/WindowFrame.astro';
-import { getPublishedPosts, getPostsByTag, getTags } from '../../lib/posts';
-import { getPostPath, getTagIndexPath } from '../../lib/routes';
+import { getTagIndex } from '../../lib/posts';
+import { getPostPath, getTagIndexPath, getTagPath } from '../../lib/routes';
 
 export async function getStaticPaths() {
-  const allPosts = await getPublishedPosts();
-  const uniqueTags = getTags(allPosts);
-
-  return uniqueTags.map((tag) => {
-    const filteredPosts = getPostsByTag(allPosts, tag);
-    return {
-      params: { tag },
-      props: { posts: filteredPosts },
-    };
-  });
+  const tags = await getTagIndex();
+  return tags.map(({tag, posts}) => ({ params: { tag }, props: { posts } }));
 }
-
 const { tag } = Astro.params;
 const { posts } = Astro.props;
-
-// Sort posts by date
-posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const more = [...new Set(posts.flatMap(post => post.data.tags))].filter(name => name !== tag).slice(0, 8);
 ---
-
-<ContentLayout title={`Tag: ${tag}`} currentPath="/tags">
-  <WindowFrame title={`🏷️ Tag: ${tag}`}>
-    <ul class="post-list tree-view">
-      {posts.map((post) => (
-        <li>
-          <a href={getPostPath(post.slug)}>
-            {post.data.title}
-          </a>
-          <span style="float: right; color: #666;">
-            {post.data.date.toISOString().split('T')[0]}
-          </span>
-        </li>
-      ))}
-    </ul>
-  </WindowFrame>
-
-  <div style="text-align: center; margin-top: 20px;">
-    <a href={getTagIndexPath()} class="back-link">← All Tags</a>
-  </div>
+<ContentLayout title={`标签 · ${tag}`} description={`关于“${tag}”的 ${posts.length} 篇随笔。`}>
+  <div class="location"><a href={getTagIndexPath()}>← 所有标签</a></div>
+  <div class="heading"><h1>#{tag}</h1><span>共 {posts.length} 篇</span></div>
+  {posts.map(({slug, data}) => (
+    <section>
+      <time>{data.date.toISOString().slice(0,10)}</time>
+      <h2><a href={getPostPath(slug)}>{data.title}</a></h2>
+      <p>{data.description}</p>
+    </section>
+  ))}
+  {more.length > 0 && <>
+    <h2 class="group-title">相关标签</h2>
+    <div class="location">{more.map(name => <a href={getTagPath(name)}>#{name}</a>)}</div>
+  </>}
 </ContentLayout>
 
 <style>
-  .post-list {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  
-  .post-list li {
-    padding: 8px;
-    border-bottom: 1px dotted #808080;
-  }
-  
-  .post-list li:last-child {
-    border-bottom: none;
-  }
-  
-  .post-list a {
-    text-decoration: none;
-    font-weight: bold;
-  }
-  
-  .post-list a:hover {
-    text-decoration: underline;
-  }
+  section { padding: 20px 0; border-top: 1px solid var(--rule); }
+  time { font: 13px monospace; color: var(--muted); float: right; margin: 6px 0 4px 12px; }
+  h2 { font-size: 20px; margin: 0 0 8px; }
+  p { margin: 0; color: var(--muted); }
 </style>

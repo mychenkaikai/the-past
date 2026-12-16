@@ -1,72 +1,40 @@
----
-/**
- * ThemeSelector - 主题切换组件 & CRT 开关
- */
----
-
-<div class="theme-controls">
-  <div class="field-row">
-    <label for="theme-select">Theme:</label>
+<div class="theme-controls" data-reading-options>
+  <label>
+    阅读主题
     <select id="theme-select">
-      <option value="retro-web">Retro Web (90s)</option>
+      <option value="retro-web">经典网页</option>
       <option value="win98">Windows 98</option>
       <option value="winxp">Windows XP</option>
       <option value="vista">Windows Vista</option>
       <option value="macos9">Mac OS 9</option>
-      <option value="web1">Web 1.0 (Portal)</option>
+      <option value="web1">门户网站</option>
     </select>
-  </div>
-  
-  <div class="field-row">
-    <input type="checkbox" id="crt-toggle">
-    <label for="crt-toggle">CRT Effect</label>
-  </div>
+  </label>
+  <label><input type="checkbox" id="crt-toggle" /> 扫描线</label>
 </div>
 
 <script>
-  const select = document.getElementById('theme-select') as HTMLSelectElement;
-  const crtToggle = document.getElementById('crt-toggle') as HTMLInputElement;
-  
-  if (select) {
-    const fallbackTheme = document.documentElement.dataset.defaultTheme || 'retro-web';
-    const currentTheme = localStorage.getItem('theme') || fallbackTheme;
-    select.value = currentTheme;
-    // Ensure document attribute is synced if it wasn't set by inline script
-    if (!document.documentElement.getAttribute('data-theme')) {
-       document.documentElement.setAttribute('data-theme', currentTheme);
-    }
-
-    select.addEventListener('change', (e) => {
-      const theme = (e.target as HTMLSelectElement).value;
-      document.documentElement.setAttribute('data-theme', theme);
-      localStorage.setItem('theme', theme);
-      window.dispatchEvent(new CustomEvent('site-theme-change', { detail: { theme } }));
+  document.querySelectorAll('[data-reading-options]').forEach(controls => {
+    const root = document.documentElement;
+    const select = controls.querySelector('select')!;
+    const crt = controls.querySelector('input')!;
+    select.value = root.dataset.theme!;
+    crt.checked = root.dataset.crt === 'on';
+    select.addEventListener('change', () => {
+      root.dataset.theme = select.value;
+      try { localStorage.setItem('theme', select.value); } catch {}
+      window.dispatchEvent(new CustomEvent('site-theme-change', { detail: { theme: select.value } }));
     });
-  }
-
-  if (crtToggle) {
-    // Init CRT
-    const enabled = localStorage.getItem('crt_enabled') === 'true';
-    crtToggle.checked = enabled;
-    
-    crtToggle.addEventListener('change', (e) => {
-      const isEnabled = (e.target as HTMLInputElement).checked;
-      localStorage.setItem('crt_enabled', isEnabled.toString());
-      window.dispatchEvent(new CustomEvent('site-crt-toggle', { detail: { enabled: isEnabled } }));
+    crt.addEventListener('change', () => {
+      root.dataset.crt = crt.checked ? 'on' : 'off';
+      try { localStorage.setItem('crt_enabled', String(crt.checked)); } catch {}
     });
-  }
+  });
 </script>
 
 <style>
-  .theme-controls {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-  }
-  
-  .field-row {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-  }
+  .theme-controls, label { display: flex; align-items: center; gap: 6px; }
+  .theme-controls { gap: 16px; }
+  .theme-controls select { font: inherit; color: #283d54; padding: 5px; border: 1px solid #96abba; background: #fff; border-radius: 2px; box-shadow: none; }
+  label { cursor: pointer; }
 </style>

@@ -1,93 +1,61 @@
 ---
-import WindowFrame from './WindowFrame.astro';
-
 interface Props {
-  platform: 'bilibili' | 'youtube';
+  platform: 'bilibili' | 'youtube' | 'local';
   id: string;
   title: string;
 }
 
 const { platform, id, title } = Astro.props;
+const videoId = encodeURIComponent(id);
+const src = platform === 'bilibili'
+  ? `https://player.bilibili.com/player.html?bvid=${videoId}&page=1&high_quality=1&danmaku=0&autoplay=1`
+  : `https://www.youtube.com/embed/${videoId}?autoplay=1`;
+const href = platform === 'bilibili' ? `https://www.bilibili.com/video/${videoId}/` : `https://youtu.be/${videoId}`;
 ---
-
-<WindowFrame title={title}>
-  <div class="video-container" data-video-root data-platform={platform} data-id={id}>
-    <div class="video-placeholder">
-      <div class="play-button">▶</div>
-      <p>Click to Load Video</p>
-    </div>
-  </div>
-</WindowFrame>
-
+<div class="video-box" data-video-root data-pagefind-ignore>
+  {platform === 'local' ? <video src={id} controls preload="none" aria-label={title}></video> : (
+    <>
+      <button type="button" data-video-src={src} aria-expanded="false">
+        <span aria-hidden="true"></span>
+        <strong>播放视频</strong>
+        <span>{title}</span>
+      </button>
+      <div class="player" hidden></div>
+      <a href={href} target="_blank" rel="noreferrer">在 {platform === 'bilibili' ? '哔哩哔哩' : 'YouTube'} 打开 ↗</a>
+    </>
+  )}
+</div>
 <script>
-  document.querySelectorAll('[data-video-root]').forEach((containerElement) => {
-    const container = containerElement as HTMLElement;
-    const placeholder = container.querySelector('.video-placeholder') as HTMLElement;
-
-    if (placeholder) {
-      placeholder.addEventListener('click', () => {
-        const platform = container.dataset.platform;
-        const id = container.dataset.id;
-
-        let iframeSrc = '';
-        if (platform === 'bilibili') {
-          iframeSrc = `//player.bilibili.com/player.html?bvid=${id}&page=1&high_quality=1&danmaku=0`;
-        } else if (platform === 'youtube') {
-          iframeSrc = `https://www.youtube.com/embed/${id}?autoplay=1`;
-        }
-        
-        if (iframeSrc) {
-          const iframe = document.createElement('iframe');
-          iframe.src = iframeSrc;
-          iframe.setAttribute('frameborder', '0');
-          iframe.setAttribute('allowfullscreen', 'true');
-          iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
-          iframe.style.position = 'absolute';
-          iframe.style.top = '0';
-          iframe.style.left = '0';
-          iframe.style.width = '100%';
-          iframe.style.height = '100%';
-          
-          container.innerHTML = '';
-          container.appendChild(iframe);
-        }
-      });
-    }
+  document.querySelectorAll<HTMLButtonElement>('[data-video-src]').forEach(button => {
+    const player = button.nextElementSibling as HTMLElement;
+    button.addEventListener('click', () => {
+      if (player.hidden) {
+        const iframe = document.createElement('iframe');
+        iframe.title = button.lastElementChild!.textContent!;
+        iframe.allowFullscreen = true;
+        iframe.allow = 'autoplay; picture-in-picture';
+        iframe.src = button.dataset.videoSrc!;
+        player.replaceChildren(iframe);
+      } else {
+        player.replaceChildren();
+      }
+      player.hidden = !player.hidden;
+      button.setAttribute('aria-expanded', String(!player.hidden));
+      button.querySelector('strong')!.textContent = player.hidden ? '播放视频' : '关闭视频';
+    });
   });
 </script>
-
 <style>
-  .video-container {
-    position: relative;
-    padding-bottom: 56.25%; /* 16:9 aspect ratio */
-    height: 0;
-    background: #000;
-    overflow: hidden;
+  .video-box { margin-top: 26px; font: 14px/1.6 "PingFang SC", "Microsoft YaHei", sans-serif; text-align: right; }
+  .video-box button[data-video-src] {
+    display: flex; align-items: center; gap: 10px; padding: 12px 14px;
+    font: inherit; text-align: left; background: var(--panel); color: var(--ink);
+    border: 1px solid var(--rule); border-radius: 3px; width: 100%; box-shadow: none;
   }
-  
-  .video-placeholder {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    background: linear-gradient(45deg, #222, #333);
-    color: #fff;
-    transition: background 0.3s;
-  }
-  
-  .video-placeholder:hover {
-    background: linear-gradient(45deg, #333, #444);
-  }
-  
-  .play-button {
-    font-size: 48px;
-    margin-bottom: 10px;
-    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-  }
+  .video-box button[data-video-src]:hover { border-color: var(--accent); }
+  button span:first-child { border: 6px solid transparent; border-right: 0; border-left: 9px solid var(--accent); }
+  button[aria-expanded=true] span:first-child { border: 5px solid var(--accent); }
+  strong { color: var(--accent); white-space: nowrap; }
+  .video-box a { display: inline-block; margin-top: 6px; font-size: 13px; }
+  video, .player :global(iframe) { display: block; border: 0; width: 100%; aspect-ratio: 16/9; }
 </style>
