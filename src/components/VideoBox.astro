@@ -25,28 +25,6 @@ const href = platform === 'bilibili' ? `https://www.bilibili.com/video/${videoId
     </>
   )}
 </div>
-<script>
-  document.addEventListener('astro:page-load', () => {
-    document.querySelectorAll<HTMLButtonElement>('[data-video-src]').forEach(button => {
-      const player = button.nextElementSibling as HTMLElement;
-      button.addEventListener('click', () => {
-        if (player.hidden) {
-          const iframe = document.createElement('iframe');
-          iframe.title = button.lastElementChild!.textContent!;
-          iframe.allowFullscreen = true;
-          iframe.allow = 'autoplay; picture-in-picture';
-          iframe.src = button.dataset.videoSrc!;
-          player.replaceChildren(iframe);
-        } else {
-          player.replaceChildren();
-        }
-        player.hidden = !player.hidden;
-        button.setAttribute('aria-expanded', String(!player.hidden));
-        button.querySelector('strong')!.textContent = player.hidden ? '播放视频' : '关闭视频';
-      });
-    });
-  });
-</script>
 <style>
   .video-box { margin-top: 26px; font: 14px/1.6 "PingFang SC", "Microsoft YaHei", sans-serif; text-align: right; }
   .video-box button[data-video-src] {

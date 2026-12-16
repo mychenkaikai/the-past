@@ -21,12 +21,28 @@
 #desktop-shell[data-desktop-skin="win2000"] .reader {
   --accent: #000087;
   --rule: #c0c0c0;
-  --panel: #f4f4f4;
+  --panel: #fff;
+  --tree-line: #858585;
+  --selection: #000080;
+  --directory-ink: #161616;
+  --directory-heading: #c0c0c0;
   --muted: #515c70;
   --ink: #141414;
   font-family: Tahoma, SimSun, sans-serif;
 }
-#desktop-shell[data-desktop-skin="xp"] .reader { --accent: #164a97; --panel: #ecf3ff; }
+#desktop-shell[data-desktop-skin="win2000"] .reader { --directory-heading: #d4d0c8; --selection: #0a246a; }
+#desktop-shell[data-desktop-skin="xp"] .reader {
+  --accent: #164a97;
+  --panel: #f2f6ff;
+  --directory-heading: linear-gradient(110deg,#fff,#cfddfb);
+  --directory-ink: #164799;
+  --selection: #316ac5;
+}
+#desktop-shell[data-desktop-skin="osx"] .reader {
+  --directory-heading: linear-gradient(#eff1f4,#ced5de);
+  --directory-ink: #354555;
+  --selection: #4879af;
+}
 #desktop-shell[data-desktop-skin="osx"] .reader { --accent: #254c75; --panel: #eceef2; }
 #desktop-shell .reader[data-paper="win98"] { --accent: #000080; --panel: #efefef; }
 #desktop-shell .reader[data-paper="winxp"] { --accent: #175197; --panel: #eaf1ff; }
@@ -35,11 +51,11 @@
 #desktop-shell .reader[data-paper="web1"] { --accent: #039; --panel: #f5f5f5; --book: "Microsoft YaHei", sans-serif; }
 #desktop-shell .reader[data-paper="retro-web"] { --accent: #0000ce; --panel: #fff; }
 #desktop-shell .reader[data-paper="retro-web"] a { text-decoration: underline; }
-.reader .main-layout { min-height: 100%; }
+.reader .main-layout { min-height: 100cqh; }
 .reader a { text-underline-offset: .22em; }
 .reader :is(main,footer) a { color: var(--accent); text-decoration: none; }
 .reader :is(main,footer) a:hover { color: var(--link-hover-text); background: none; text-decoration: underline; }
-.main-layout { display: grid; grid-template-columns: 206px minmax(0, 1fr); }
+.main-layout { display: grid; grid-template-columns: 200px minmax(0, 1fr); }
 .reader main { min-width: 0; padding: 30px clamp(30px, 5cqi, 62px) 42px; max-width: 850px; width: 100%; margin-inline: auto; overflow-wrap: anywhere; }
 .reader main:focus { outline: none; }
 .reader main h1 { font: bold clamp(27px, 3.4cqi, 36px)/1.4 var(--book); text-wrap: pretty; margin: 0; color: #132e44; }
@@ -58,11 +74,33 @@
 .group-title::after { content: ''; height: 1px; flex: 1; background: var(--rule); }
 .reader .group-title small { font-size: 13px; font-weight: normal; color: var(--muted); }
 
+/* Period web typography stays within the document, separate from the toolbar. */
+#desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .directory {
+  border-right: 3px double #999;
+}
+#desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .reader main a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+#desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .reader main h1 {
+  color: var(--accent);
+  font-size: clamp(24px, 3cqi, 30px);
+}
+#desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .byline {
+  border-bottom: 3px double #a2a6ac;
+}
+#desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .reader .prose { color: #111; }
+.reader .byline { text-align: center; }
+.reader .byline .location { justify-content: center; }
+.reader .byline time { font: 13px Tahoma, sans-serif; }
+
 @container (max-width: 760px) {
   .main-layout { display: block; }
   .reader main { padding: 24px clamp(18px, 5cqi, 40px) 34px; }
   .reader .prose { font-size: var(--article-size, 17px); line-height: 1.88; }
   .reader .location { font-size: 13px; }
+  .reader .directory { border-right: 0 !important; }
 }
 @media print {
   html[data-desktop] body, #desktop-shell, #desktop-shell .aero-window.browser-window, #desktop-shell .browser-window .window-interior {

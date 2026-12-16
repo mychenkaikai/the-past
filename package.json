@@ -21,6 +21,7 @@
   },
   "devDependencies": {
     "@astrojs/sitemap": "^3.7.0",
-    "pagefind": "^1.4.0"
+    "pagefind": "^1.4.0",
+    "parse5": "^7.3.0"
   }
 }

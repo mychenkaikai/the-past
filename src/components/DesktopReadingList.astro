@@ -28,7 +28,7 @@ const groups = Array.from({ length: Math.ceil(selected.length / 3) }, (_, i) => 
     <div aria-live="polite">
       {groups.map((group, i) => <ul hidden={i > 0}>
         {group.map(({slug, data}) => <li>
-          <a href={getPostPath(slug)}>
+          <a href={getPostPath(slug)} data-initial-read={i === 0 || undefined}>
             <svg width="18" height="21" viewBox="0 0 18 21" aria-hidden="true">
               <path fill="#f8fcff" stroke="#7d9bb6" d="M1.5 1.5h10l5 5v13h-15z" />
               <path fill="#c7e5f7" stroke="#7d9bb6" d="M11.5 1.5v5h5"/>

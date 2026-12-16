@@ -44,7 +44,7 @@ const destinations = [
 
   <section class="aero-window" data-aero-window data-window="center" aria-label="欢迎中心" tabindex="-1">
     <header class="aero-titlebar" data-drag-handle>
-      <div class="window-caption"><VistaIcon name="computer" size={18}/><span data-caption>欢迎中心</span></div>
+      <div class="window-caption"><VistaIcon name="documents" size={18}/><span data-caption>欢迎中心</span></div>
       <div class="caption-buttons">
         <button data-minimize title="最小化" aria-label="最小化"><span class="minimize-mark"></span></button>
         <button data-maximize title="最大化" aria-label="最大化"><span class="maximize-mark"></span></button>
@@ -55,13 +55,13 @@ const destinations = [
       <button class="back-button" data-back aria-label="后退" title="后退" disabled>←</button>
       <button class="forward-button" data-forward aria-label="前进" title="前进" disabled>→</button>
       <span class="navigation-caret" aria-hidden="true">▾</span>
-      <div class="address-bar"><VistaIcon name="computer" size={16}/><button data-open="welcome">桌面</button><span class="crumb-arrow">›</span><span data-address>欢迎中心</span></div>
+      <div class="address-bar"><button data-open="welcome">桌面</button><span class="crumb-arrow">›</span><span data-address>欢迎中心</span></div>
       <button class="help-button" data-open="help" aria-label="帮助" title="桌面使用帮助">?</button>
     </div>
     <div class="window-interior">
       <section data-view="welcome">
         <div class="welcome-banner">
-          <img class="desk-illustration" src={withBase('/images/desktop/writing-desk.svg')} width="320" height="112" alt="" />
+          <div class="welcome-landscape" aria-hidden="true"></div>
           <div class="welcome-copy">
             <Heading class="museum-title">怀旧数字博物馆</Heading>
             <p>从放学路上的小卖部，写到家里的旧电脑。</p>
@@ -108,7 +108,7 @@ const destinations = [
       </section>
       <section data-view="help" hidden><div class="simple-panel help-panel"><h2 class="panel-title">桌面使用帮助</h2><p>点文章会在桌面上打开浏览器。按 / 键可以搜索文章。</p><ul><li>点击桌面图标，打开对应窗口。</li><li>拖动标题栏，调整窗口位置。</li><li>标题栏可以最小化、最大化和关闭窗口。</li><li>点击任务栏切换窗口。最小化浏览器会保留阅读位置，关闭它可回到桌面。</li><li>点击“更换桌面”，切换 Windows 和 Mac 外观。</li></ul></div></section>
     </div>
-    <div class="window-status"><VistaIcon name="computer" size={17}/><span data-status>怀旧数字博物馆</span><span class="resize-grip" aria-hidden="true">◢</span></div>
+    <div class="window-status"><span data-status>怀旧数字博物馆</span><span class="resize-grip" aria-hidden="true">◢</span></div>
   </section>
 
   <section class="aero-window browser-window" data-window="browser" data-browser-window hidden={home} aria-label="网页浏览器" tabindex="-1">
@@ -133,7 +133,13 @@ const destinations = [
     <div class="window-status" data-browser-status>
       <span class="browser-icon" aria-hidden="true"></span><span data-progress>完成</span>
       <span class="status-spacer"></span>
-      <span class="status-zone"><VistaIcon name="network" size={16}/>Internet</span>
+      <span class="status-zone">
+        <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true">
+          <circle cx="8" cy="8" r="7" fill="#589adb" stroke="#315780"/>
+          <path fill="#a2d875" d="m2 5 3-3 4 1-1 3-4 1 2 3 2 1-2 3-3-4zM11 4l3 2-2 6-3-4z"/>
+          <path d="M1 8h14M8 1c-5 3-5 11 0 14M8 1c5 3 5 11 0 14" fill="none" stroke="#efffff" opacity=".7" stroke-width=".8"/>
+        </svg>Internet
+      </span>
       <span class="resize-grip" aria-hidden="true">◢</span>
     </div>
   </section>
@@ -148,14 +154,17 @@ const destinations = [
   <div class="desktop-signature"><span data-signature-brand>Windows Vista</span><span class="signature-edition">怀旧数字博物馆</span></div>
 
   <section class="start-menu" data-start-menu hidden aria-label="开始菜单">
-    <div class="start-programs"><div class="start-program-list">{[{icon:'computer', label:'欢迎中心', action:'welcome'}, {icon:'folder',label:'个人文件夹',action:'files'}, {icon:'paint',label:'个性化',action:'appearance'}, {icon:'network',label:'网络和共享中心',action:'network'}, {icon:'recycle',label:'回收站',action:'recycle'}].map(item => <button data-open={item.action} data-program={item.label}><VistaIcon name={item.icon} size={34}/><span>{item.label}</span></button>)}<div class="start-separator"></div>{destinations.map(item => <a href={item.href} data-program={item.title}><VistaIcon name={item.icon} size={34}/><span>{item.title}</span></a>)}<p class="start-empty" data-start-empty hidden>没有找到匹配的项目</p></div><button class="all-programs" data-all-programs><span>▸</span> 所有程序</button><div class="start-search"><input type="search" placeholder="搜索菜单" aria-label="搜索开始菜单" data-start-search/><span aria-hidden="true">⌕</span></div></div>
+    <div class="start-programs"><div class="start-program-list">{[{icon:'documents', label:'欢迎中心', action:'welcome'}, {icon:'folder',label:'个人文件夹',action:'files'}, {icon:'paint',label:'个性化',action:'appearance'}, {icon:'network',label:'网络和共享中心',action:'network'}, {icon:'recycle',label:'回收站',action:'recycle'}].map(item => <button data-open={item.action} data-program={item.label}><VistaIcon name={item.icon} size={34}/><span>{item.label}</span></button>)}<div class="start-separator"></div>{destinations.map(item => <a href={item.href} data-program={item.title}><VistaIcon name={item.icon} size={34}/><span>{item.title}</span></a>)}<p class="start-empty" data-start-empty hidden>没有找到匹配的项目</p></div><button class="all-programs" data-all-programs><span>▸</span> 所有程序</button><div class="start-search"><input type="search" placeholder="搜索菜单" aria-label="搜索开始菜单" data-start-search/><span aria-hidden="true">⌕</span></div></div>
     <div class="start-places"><div class="user-tile"><VistaIcon name="person" size={55}/></div><strong class="user-name">时光访客</strong><button data-open="files">文档</button><a href={getTagIndexPath()}>标签</a><a href={getArchivePath()}>文章</a><div class="places-divider"></div><button data-open="welcome">计算机</button><button data-open="network">网络</button><div class="places-divider"></div><button data-open="appearance">个性化</button><button data-toggle-gadgets>Windows 边栏</button><button data-open="help">帮助和支持</button><div class="start-power"><button data-show-desktop title="显示桌面" aria-label="显示桌面">⏻</button><button data-dismiss-start title="关闭开始菜单" aria-label="关闭开始菜单">▸</button></div></div>
   </section>
 
   <footer class="vista-taskbar">
     <button class="start-button" data-start-toggle aria-label="开始" title="开始" aria-expanded="false"><span class="start-orb"><span class="windows-flag"><i></i><i></i><i></i><i></i></span></span><span class="start-label">开始</span></button>
-    <div class="quick-launch"><button data-show-desktop aria-label="显示桌面" title="显示桌面"><VistaIcon name="computer" size={22}/></button><button data-open="files" aria-label="个人文件夹" title="个人文件夹"><VistaIcon name="folder" size={23}/></button><span class="quick-divider"></span></div>
-    <button class:list={["taskbar-window", { active: home }]} data-taskbar-window aria-label="欢迎中心"><VistaIcon name="computer" size={21}/><span data-taskbar-title>欢迎中心</span></button>
+    <div class="quick-launch"><button data-show-desktop aria-label="显示桌面" title="显示桌面"><svg width="21" height="21" viewBox="0 0 22 22" aria-hidden="true">
+      <path fill="#387ba4" stroke="#21445a" d="M1 2h17v16H1z"/><path fill="#faf4d6" stroke="#315674" d="M5 6h16v14H5z"/>
+      <path fill="#0b4d98" d="M6 7h14v3H6z"/><path d="M8 13h10M8 16h7" stroke="#7a9db0"/>
+    </svg></button><button data-open="files" aria-label="个人文件夹" title="个人文件夹"><VistaIcon name="folder" size={23}/></button><span class="quick-divider"></span></div>
+    <button class:list={["taskbar-window", { active: home }]} data-taskbar-window aria-label="欢迎中心"><VistaIcon name="documents" size={21}/><span data-taskbar-title>欢迎中心</span></button>
     <button class:list={["taskbar-window", "browser-task", { active: !home }]} hidden={home} data-browser-task aria-label="网页浏览器">
       <span class="browser-icon" aria-hidden="true"></span><span data-browser-task-title>{title}</span>
     </button>
@@ -294,7 +303,21 @@ const destinations = [
   .vista-desktop .help-button { background:linear-gradient(#a1d9fb,#1768b2); color:#fff; border:1px solid #30779e; border-radius:50%; width:18px; height:18px; font-weight:bold; font-family:Georgia,serif !important; line-height:15px; margin:0 4px 0 7px; }
   .window-interior { border:1px solid #557380; background:white; box-shadow:0 0 0 1px #efffff80; min-height:370px; max-height:calc(100dvh - 225px); overflow:auto; }
   .welcome-banner { position:relative; padding:23px 28px; background:linear-gradient(115deg,#f9fcff,#d9ecfa); border-bottom:1px solid #bad0df; overflow:hidden; }
-  .desk-illustration { position:absolute; height:100%; width:auto; right:0; top:0; mask-image:linear-gradient(to right,transparent,#000 35%); }
+  .welcome-landscape {
+    position:absolute; inset:0 0 0 36%;
+    background: var(--wallpaper) center / cover;
+    mask-image:linear-gradient(to right,transparent,#000 72%);
+  }
+  [data-desktop-skin="xp"] .welcome-landscape { background-image:var(--xp-wallpaper); }
+  [data-desktop-skin="osx"] .welcome-landscape { background-image:var(--osx-wallpaper); }
+  [data-desktop-skin="win98"] .welcome-landscape,
+  [data-desktop-skin="win2000"] .welcome-landscape {
+    background:
+      radial-gradient(ellipse 16% 28% at 60% 58%, #fff 16%, transparent 85%),
+      radial-gradient(ellipse 30% 23% at 74% 64%, #fff 20%, transparent 92%),
+      radial-gradient(ellipse 22% 28% at 92% 25%, #fff9, transparent 83%),
+      linear-gradient(164deg,#327dcd,#8fcafb 64%,#e3f7ff);
+  }
   .welcome-copy { position:relative; z-index:1; }
   .panel-title, .museum-title { font-size:22px; font-weight:400; color:#145288; margin:0 0 7px; line-height:1.4; }
   .welcome-copy .museum-title { font-size:27px; letter-spacing:.04em; color:#124a76; font-weight:600; }
@@ -411,7 +434,6 @@ const destinations = [
   @media (max-width:850px) { .windows-sidebar { width:160px; padding-left:10px; padding-right:12px; }.aero-window { width:calc(100vw - 265px); left:100px; } }
   @media (max-width:700px) { .vista-desktop { min-height:0; }.desktop-shortcuts { top:12px; left:8px; right:8px; flex-direction:row; gap:2px; justify-content:space-evenly; }.vista-desktop .desktop-shortcut { width:20%; min-height:72px; font-size:11px; }.desktop-shortcut :global(svg) { width:40px; height:40px; }.aero-window { top:96px; left:12px; width:calc(100% - 24px); }.window-interior { max-height:calc(100dvh - 250px); min-height:350px; }.windows-sidebar { display:none; }.desktop-signature { bottom:51px; font-size:20px; right:17px; }.quick-launch { display:none; }.vista-desktop .taskbar-window { min-width:125px; }.system-tray { gap:9px; padding-right:9px; }.tray-chevron,.tray-language { display:none; }.start-menu { width:min(390px,100%); grid-template-columns:minmax(0,1fr) 126px; max-height:calc(100% - 66px); }.start-program-list :global(svg) { width:29px; }.explorer-layout { grid-template-columns:110px 1fr; }.explorer-files { padding:20px 10px; gap:12px; }.explorer-files :global(svg) { width:48px; }.simple-panel,.appearance-panel { padding:24px 18px; }.network-map { gap:10px; }.wallpaper-choice { grid-template-columns:120px 1fr !important; }.wallpaper-choice img { width:120px; height:75px; }.help-panel ul { line-height:2; }.maximized { top:0 !important; left:0 !important; }.maximized .window-interior { min-height:0; } }
   @media (max-width:1020px) {
-    .desk-illustration { max-width:52%; object-fit:cover; object-position:80%; mask-image:linear-gradient(to right,transparent,#000 46%); }
     .welcome-links { margin:0 14px; }
     .welcome-link small { display:none; }
     .welcome-copy>p { max-width:48%; }
@@ -421,9 +443,9 @@ const destinations = [
     .welcome-links { gap:0; padding:6px 0; }
     .welcome-link strong { font-size:13px; }
     .welcome-banner { padding:16px; }
+    .welcome-landscape { left:47%; }
     .welcome-copy .museum-title { font-size:22px; }
     .welcome-copy>p { max-width:55%; font-size:13px; }
-    .desk-illustration { max-width:50%; object-position:75%; }
     .welcome-bottom { padding:4px 12px; gap:4px; font-size:12px; }
     .personalize-links { gap:4px; }
     .personalize-links button[data-toggle-gadgets] { display:none; }
@@ -433,7 +455,6 @@ const destinations = [
     .desktop-search { margin-top:9px !important; }
     .desktop-signature { display:none; }
     .welcome-copy .museum-title { font-size:clamp(18px,5vw,22px); }
-    .desk-illustration { width:50%; object-position:72%; }
     .welcome-link :global(svg) { width:34px; height:34px; }
     .desktop-shortcut span { white-space:nowrap; }
     .navigation-caret { display:none; }

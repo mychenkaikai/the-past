@@ -7,14 +7,14 @@ const links = [
   { name: 'tags', label: '标签', href: getTagIndexPath() },
   { name: 'about', label: '关于', href: getAboutPath() },
 ];
-const address = new URL(Astro.url.pathname, Astro.site || Astro.url.origin);
+const address = new URL(path === '/' ? getHomePath() : Astro.url.pathname, Astro.site || Astro.url.origin);
 ---
 <nav class="browser-tools" aria-label="浏览器工具栏">
   <div class="browser-menubar">
     <details>
       <summary>文件(F)</summary>
       <div>
-        <a data-new-tab href={Astro.url.pathname} target="_blank" rel="noopener">在新标签页打开</a>
+        <a data-new-tab href={address.pathname} target="_blank" rel="noopener">在新标签页打开</a>
         <button data-command="print">打印…</button>
         <button data-command="close">关闭窗口</button>
       </div>

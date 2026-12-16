@@ -241,7 +241,7 @@
   #desktop-shell[data-desktop-skin="vista"] .browser-tools .browser-location { display:none; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  #desktop-shell .browser-window.opening { animation: browser-open 150ms ease-out; }
+  #desktop-shell .browser-window.opening { animation: browser-open 90ms ease-out; }
   @keyframes browser-open { from { transform: translate(-16px,12px) scale(.97); opacity: .15; } }
 }
 #desktop-shell .browser-window .window-interior::-webkit-scrollbar { width: 16px; }
@@ -256,9 +256,6 @@
 #desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .browser-window .window-interior {
   scrollbar-color: auto;
 }
-#desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .directory nav a { border-radius: 0; color:#181818; }
-#desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .directory nav a[aria-current] { background: #000080; color: white; border-color: #000080; outline: 1px dotted white; outline-offset: -2px; }
-#desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .directory nav a[aria-current] span { color: white; }
 @media (max-width: 1580px) {
   #desktop-shell:has([data-browser-window]:not([hidden])) .desktop-signature { display: none; }
 }

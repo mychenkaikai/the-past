@@ -257,17 +257,21 @@
 }
 @media(prefers-reduced-motion:reduce) { #desktop-shell[data-desktop-skin="osx"] .vista-taskbar button { transition:none; } }
 /* Version-specific archive assets, at the original desktop icon scale. */
-#desktop-shell .windows-era-icon { display:none; object-fit:contain; flex-shrink:0; }
+#desktop-shell .windows-era-icon {
+  display: none;
+  flex-shrink: 0;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  background: var(--icon-image) center / contain no-repeat;
+}
 #desktop-shell[data-desktop-skin="xp"] .vista-icon { display:none; }
-#desktop-shell[data-desktop-skin="xp"] .windows-era-icon--xp,
-#desktop-shell[data-desktop-skin="win98"] .windows-era-icon--win98,
-#desktop-shell[data-desktop-skin="win2000"] .windows-era-icon--win2000 { display:block; }
-#desktop-shell :is(.windows-era-icon--win98,.windows-era-icon--win2000) { image-rendering:pixelated; }
-#desktop-shell[data-desktop-skin="xp"] .windows-era-icon--xp { image-rendering:auto; }
+#desktop-shell[data-desktop-skin="xp"] .windows-era-icon { display:block; --icon-size:var(--xp-size); --icon-image:var(--icon-xp); }
+#desktop-shell[data-desktop-skin="win98"] .windows-era-icon { display:block; --icon-size:var(--classic-size); --icon-image:var(--icon-98); image-rendering:pixelated; }
+#desktop-shell[data-desktop-skin="win2000"] .windows-era-icon { display:block; --icon-size:var(--classic-size); --icon-image:var(--icon-2000); image-rendering:pixelated; }
 #desktop-shell .desktop-shortcut .windows-era-icon { margin:4px 0; }
 #desktop-shell .quick-launch .windows-era-icon { width:22px; height:22px; }
 #desktop-shell .taskbar-window .windows-era-icon { width:20px; height:20px; }
 #desktop-shell :is(.window-caption,.window-status,.address-bar) .windows-era-icon { width:16px; height:16px; }
 @media(max-width:700px) {
- #desktop-shell .desktop-shortcut .windows-era-icon--xp { width:40px; height:40px; }
+ #desktop-shell[data-desktop-skin="xp"] .desktop-shortcut .windows-era-icon { width:40px; height:40px; }
 }

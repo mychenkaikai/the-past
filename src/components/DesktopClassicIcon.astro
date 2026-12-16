@@ -1,17 +1,20 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { withBase } from '../lib/routes';
-interface Props { name: string; size: number; }
+
+interface Props { name: string; size: number }
 const { name, size } = Astro.props;
-const themes = ['xp', 'win98', 'win2000'] as const;
-const iconName = ['computer','folder','documents','pictures','network','recycle','person','paint','music'].includes(name) ? name : 'documents';
-const xpIcons = import.meta.glob<ImageMetadata>('../assets/desktop/xp/*.png', { eager: true, import: 'default' });
+const icons = import.meta.glob<ImageMetadata>('../assets/desktop/xp/*.png', { eager: true, import: 'default' });
+const icon = icons[`../assets/desktop/xp/${name}.png`] ? name : 'documents';
+const xpSize = size > 80 ? 96 : Math.min(size, 48);
+const classicSize = size > 80 ? 64 : Math.min(size, 32);
+const xp = await getImage({src: icons[`../assets/desktop/xp/${icon}.png`], width: xpSize, height: xpSize, format: 'png'});
 ---
-{themes.map(theme => {
-  const dimension = size > 80 ? (theme === 'xp' ? 96 : 64) : Math.min(size, theme === 'xp' ? 48 : 32);
-  const attributes = { class: `windows-era-icon windows-era-icon--${theme}`, width: dimension, height: dimension, alt: '', 'aria-hidden': 'true' as const, draggable: false };
-  return theme === 'xp'
-    ? <Image {...attributes} src={xpIcons[`../assets/desktop/xp/${iconName}.png`]} format="png" loading="eager"/>
-    : <img {...attributes} src={withBase(`/icons/desktop/${theme}/${iconName}.ico`)} decoding="async"/>;
-})}
+<i class="windows-era-icon" aria-hidden="true" style={{
+  '--icon-xp': `url("${xp.src}")`,
+  '--icon-98': `url("${withBase(`/icons/desktop/win98/${icon}.ico`)}")`,
+  '--icon-2000': `url("${withBase(`/icons/desktop/win2000/${icon}.ico`)}")`,
+  '--xp-size': xpSize + 'px',
+  '--classic-size': classicSize + 'px',
+}}></i>

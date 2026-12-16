@@ -22,22 +22,6 @@ const tags = (await getTagIndex()).sort((a, b) =>
   </div>
 </ContentLayout>
 
-<script>
-  document.addEventListener('astro:page-load', () => {
-    document.querySelectorAll('[data-tags]').forEach(root => {
-      const field = root.querySelector('input')!;
-      const items = root.querySelectorAll<HTMLElement>('[data-tag]');
-      const filter = () => {
-        const term = field.value.trim().toLowerCase();
-        items.forEach(item => item.hidden = !item.dataset.tag!.includes(term));
-        root.querySelector('p')!.hidden = !!root.querySelector('li:not([hidden])');
-      };
-      field.addEventListener('input', filter);
-      filter();
-    });
-  });
-</script>
-
 <style>
   [data-tags] input[type=search] { color: var(--ink); font: inherit; width: 100%; padding: 10px 14px; background: white; border-radius: 3px; border: 1px solid #95aabc; box-shadow: inset 0 1px 3px #3451; }
   ul { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }

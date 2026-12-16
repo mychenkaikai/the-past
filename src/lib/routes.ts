@@ -44,27 +44,27 @@ export function getHomePath() {
 
 export function getArchivePath(category?: string) {
   // Use the directory URL directly so a redirect cannot drop the section hash.
-  return withBase(category ? `/archive/${encodeURIComponent(category)}/` : '/archive');
+  return withBase(category ? `/archive/${encodeURIComponent(category)}/` : '/archive/');
 }
 
 export function getTagIndexPath() {
-  return withBase('/tags');
+  return withBase('/tags/');
 }
 
 export function getTagPath(tag: string) {
-  return withBase(`/tags/${encodeURIComponent(tag)}`);
+  return withBase(`/tags/${encodeURIComponent(tag)}/`);
 }
 
 export function getAboutPath() {
-  return withBase('/about');
+  return withBase('/about/');
 }
 
 export function getPostPath(slug: string) {
-  return withBase(`/posts/${slug}`);
+  return withBase(`/posts/${slug}/`);
 }
 
 export function getFaviconPath() {
-  return withBase('/icons/desktop/win98/computer.ico');
+  return withBase('/icons/desktop/win98/documents.ico');
 }
 
 export function getPagefindAssetPath(assetName: string) {

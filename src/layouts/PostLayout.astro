@@ -19,12 +19,13 @@ const day = (d: Date) => d.toISOString().slice(0, 10);
   {bgm && <MusicPlayer tracks={Array.isArray(bgm) ? bgm : [bgm]} autoplay={!Array.isArray(bgm) && bgm.autoplay} />}
   <article data-pagefind-body>
     <header class="byline">
+      <h1 data-pagefind-meta="title">{title}</h1>
       <div class="location">
         <a href={getArchivePath(category)}>{category}</a>
         {subcategory && <><span aria-hidden="true">/</span><a href={getArchivePath(category) + '#' + encodeURIComponent(subcategory)}>{subcategory}</a></>}
-        <time datetime={day(date)}>{day(date).replaceAll('-', ' / ')}</time>
+        <span aria-hidden="true">·</span>
+        <time datetime={day(date)}>{day(date)}</time>
       </div>
-      <h1 data-pagefind-meta="title">{title}</h1>
       <span hidden data-pagefind-meta="description">{description}</span>
     </header>
     <div class="prose post-content"><slot /></div>
@@ -48,7 +49,7 @@ const day = (d: Date) => d.toISOString().slice(0, 10);
 
 <style>
   .byline { border-bottom: 1px solid var(--rule); margin-bottom: 26px; padding-bottom: 22px; }
-  .byline time { font: 13px ui-monospace, monospace; margin-left: auto; }
+  .byline .location { margin: 10px 0 0; }
   .post-info { display: flex; flex-wrap: wrap; margin-top: 24px; gap: 8px 15px; font-size: 14px; color: var(--muted); }
   .post-info a::before { content: '#'; }
   .post-info span { margin-left: auto; }

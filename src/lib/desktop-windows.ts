@@ -1,9 +1,12 @@
 import { isTransitionBeforeSwapEvent, navigate, swapFunctions } from 'astro:transitions/client';
 import { normalizePathname } from './routes';
+import { initReaderControls } from './reader-controls';
+import { setupReaderCache } from './reader-cache';
 
 type WindowName = 'center' | 'browser';
 
 export function setupWindows(root: HTMLElement, closeStart: () => void) {
+  setupReaderCache();
   const center = root.querySelector<HTMLElement>('[data-window="center"]')!;
   const browser = root.querySelector<HTMLElement>('[data-browser-window]')!;
   const centerTask = root.querySelector<HTMLButtonElement>('[data-taskbar-window]')!;
@@ -170,6 +173,7 @@ export function setupWindows(root: HTMLElement, closeStart: () => void) {
     back.disabled = index <= 0;
     forward.disabled = index >= lastIndex;
     show('browser', false);
+    initReaderControls(viewport);
     if (!initial) viewport.focus({ preventScroll: true });
     const top = positions.get(index);
     viewport.scrollTop = top ?? 0;

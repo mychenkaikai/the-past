@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
+import { readerCache } from './integrations/reader-cache.mjs';
 // import sitemap from '@astrojs/sitemap';  // 暂时禁用，存在兼容性问题
 
 // 根据环境变量决定部署平台
@@ -36,8 +37,12 @@ export default defineConfig({
   site: config.site,
   base: config.base,
   output: 'static',
+  // Navigation uses the reader bundles. Avoid speculative full-document requests.
+  prefetch: false,
+  vite: { build: { cssCodeSplit: false } },
   integrations: [
-    mdx(),  // 启用 MDX 支持
+    mdx(),
+    readerCache(),
     // sitemap 插件暂时禁用，存在兼容性问题
     // 如需 SEO，可以后续手动创建 sitemap.xml 或升级插件版本
   ],
