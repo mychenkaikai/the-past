@@ -103,3 +103,13 @@
 ### 尚待核对
 
 没有对外部视频、图片逐项核验可用性。普通场景仍是文学描写，尤其游戏、听歌、上网的细节不能当作作者的个人履历。后续可优先对读尚未改动的几篇同类游戏短文，删去反复出现的逐步操作和情绪说明。
+
+## 第九轮　把相近的文章放在一起读
+
+通读并修订 126 篇正文，同时改了 73 条摘要和 11 个标题。沿用原文章地址、日期、分类、标签和媒体配置。
+
+- [手套上的羊肉串味](../src/content/posts/lamb-skewers-gloves.md)保留父亲骑车、五串羊肉的分法和后来在学校写作业时闻到的香味。[一块钱的零食](../src/content/posts/after-school-store.md)里，叔叔仍只占开头几段。[停电的夜晚](../src/content/posts/power-outage-night.md)保留黑暗带来的新鲜与不安、烛光和屋顶的风。三篇的亲历材料范围仍以第三至第六轮的记录为准。
+- [《疯狂赛车》](../src/content/posts/crazy-kart.md)写两辆车互相较劲，[《跑跑卡丁车》](../src/content/posts/kart-rider.md)写驾照考了许多遍却不认识弯道后面的路。[街机厅](../src/content/posts/arcade-hall.md)里看热闹的人终于坐到机器前，才明白身后也有人盯着自己的手。
+- [收件箱里的回形针](../src/content/posts/email-attachments-first-files.md)写邮件里多出来的合影，[打印店里的第二页](../src/content/posts/print-shop-copy-files.md)写挤到下一页的一行字。把前后经过写清楚后，删掉逐步介绍软件的段落。
+
+游戏、上网和听歌部分有根据原稿展开的一般情景，不能据此补写作者本人或亲友的具体履历。外部视频的内容和可用性未逐项复核。
