@@ -103,11 +103,11 @@
   .reader .directory { border-right: 0 !important; }
 }
 @media print {
-  html[data-desktop] body, #desktop-shell, #desktop-shell .aero-window.browser-window, #desktop-shell .browser-window .window-interior {
+  html[data-desktop] body, #desktop-shell, #desktop-shell .aero-window.browser-window, #desktop-shell .browser-surface, #desktop-shell .browser-window .window-interior {
     display: block !important; position: static; width: auto !important; height: auto !important;
     max-height: none; overflow: visible; background: #fff; padding: 0; border: 0; box-shadow: none;
   }
-  #desktop-shell > :not(.browser-window), .browser-window > :not(.window-interior), .reader .directory, .reader .site-footer,
+  #desktop-shell > :not(.browser-window), .browser-window > :not(.browser-surface), .ie-explorer, .reader .directory, .reader .site-footer,
   .reader .video-box, .reader .more, .crt-overlay { display: none !important; }
   .reader .main-layout { display: block; }
   .reader main { padding: 0; }

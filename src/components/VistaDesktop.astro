@@ -3,6 +3,7 @@ import VistaIcon from './VistaIcon.astro';
 import TopNav from './TopNav.astro';
 import '../styles/desktop-browser.css';
 import '../styles/desktop-skins.css';
+import '../styles/ie6.css';
 import DesktopReadingList from './DesktopReadingList.astro';
 import { getPublishedPosts, getTags } from '../lib/posts';
 import { getAboutPath, getArchivePath, getHomePath, getTagIndexPath, withBase } from '../lib/routes';
@@ -29,11 +30,12 @@ const destinations = [
   { icon: 'person', title: '关于本站', description: '这张桌面的来历', href: getAboutPath() },
 ];
 ---
-<div id="desktop-shell" class="vista-desktop" data-vista-desktop data-desktop-skin="vista" data-active-window={home ? "center" : "browser"} data-home={getHomePath()} style={`--wallpaper: url('${withBase('/images/vista/aurora.svg')}'); --xp-wallpaper: url('${withBase('/images/desktop/xp.svg')}'); --osx-wallpaper: url('${withBase('/images/desktop/osx.svg')}')`}>
+<div id="desktop-shell" class="vista-desktop" data-vista-desktop data-desktop-skin="vista" data-active-window={home ? "center" : "browser"} data-home={getHomePath()} style={`--ie-icons: url('${withBase('/icons/desktop/ie6-tools.svg')}'); --wallpaper: url('${withBase('/images/vista/aurora.svg')}'); --xp-wallpaper: url('${withBase('/images/desktop/xp.svg')}'); --osx-wallpaper: url('${withBase('/images/desktop/osx.svg')}')`}>
   <script is:inline>
     try {
       const saved = localStorage.getItem('museum-desktop-skin');
       if (['vista', 'xp', 'win2000', 'win98', 'osx'].includes(saved)) document.getElementById('desktop-shell').dataset.desktopSkin = saved;
+      document.getElementById('desktop-shell').toggleAttribute('data-ie6', saved === 'win98' || saved === 'win2000');
     } catch {}
   </script>
   <nav class="mac-menubar" aria-label="桌面菜单"><button data-open="appearance" aria-label="系统外观"><svg width="16" height="19" viewBox="0 0 24 28" aria-hidden="true"><path fill="currentColor" d="M15 6c2-1 4-4 3-6-3 0-5 2-5 5v1h2ZM20 15c0-3 2-4 3-5-2-3-5-3-6-3-2 0-4 1-5 1S9 7 7 7C3 7 1 10 1 14c0 6 4 13 7 13 2 0 3-1 5-1s3 1 5 1c2 0 5-4 6-7-3-1-4-3-4-5Z"/></svg></button><button data-open="files"><b>Finder</b></button><button data-open="files">文件</button><button data-open="appearance">外观</button><button data-open="welcome">窗口</button><button data-open="help">帮助</button><time data-mac-time></time></nav>
@@ -125,14 +127,26 @@ const destinations = [
       </div>
     </header>
     <TopNav />
-    <div class="window-interior" data-browser-viewport tabindex="0" role="region" aria-label="浏览器内容">
-      <div data-browser-page data-page-title={home ? '' : title}>
-        {!home && <slot />}
+    <div class="browser-surface">
+      <aside class="ie-explorer" data-ie-explorer hidden>
+        <header>
+          <strong data-ie-heading></strong>
+          <button data-ie-action="dismiss" aria-label="关闭浏览器栏" title="关闭"></button>
+        </header>
+        <div class="ie-explorer-tools" data-ie-tools></div>
+        <div class="ie-explorer-content" data-ie-content></div>
+      </aside>
+      <div class="window-interior" data-browser-viewport tabindex="0" role="region" aria-label="浏览器内容">
+        <div data-browser-page data-page-title={home ? '' : title}>
+          {!home && <slot />}
+        </div>
       </div>
     </div>
     <div class="window-status" data-browser-status>
       <span class="browser-icon" aria-hidden="true"></span><span data-progress>完成</span>
       <span class="status-spacer"></span>
+      <span data-ie-only class="status-cell"></span>
+      <span data-ie-only class="status-cell status-security"></span>
       <span class="status-zone">
         <svg width="15" height="15" viewBox="0 0 16 16" aria-hidden="true">
           <circle cx="8" cy="8" r="7" fill="#589adb" stroke="#315780"/>
@@ -142,6 +156,17 @@ const destinations = [
       </span>
       <span class="resize-grip" aria-hidden="true">◢</span>
     </div>
+    <dialog class="ie-about" data-ie-about aria-label="关于 Internet Explorer">
+      <form method="dialog">
+        <header>关于 Internet Explorer<button aria-label="关闭">×</button></header>
+        <div class="ie-about-body">
+          <strong>Microsoft Internet Explorer 6</strong>
+          <p>界面参考版本 6.0 SP1</p>
+          <p>怀旧数字博物馆的站内浏览器，使用当前浏览器渲染网页。</p>
+          <button>确定</button>
+        </div>
+      </form>
+    </dialog>
   </section>
 
   <aside class="windows-sidebar" data-gadgets aria-label="Windows 边栏小工具">
@@ -186,6 +211,7 @@ const destinations = [
     const applySkin = (skin: string, save = true) => {
       if (!skinNames[skin]) skin = 'vista';
       root.dataset.desktopSkin = skin;
+      root.toggleAttribute('data-ie6', skin === 'win98' || skin === 'win2000');
       root.querySelector('.desktop-shortcut[data-open="appearance"] > span')!.textContent = skin === 'osx' ? '系统偏好设置' : '个性化';
       root.querySelectorAll<HTMLButtonElement>('[data-skin-choice]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.skinChoice === skin)));
       root.querySelector('[data-skin-brand]')!.textContent = skinNames[skin];

@@ -2,6 +2,7 @@ import { isTransitionBeforeSwapEvent, navigate, swapFunctions } from 'astro:tran
 import { normalizePathname } from './routes';
 import { initReaderControls } from './reader-controls';
 import { setupReaderCache } from './reader-cache';
+import { setupIE6 } from './ie6';
 
 type WindowName = 'center' | 'browser';
 
@@ -14,6 +15,7 @@ export function setupWindows(root: HTMLElement, closeStart: () => void) {
   const viewport = browser.querySelector<HTMLElement>('[data-browser-viewport]')!;
   const address = browser.querySelector<HTMLInputElement>('#browser-address')!;
   const progress = browser.querySelector<HTMLElement>('[data-progress]')!;
+  const ie6 = setupIE6(root, browser, address, progress);
   const home = root.dataset.home!;
   const tasks = { center: centerTask, browser: browserTask };
   const windows = { center, browser };
@@ -95,6 +97,10 @@ export function setupWindows(root: HTMLElement, closeStart: () => void) {
   let textSize = 18;
   let copiedTimer = 0;
   const updateProgress = () => {
+    if (root.hasAttribute('data-ie6')) {
+      progress.textContent = '完成';
+      return;
+    }
     const range = viewport.scrollHeight - viewport.clientHeight;
     const percent = range > 0 ? Math.round(100 * viewport.scrollTop / range) : 100;
     progress.textContent = viewport.scrollTop > 0 ? `已读 ${Math.min(100, percent)}%` : '完成';
@@ -143,6 +149,7 @@ export function setupWindows(root: HTMLElement, closeStart: () => void) {
   const positions = new Map<number, number>();
   const syncPage = (initial = false) => {
     const title = viewport.querySelector<HTMLElement>('[data-browser-page]')!.dataset.pageTitle;
+    ie6.pageChanged(index, lastIndex, title || '桌面');
     if (title) center.removeAttribute('role');
     else center.setAttribute('role', 'main');
     const opening = browser.hidden;
