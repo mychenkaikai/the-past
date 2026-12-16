@@ -1,0 +1,612 @@
+/* Mac OS X 10.5. Keep the shared desktop's commands and navigation, but
+   move its application menus to the top and the window switcher to the Dock. */
+#desktop-shell:not([data-desktop-skin="osx"]) :is([data-mac-only], .mac-desktop-icon) { display: none !important; }
+#desktop-shell .skin-preview--osx { background-image: url('../assets/desktop/leopard.webp'); }
+#desktop-shell[data-desktop-skin="osx"] {
+  --menu-height: 23px;
+  --bar-height: 86px;
+  --browser-shift: 0px;
+  --browser-width: min(1030px, 100% - 210px);
+  --window-gap: clamp(12px, 5vh, 64px);
+  --finder-width: min(856px, 100% - 230px);
+  --finder-height: min(552px, 100% - var(--bar-height) - var(--menu-height) - 24px);
+  --mac-font: "Lucida Grande", "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --selection: linear-gradient(#629de9,#296ccd);
+  --metal: linear-gradient(#e8e8e8 0, #cdcdcd 23px, #aaa 100%);
+  --button: linear-gradient(#fafafa,#e9e9e9 48%,#dadada 52%,#cfcfcf);
+  --finder-blue: #dbe3ef;
+  --dock-size: clamp(42px, 9.8vw, 68px);
+  --dock-gap: clamp(0px, 1.4vw - 5px, 6px);
+  --mac-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23666' stroke-width='2'%3E%3Ccircle cx='6' cy='6' r='4'/%3E%3Cpath d='m9 9 5 5'/%3E%3C/svg%3E");
+  background: #241935 url('../assets/desktop/leopard.webp') center / cover;
+  color: #141414;
+  font: 13px/1.4 var(--mac-font);
+  & :is(.vista-icon, [data-win-label], .desktop-signature, .start-button, .quick-launch, .system-tray,
+    .start-menu, .navigation-caret, .address-bar, .help-button, .explorer-toolbar, .browser-menubar,
+    .browser-icon, .browser-app, .status-zone) { display: none; }
+  & .desktop-shortcuts { top: 32px; left: auto; right: 12px; }
+  & .desktop-shortcut:not([data-open="welcome"]) { display: none; }
+  & .desktop-shortcut {
+    width: 106px; white-space: nowrap; font: bold 12px var(--mac-font); text-shadow: 0 1px 3px #000, 0 1px 1px #111;
+    &:hover { background: none; box-shadow: none; border-color: transparent; }
+    & span { padding: 2px 6px; margin-top: 1px; border-radius: 10px; }
+    &:hover span { background: #3875d7; text-shadow: none; }
+    & .mac-desktop-icon { width: 52px; height: 52px; filter: drop-shadow(0 2px 2px #0006); }
+  }
+  & :is(button,a,input):focus-visible { outline: 2px solid #4a9fea; outline-offset: -2px; }
+}
+
+/* The menu bar follows the frontmost application, including after minimizing. */
+#desktop-shell[data-desktop-skin="osx"] {
+  & .mac-menubar {
+    position: absolute; z-index: 31; inset: 0 0 auto; height: var(--menu-height);
+    display: flex; align-items: stretch; padding: 0 10px;
+    background: linear-gradient(#ffffffea, #e7e7e7da 55%, #cfcfcfcb);
+    border-bottom: 1px solid #0006; box-shadow: 0 1px 5px #0007, inset 0 1px #fff8;
+    backdrop-filter: blur(13px); color: #141414; text-shadow: 0 1px #ffffff80;
+    user-select: none; font-size: 14px; white-space: nowrap;
+    & details { position: relative; }
+    & summary, & .mac-extras button {
+      list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      padding: 0 9px; height: 100%; border: 0; border-radius: 0;
+    }
+    & summary::-webkit-details-marker { display: none; }
+    & svg { filter: drop-shadow(0 1px #fff6); }
+    & details > div {
+      display: grid; position: absolute; top: 100%; left: 0; padding: 4px 0 5px;
+      min-width: 172px; background: #fffffff5; font-size: 13px; border: 1px solid #0004;
+      border-top: 0; border-radius: 0 0 5px 5px; box-shadow: 0 7px 18px #0005;
+    }
+    & details :is(a,button) {
+      display: block; text-align: left; color: inherit; text-decoration: none;
+      padding: 3px 20px; border: 0; border-radius: 0; line-height: 1.4;
+    }
+    & hr { border: 0; border-top: 1px solid #ccc; margin: 4px 1px; }
+    & details[open] summary, & :is(button:enabled,a):hover { background: linear-gradient(#5393ee,#1760d8); color: white; text-shadow: none; }
+    & button:disabled { color: #999; cursor: default; }
+  }
+  & .mac-extras { margin-left: auto; display: flex; align-items: center; gap: 7px; font-size: 13px; }
+  &:not([data-active-window="browser"]) .mac-menubar :is(.safari-menu,[data-safari-action]) { display: none; }
+}
+
+/* Only the top corners of a document window are rounded. */
+#desktop-shell[data-desktop-skin="osx"] {
+  & .aero-window {
+    padding: 0; border-radius: 6px 6px 0 0; border: 1px solid #0007; background: #ededed;
+    box-shadow: 0 19px 37px #0009, 0 3px 12px #0004; backdrop-filter: none;
+    --chrome: var(--metal);
+  }
+  & [data-window="center"] { border-bottom-left-radius: 5px; border-bottom-right-radius: 5px; }
+  & [data-window="center"] .window-status { border-radius: 0 0 4px 4px; }
+  & [data-window="center"]:not(.maximized) {
+    top: calc(var(--menu-height) + (100% - var(--menu-height) - var(--bar-height) - var(--finder-height)) * .41);
+    left: calc((100% - var(--finder-width)) / 2);
+    width: var(--finder-width); height: var(--finder-height); max-height: none;
+  }
+  & .aero-window.maximized { border-radius: 0; max-height: none; }
+  & .aero-titlebar {
+    height: 23px; position: relative; justify-content: center; border-radius: 5px 5px 0 0;
+    background: var(--chrome) top / 100% 57px; box-shadow: inset 0 1px #fffc;
+  }
+  & .maximized .aero-titlebar { border-radius: 0; }
+  & .window-caption {
+    color: #151515; font: 13px/1.45 var(--mac-font); text-shadow: 0 1px 0 #ffffffb5;
+    max-width: calc(100% - 144px); gap: 3px; white-space: nowrap; padding: 0;
+  }
+  & .window-caption .mac-desktop-icon { width: 16px; height: 16px; }
+  & .caption-buttons {
+    position: absolute; left: 8px; top: 4px; gap: 7px; align-items: center;
+    & button {
+      --rim: #a37523; --top: #ed9717; --bottom: #fff67f; --mark: #70400d;
+      position: relative; width: 14px; height: 14px; border: 1px solid var(--rim); padding: 0;
+      border-radius: 50%; font-size: 0; text-shadow: none; color: var(--mark);
+      background: radial-gradient(ellipse 70% 32% at 50% 16%,#fffe,#fff0 72%),
+        radial-gradient(ellipse 72% 73% at 50% 90%,var(--bottom) 20%,var(--top) 92%);
+      box-shadow: inset 0 1px 2px #0004, 0 1px #fffb, 0 0 1px #0003;
+      &::before { content: ''; position: absolute; inset: -4px; }
+      &:active { filter: brightness(.77); }
+    }
+    & .close-button { order: -1; --rim: #a02924; --top: #e02620; --bottom: #ffb6ab; --mark: #530606; }
+    & [data-maximize] { --rim: #518432; --top: #64ae20; --bottom: #d4ff85; --mark: #274500; }
+    & :is(.minimize-mark,.maximize-mark) { display: none; }
+    &:is(:hover,:focus-within) button::after {
+      content: ''; position: absolute; width: 8px; height: 8px;
+      background: linear-gradient(currentColor,currentColor) center / 100% 1.5px no-repeat;
+    }
+    &:is(:hover,:focus-within) :is(.close-button,[data-maximize])::after {
+      background: linear-gradient(currentColor,currentColor) center / 100% 1.5px no-repeat,
+        linear-gradient(currentColor,currentColor) center / 1.5px 100% no-repeat;
+    }
+    & .close-button::after { transform: rotate(45deg); }
+  }
+  & [data-toolbar] {
+    position: absolute; right: 8px; width: 19px; height: 9px; border: 1px solid #878787;
+    border-radius: 6px; background: linear-gradient(#fff,#c4c4c4 47%,#ddd 55%,#fafafa);
+    box-shadow: 0 1px #fff9,inset 0 1px #fff;
+    &:active { filter: brightness(.8); }
+  }
+  & [data-toolbar-hidden] :is(.navigation-bar,.browser-tools) { display: none; }
+  & [data-toolbar-hidden] .aero-titlebar { background-size: 100% 100%; border-bottom: 1px solid #888; }
+  & .window-interior { border: 0; box-shadow: none; }
+  & .aero-window .window-status {
+    height: 22px; position: relative; border-top: 1px solid #8d8d8d;
+    color: #333; font: 11px var(--mac-font); padding: 0 10px;
+    background: linear-gradient(#d4d4d4,#afafaf); box-shadow: inset 0 1px #fff7;
+    text-shadow: 0 1px #fff9;
+  }
+  & [data-status] { margin: auto; }
+  & .aero-window .resize-grip {
+    font-size: 0; position: absolute; right: 0; bottom: 0; width: 16px; height: 16px;
+    opacity: .83; margin: 0; background: repeating-linear-gradient(135deg,#626262 0 1px,#fff 1px 2px,transparent 2px 4px);
+    clip-path: polygon(100% 0,100% 100%,0 100%);
+  }
+  & [data-window="center"] .resize-grip { cursor: nwse-resize; touch-action: none; }
+  & .maximized .resize-grip { display: none; }
+  &[data-active-window="center"] .browser-window, &[data-active-window="browser"] [data-window="center"] {
+    --chrome: linear-gradient(#fafafa,#d8d8d8);
+    box-shadow: 0 5px 16px #0005;
+    & .caption-buttons:not(:hover) button { --rim: #aaa; --top: #cacaca; --bottom: #eee; }
+    & .window-caption { color: #777; }
+    & :is(.browser-tools,.navigation-bar) { border-color: #aaa; }
+    & .window-status { background: linear-gradient(#eee,#d4d4d4); }
+    & .finder-sidebar [aria-current], & .reading-rows [data-selected], & .directory nav a[aria-current] { background: #a8adb4; }
+  }
+}
+
+/* Segmented navigation buttons, inset search field and Safari 3 bookmarks. */
+#desktop-shell[data-desktop-skin="osx"] {
+  & :is(.navigation-bar,.browser-tools) {
+    background: var(--chrome) bottom / 100% 57px; padding: 3px 9px 7px; gap: 0; height: 34px;
+    border-bottom: 1px solid #777; color: #222; font: 13px var(--mac-font);
+  }
+  & .finder-tools { display: flex; align-items: center; flex: 1; gap: 9px; min-width: 0; margin-left: 11%; }
+  & .finder-views { display: flex; margin-right: 18px; }
+  & [data-window="center"]:not([data-panel="welcome"]) .navigation-bar :is(.finder-views, .finder-open) { display: none; }
+  & :is(.navigation-bar,.browser-tools .browser-actions) button:not([data-ie-only],.help-button) {
+    flex: none; width: 29px; height: 23px; min-height: 0; min-width: 0; border: 1px solid #747474;
+    border-radius: 4px; padding: 0; display: flex; justify-content: center; align-items: center; font-size: 0;
+    background: var(--button); box-shadow: 0 1px #fff7, inset 0 1px #fff8; color: #262626;
+    & svg { filter: drop-shadow(0 1px #fffb); }
+    &:disabled { opacity: 1; border-color: #9f9f9f; color: #999; cursor: default; }
+    &:is([aria-pressed="true"],:enabled:active) {
+      background: linear-gradient(#545454,#808080); color: white; box-shadow: 0 1px #fffa,inset 0 1px 3px #0008;
+      & svg { filter: drop-shadow(0 1px #333); }
+    }
+    &:is(.back-button, [data-browser-back], [data-finder-mode="icons"]) { border-radius: 4px 0 0 4px; }
+    &:is(.forward-button,[data-browser-forward],[data-finder-mode="flow"]) { border-radius: 0 4px 4px 0; border-left: 0; }
+    &[data-finder-mode="list"] { border-radius: 0; border-left: 0; }
+    &:is(.back-button,.forward-button,[data-browser-back],[data-browser-forward])::before {
+      content: ''; width: 9px; height: 9px; background: currentColor; clip-path: polygon(100% 0,0 50%,100% 100%);
+    }
+    &:is(.forward-button,[data-browser-forward])::before { transform: rotate(180deg); }
+    &:is(.mac-search,[data-ie-icon="search"]) {
+      display: flex; justify-content: flex-start; gap: 5px; flex: 0 1 174px; margin-left: auto;
+      border-radius: 14px; background: #fff; color: #777; font: 12px var(--mac-font); white-space: nowrap;
+      padding: 0 7px; box-shadow: 0 1px #fff9,inset 0 1px 2px #0003;
+      &::before { content: ''; width: 14px; height: 14px; background: var(--mac-search) center / contain no-repeat; }
+    }
+  }
+  & .browser-window { container: browser / inline-size; }
+  & .browser-window .aero-titlebar { background-size: 100% 76px; }
+  & .browser-tools {
+    display: grid; height: 53px; background-size: 100% 76px; align-items: center; padding: 1px 8px 0;
+    grid-template-columns: 29px 29px 44px minmax(0,1fr) clamp(90px,21%,210px); grid-template-rows: 25px 26px;
+    & .browser-actions { display: contents; }
+    & .browser-actions :is(svg, a, .divider, span), & .browser-location :is(button, label) { display: none; }
+    & .browser-actions button[data-ie-icon="search"] {
+      grid-column: 5; grid-row: 1; width: 100%;
+      & span { display: inline; font: inherit; }
+    }
+    & .browser-actions [data-command="reload"] {
+      margin: auto;
+      &::before {
+        content: ''; height: 14px; width: 14px; background: currentColor;
+        clip-path: polygon(94% 0,94% 43%,50% 43%,67% 26%,54% 22%,37% 24%,26% 34%,20% 48%,23% 61%,30% 72%,44% 78%,60% 77%,77% 65%,90% 74%,77% 89%,57% 97%,33% 94%,13% 80%,3% 59%,5% 35%,17% 16%,37% 5%,59% 4%,79% 13%);
+      }
+    }
+    & .browser-location { grid-column: 4; grid-row: 1; display: flex; padding: 0 9px 0 0; box-shadow: none; min-width: 0; }
+    & .url-field {
+      height: 23px; border: 1px solid #777; border-radius: 3px; padding: 0 4px;
+      box-shadow: inset 0 1px 2px #0003, 0 1px #fff8;
+      &:focus-within { outline: 2px solid #5faef6; }
+      & input { outline: 0; color: #181818; font: 13px var(--mac-font); }
+      &::before {
+        content: ''; width: 15px; height: 15px; background: url('../assets/desktop/dock.webp') 50% 0 / 300% 300%;
+      }
+    }
+    & .safari-bookmarks {
+      display: flex; grid-column: 1/-1; gap: 6px; align-items: center; padding-left: 4px;
+      & :is(a,button) {
+        display: flex; padding: 2px 7px; font: 12px var(--mac-font); color: #151515; text-shadow: 0 1px #fffa;
+        white-space: nowrap; border: 0; border-radius: 12px;
+      }
+      & button { margin-left: auto; }
+      & :is(a,button):hover { color: #fff; background: #0005; text-shadow: 0 1px #333; }
+    }
+  }
+  & .browser-window[data-secure] .window-caption::after {
+    content: ''; width: 7px; height: 6px; border-radius: 1px; background: linear-gradient(90deg,#aa741a,#ffe9a7,#b37c20);
+    box-shadow: 0 -4px 0 -1px #dbdbdb, 0 -5px #987c48, 0 0 0 1px #957531; margin: 4px 0 0 5px;
+  }
+}
+
+/* Finder's sidebar, striped file list and thumbnails. */
+#desktop-shell[data-desktop-skin="osx"] {
+  & :is(.welcome-links,.welcome-bottom,.list-heading,.welcome-banner > .welcome-landscape,.welcome-copy > :not(.museum-title)) { display: none; }
+  & .welcome-banner { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); padding: 0; border: 0; }
+  & [data-view="welcome"] { max-width: none; height: 100%; }
+  & .reading-list {
+    padding: 0; height: 100%; display: grid; grid-template-columns: 164px minmax(0,1fr);
+    grid-template-rows: minmax(0,59%) minmax(0,1fr); container: finder / size;
+  }
+  & .finder-sidebar {
+    grid-row: 1 / -1; background: linear-gradient(#d0dae9,#e8ecf2); border-right: 1px solid #a1a7b0;
+    overflow-y: auto; padding: 3px 0 12px;
+    & strong { display: block; font-size: 11px; color: #637288; text-shadow: 0 1px #fff; padding: 9px 8px 3px; }
+    & strong::before { content: '▾'; padding-right: 5px; color: #8891a0; }
+    & :is(button,a) {
+      display: flex; align-items: center; gap: 6px; padding: 4px 5px 4px 18px; white-space: nowrap; width: 100%;
+      border: none; border-radius: 0; color: #1d2530; font: 13px var(--mac-font); text-decoration: none;
+      &:hover { background: #b6c9e4; }
+    }
+    & [aria-current] { background: var(--selection); font-weight: bold; text-shadow: 0 1px #245081; color: white; }
+  }
+  & .reading-rows {
+    grid-column: 2; overflow: auto; scroll-padding-top: 22px; overscroll-behavior: contain;
+    background: repeating-linear-gradient(to bottom,#fff 0 27px,#eff4fc 27px 54px) 0 22px / auto 54px local;
+    & ul, & li { display: contents; }
+    & .finder-columns, & li a {
+      display: grid; grid-template-columns: minmax(0,1fr) 25% 23%; align-items: center;
+      gap: 0; border: 0; border-radius: 0; color: #141414; font: 13px var(--mac-font);
+      padding: 0; height: 27px;
+    }
+    & .finder-columns {
+      position: sticky; top: 0; z-index: 1; height: 22px; font-size: 12px;
+      background: var(--button); border-bottom: 1px solid #a5a5a5; box-shadow: inset 0 1px #fff;
+      & span { padding-left: 9px; line-height: 21px; border-right: 1px solid #aaa; text-shadow: 0 1px white; }
+      & span:first-child { padding-left: 27px; }
+    }
+    & li a {
+      position: relative;
+      & > :is(time,em,span) { grid-row: 1; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; padding-inline: 9px; color: inherit; }
+      & > span { padding-left: 32px; text-decoration: none; }
+      & time, & em { font-size: 12px; }
+      & em { grid-column: 3; }
+      & small, & svg { display: none; }
+      &::before {
+        content: ''; display: block; position: absolute; top: 3px; left: 6px; width: 21px; height: 21px;
+        background: url('../assets/desktop/cover-flow.webp') var(--object) / 400% 300% no-repeat;
+      }
+      &:hover { background: #d3e4fb; }
+      &[data-selected] { background: #3875d7; color: white; }
+    }
+  }
+  & [data-finder-view]:not([data-finder-view="flow"]) {
+    & .cover-flow { display: none; }
+    & .reading-rows { grid-row: 1 / -1; }
+  }
+  & [data-finder-view="icons"] .reading-rows {
+    background: #fff; display: grid; grid-template-columns: repeat(auto-fill,minmax(140px,1fr));
+    padding: 12px; align-content: start; gap: 16px 5px;
+    & .finder-columns, & li a :is(time,em) { display: none; }
+    & li a {
+      display: flex; flex-direction: column; align-items: center; height: auto; gap: 5px; color: #181818;
+      background: transparent; text-align: center;
+      &::before { position: static; width: 85px; height: 85px; }
+      & span { padding: 2px 6px; border-radius: 10px; white-space: normal; }
+      &:hover span, &[data-selected] span { background: #3875d7; color: white; }
+    }
+  }
+}
+
+/* Objects are laid out in a shallow arc. Reflect just the object, never the caption. */
+#desktop-shell[data-desktop-skin="osx"] {
+  & .cover-flow {
+    --size: min(40cqh, 29cqw);
+    background: radial-gradient(ellipse 65% 75% at 50% 80%,#343434,#090909 55%,black 92%);
+    display: flex; flex-direction: column; align-items: center; position: relative;
+    overflow: hidden; border-bottom: 1px solid #222; user-select: none;
+  }
+  & .cover-stage {
+    position: relative; flex: 1; width: 100%; touch-action: pan-y;
+    & a {
+      position: absolute; bottom: max(0px,(100% - var(--size)) / 4); left: 50%; width: var(--size); height: var(--size);
+      margin-left: calc(var(--size) / -2); z-index: calc(5 - var(--distance));
+      transform: translateX(calc(var(--side) * (64% + var(--distance) * 28%))) perspective(450px) rotateY(calc(var(--side) * -54deg)) scale(.82);
+      filter: brightness(calc(1 - var(--distance) * .14));
+      transition: transform .32s, filter .35s, opacity .25s; outline-offset: 1px;
+      &:hover { background: transparent; filter: brightness(1.08); }
+      &[data-front] { transform: translateX(0%) perspective(450px) rotateY(0deg) scale(1); }
+      &[data-far] { opacity: 0; visibility: hidden; pointer-events: none; }
+    }
+    & i {
+      display: block; width: 100%; height: 100%; pointer-events: none;
+      background: url('../assets/desktop/cover-flow.webp') var(--object) / 400% 300% no-repeat;
+      &::after {
+        content: ''; position: absolute; inset: 97% 0 auto; height: 100%; background: inherit;
+        transform: scaleY(-1); mask-image: linear-gradient(to top, #0008, transparent 32%);
+      }
+    }
+  }
+  & .cover-label {
+    z-index: 6; color: white; text-shadow: 0 1px 3px #000, 0 1px 5px #000; text-align: center;
+    font: 14px/1.5 var(--mac-font); width: 96%; margin: 5px 0 9px; pointer-events: none;
+    & span { display: block; color: #ddd; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  }
+  & .cover-controls {
+    z-index: 6; display: flex; align-items: center; width: 69%; height: 16px; margin-bottom: 11px;
+    border: 1px solid #ffffff8c; border-radius: 12px; background: #34343490;
+    & button {
+      height: 24px; width: 23px; display: grid; place-items: center; padding: 0;
+      &::before { content: ''; width: 6px; height: 8px; background: #ddd; clip-path: polygon(100% 0,0 50%,100% 100%); }
+      &:last-child { transform: rotate(180deg); }
+    }
+    & input {
+      appearance: none; flex: 1; min-width: 0; height: 14px; border: 0; cursor: pointer;
+      background: transparent; box-shadow: none; padding: 0;
+      &::-webkit-slider-thumb { appearance: none; width: 35px; height: 12px; border-radius: 9px; background: linear-gradient(#fff,#ccc 48%,#aaa 53%,#ddd); }
+      &::-moz-range-thumb { width: 35px; height: 12px; border-radius: 9px; background: linear-gradient(#fff,#ccc 48%,#aaa 53%,#ddd); }
+    }
+  }
+}
+
+/* A reflective sloping glass shelf, a dotted divider and running-app lights. */
+#desktop-shell[data-desktop-skin="osx"] {
+  & .vista-taskbar {
+    left: 50%; right: auto; transform: translateX(-50%); bottom: 0;
+    padding: 0 4px 12px; height: var(--bar-height);
+    align-items: flex-end; gap: var(--dock-gap); background: none; border: 0; backdrop-filter: none; box-shadow: none;
+    &::before {
+      content: ''; z-index: -1; position: absolute; inset: 37% -18px 5px;
+      background: linear-gradient(#c6c9ce80,#c5ccd679 23%,#cbd0db96 72%,#e3e8f0ae);
+      box-shadow: inset 0 1px 1px #fff9, inset 0 -1px #fff9;
+      clip-path: polygon(5% 0,95% 0,100% 100%,0 100%);
+    }
+    &::after {
+      content: ''; z-index: -1; position: absolute; inset: auto -18px 0;
+      height: 5px; background: linear-gradient(#f5f7fc, #aaaeb4, #777a85); box-shadow: 0 -1px 4px #0003;
+    }
+    & .dock-divider {
+      margin: 0 3px -3px; height: calc(var(--dock-size) * .54); width: calc(var(--dock-size) * .22);
+      background: repeating-linear-gradient(#fff9 0 3px,transparent 3px 6px);
+      clip-path: polygon(34% 0,66% 0,100% 100%,0 100%);
+    }
+    & [data-browser-task]:not([hidden]) + .safari-launch { display: none; }
+    & [data-dock] {
+      position: relative; flex: none; width: var(--dock-size); height: var(--dock-size);
+      display: block; min-width: 0; padding: 0; border: 0; box-shadow: none; background: none;
+      transform-origin: 50% 100%; transition: transform .14s ease-out;
+      & > :not(.dock-image) { display: none; }
+      &::before {
+        content: attr(data-dock); position: absolute; top: -30px; left: 50%; transform: translateX(-50%);
+        color: #fff; text-shadow: 0 1px #000; font: 600 13px var(--mac-font);
+        background: #101010ba; border-radius: 14px; padding: 2px 10px; white-space: nowrap;
+        opacity: 0; pointer-events: none;
+      }
+      &:is(:hover,:focus-visible)::before { opacity: 1; }
+      &:is(:hover,:focus-visible) { z-index: 2; }
+      &:active .dock-image { filter: brightness(.65); }
+    }
+    & .taskbar-window::after {
+      content: ''; position: absolute; left: 43%; bottom: -10px; height: 4px; width: 14%; border-radius: 50%;
+      background: #fff; box-shadow: 0 0 3px 1px #56c4ff,0 0 5px 3px #a8daff;
+    }
+    & .dock-image {
+      display: block; position: relative; width: 100%; height: 100%;
+      background: url('../assets/desktop/dock.webp') var(--cell) / 300% 300% no-repeat;
+      filter: drop-shadow(0 3px 2px #0007);
+      &::after {
+        position: absolute; content: ''; inset: 96% 0 auto; height: 100%; background: inherit;
+        transform: scaleY(-1); mask-image: linear-gradient(to top,#0006,transparent 23%);
+      }
+    }
+    & .calendar {
+      font: bold calc(var(--dock-size) * .44) / 1 Arial, sans-serif; text-align: center;
+      & b { position: absolute; top: 20%; left: 0; width: 100%; font-size: .3em; color: #fff; text-shadow: 0 1px #7f1816; }
+      & strong { position: absolute; top: 42%; left: 0; width: 100%; color: #191919; }
+    }
+    & [data-dock="Finder"] { --cell: 0 0; }
+    & [data-dock="Safari"] { --cell: 50% 0; }
+    & [data-dock="关于本站"] { --cell: 100% 0; }
+    & [data-dock="文章归档"] { --cell: 0 50%; }
+    & [data-dock="标签索引"] { --cell: 50% 50%; }
+    & [data-dock="怀旧音乐"] { --cell: 100% 50%; }
+    & [data-dock="系统偏好设置"] { --cell: 0 100%; }
+    & [data-dock="文稿"] { --cell: 50% 100%; }
+    & [data-dock="废纸篓"] { --cell: 100% 100%; }
+  }
+}
+@media (hover:hover) and (min-width:780px) and (prefers-reduced-motion:no-preference) {
+  #desktop-shell[data-desktop-skin="osx"] .vista-taskbar {
+    & [data-dock]:hover { transform: scale(1.38); }
+    & [data-dock]:has(~ [data-dock]:hover) { transform: translateX(-19px); }
+    & [data-dock]:hover ~ :is([data-dock],.dock-divider) { transform: translateX(19px); }
+    & .dock-divider:has(~ [data-dock]:hover) { transform: translateX(-19px); }
+    & .dock-divider { transition: transform .14s ease-out; }
+    & [data-dock]:hover + [data-dock] { transform: translateX(17px) scale(1.14); }
+    & [data-dock]:has(+ [data-dock]:hover) { transform: translateX(-17px) scale(1.14); }
+  }
+}
+
+/* Article navigation and the OS X controls that sit around the document. */
+#desktop-shell[data-desktop-skin="osx"] {
+  & :is(.explorer-sidebar,.directory) { background: linear-gradient(#d7e0ec,#e8ecf2) fixed; border-right: 1px solid #acb3bd; }
+  & .reader { --directory-ink: #5a697e; --directory-heading: transparent; font-family: var(--mac-font); }
+  & .reader[data-paper="auto"] { --ink: #202530; --accent: #244e80; --panel: #e4eaf1; }
+  & .directory {
+    & summary {
+      justify-content: start; gap: 5px; padding: 10px; border: 0; font: 600 12px var(--mac-font);
+      text-shadow: 0 1px #fff;
+      &::after { content: none; }
+      &::before { content: '▸'; }
+    }
+    & details[open] summary::before { content: '▾'; }
+    & nav { padding: 0 0 12px; column-gap: 0; }
+    & :is(ul, li) { padding: 0; }
+    & :is(li,i)::before, & :is(li,i)::after { display: none; }
+    & nav a {
+      padding: 4px 14px; min-height: 30px; font-size: 13px; color: #1f2936;
+      &:hover { background: #bad0ec; }
+      &[aria-current] { background: var(--selection); font-weight: bold; text-shadow: 0 1px #365e8c; }
+      &[aria-current] :is(span,small) { background: none; color: white; }
+      & span { padding: 1px 2px; }
+    }
+    & i { width: 18px; height: 18px; border: 0; box-shadow: none; background: url('../assets/desktop/dock.webp') 50% 100% / 300% 300%; }
+  }
+  & .window-interior, & .window-interior * { scrollbar-color: auto; scrollbar-width: auto; }
+  & ::-webkit-scrollbar { width: 15px; height: 15px; }
+  & ::-webkit-scrollbar-track {
+    border: 0; background: linear-gradient(to right,#aeaeae,#e8e8e8 32%,#f9f9f9 80%,#bababa);
+  }
+  & ::-webkit-scrollbar-thumb {
+    border-radius: 10px; border: 1px solid #497ecd;
+    box-shadow: inset 1px 0 2px #fff8,inset -1px 0 2px #032e7799;
+    background: linear-gradient(90deg,#9bc6ff,#cce9ff 24%,#89b9fc 45%,#528fe8 50%,#a9d9ff);
+  }
+  & ::-webkit-scrollbar-button { display: none; }
+  & .skin-panel { background: #ededed; min-height: 100%; }
+  & .skin-panel .skin-save-status { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  & .skin-panel button.native-button { padding: 2px 19px; font-size: 13px; white-space: nowrap; }
+  & .skin-panel button.native-button:active { filter: brightness(.88); }
+  & .panel-title, & .skin-panel p { color: #292929; }
+  & .panel-title { font-size: 19px; }
+  & .skin-choice { background: #f9f9f9; border-color: #bbb; color: #222; box-shadow: 0 1px #fff; }
+  & .skin-choice[aria-pressed="true"] { box-shadow: 0 0 0 2px #67acf4; background: #e2edff; }
+  & .native-button, & .skin-check {
+    color: #071937; border: 1px solid #3f73aa; border-radius: 12px;
+    background: linear-gradient(#e7f4ff,#99cafa 48%,#5896ec 52%,#bcecff);
+    box-shadow: inset 0 1px white, 0 1px 2px #0003; text-shadow: 0 1px #fff7;
+  }
+}
+[data-site-shell]:has(#desktop-shell[data-desktop-skin="osx"]) [data-search-modal-root] {
+  margin: 23px 9px auto auto; width: min(458px,100% - 18px); max-height: min(610px,90dvh);
+  font: 14px/1.4 "Lucida Grande", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+  border: 1px solid #565a68; border-radius: 0 0 6px 6px; box-shadow: 0 9px 26px #0007; color: #222;
+  &::backdrop { background: transparent; backdrop-filter: none; }
+  & .search-title {
+    color: #fff; background: linear-gradient(#639eea,#2c65b1); border-color: #183973;
+    padding: 6px 12px; text-shadow: 0 -1px #345f91;
+  }
+  & .search-title button {
+    background: linear-gradient(#f8f8f8,#ccc); color: #222; border: 1px solid #486187;
+    border-radius: 16px; padding: 0 10px; font-size: 12px;
+  }
+  & .search-box { padding: 12px 14px; }
+  & .search-box li { padding-block: 7px; }
+  & .search-box small { font-size: 12px; }
+  & .search-box p { margin: 10px 0; font-size: 13px; }
+  & input[type="search"] { border-radius: 22px; padding: 5px 14px; border-color: #999; box-shadow: inset 0 1px 3px #0003; }
+}
+
+@container browser (max-width: 520px) {
+  #desktop-shell[data-desktop-skin="osx"] .browser-tools {
+    grid-template-columns: 27px 27px 34px minmax(0,1fr) 29px;
+    & .browser-actions button[data-ie-icon="search"] span { display: none; }
+    & .browser-actions button:not([data-ie-only]) { width: 27px; }
+    & .browser-location { padding-right: 4px; }
+    & .safari-bookmarks { gap: 0; padding: 0; }
+    & .safari-bookmarks :is(a,button) { padding-inline: 5px; }
+  }
+}
+@container finder (max-height: 394px) {
+  #desktop-shell[data-desktop-skin="osx"] .cover-flow { --size: min(35cqh, 25cqw); }
+  #desktop-shell[data-desktop-skin="osx"] .cover-label span { display: none; }
+}
+@container finder (max-height: 280px) {
+  #desktop-shell[data-desktop-skin="osx"] .cover-flow { --size: 34cqh; }
+  #desktop-shell[data-desktop-skin="osx"] .cover-label { font-size: 12px; margin: 1px 0; }
+  #desktop-shell[data-desktop-skin="osx"] .cover-controls { height: 12px; margin-bottom: 4px; }
+}
+@media (max-width: 1150px) {
+  #desktop-shell[data-desktop-skin="osx"] { --browser-width: calc(100% - 144px); --finder-width: min(856px,100% - 144px); --browser-shift: -36px; }
+  #desktop-shell[data-desktop-skin="osx"] [data-window="center"]:not(.maximized) { left: calc((100% - var(--finder-width)) / 2 - 36px); }
+}
+@media (max-width: 900px) {
+  #desktop-shell[data-desktop-skin="osx"] {
+    --browser-width: calc(100% - 28px); --finder-width: calc(100% - 40px); --browser-shift: 0px;
+    & [data-window="center"]:not(.maximized) { left: 20px; }
+    & .finder-tools { margin-left: 5%; }
+    & .reading-list { grid-template-columns: 144px minmax(0,1fr); }
+  }
+}
+@media (max-width: 760px), (max-height: 570px) {
+  #desktop-shell[data-desktop-skin="osx"] {
+    --dock-size: min(9vw,54px); --bar-height: calc(var(--dock-size) + 19px);
+    --browser-width: calc(100% - 12px); --finder-width: calc(100% - 12px); --browser-shift: 0px; --window-gap: 6px;
+    --finder-height: calc(100% - var(--bar-height) - var(--menu-height) - 12px);
+    & [data-window="center"]:not(.maximized) { top: calc(var(--menu-height) + 6px); left: 6px; }
+    & .mac-menubar { padding-inline: 4px; font-size: 13px; }
+    & .mac-menubar summary, & .mac-menubar .mac-extras button { padding-inline: 6px; }
+    & .mac-extras { gap: 2px; font-size: 12px; }
+    & .mac-menubar details > div :is(a,button) { padding-block: 7px; }
+    & .mac-menubar :is(.mac-help,.mac-windows,.safari-menu) > div { left: auto; right: 0; }
+    & .aero-window .aero-titlebar { height: 29px; min-height: 0; }
+    & .caption-buttons { top: 6px; gap: 9px; }
+    & .caption-buttons button { width: 16px; height: 16px; min-width: 16px; min-height: 16px; }
+    & .window-caption { max-width: calc(100% - 164px); }
+    & .navigation-bar { padding-inline: 6px; }
+    & .finder-tools { gap: 5px; margin-left: 8px; }
+    & .finder-views { margin: 0; }
+    & .navigation-bar .finder-tools button.finder-open { display: none; }
+    & .reading-list { grid-template-columns: 0 minmax(0,1fr); grid-template-rows: min(50%, 49vw + 93px) 1fr; }
+    & .finder-sidebar { visibility: hidden; }
+    & .cover-flow { --size: min(50cqh - 84px, 47cqw); }
+    & .cover-label span { font-size: 11px; }
+    & .reading-rows {
+      background-size: auto 74px;
+      & .finder-columns, & li a { grid-template-columns: minmax(0,1fr) 25%; }
+      & .finder-columns span:last-child, & li a em { display: none; }
+      & li a { height: 37px; }
+      & li a::before { top: 7px; width: 23px; height: 23px; }
+      & li a time { padding-inline: 4px; font-size: 11px; }
+    }
+    & .directory summary { min-height: 36px; font-size: 13px; padding: 7px 14px; }
+    & .directory nav a { min-height: 39px; padding-inline: 8px; }
+    & .aero-window .resize-grip { display: none; }
+    & .vista-taskbar { gap: 1px; padding-inline: 0; width: max-content; }
+    & .vista-taskbar::before, & .vista-taskbar::after { left: -9px; right: -9px; }
+    & .vista-taskbar [data-dock]::before { display: none; }
+    & .vista-taskbar .calendar b { font-size: .34em; }
+  }
+}
+@media (max-width: 580px) {
+  #desktop-shell[data-desktop-skin="osx"] {
+    & .mac-menubar :is(.safari-menu,.mac-help,.mac-extras button[data-open="network"]) { display: none; }
+    & .mac-menubar .mac-go > div { left: auto; right: -20px; }
+    & .mac-menubar details > div { min-width: 147px; }
+    & .mac-menubar summary { padding-inline: 5px; }
+    & .mac-menubar time { font-size: 11px; }
+    & .mac-menubar [data-mac-app] { display: inline-block; max-width: 54px; overflow: hidden; text-overflow: ellipsis; }
+    & .mac-menubar .mac-extras button { padding-inline: 4px; }
+    & .window-caption .mac-desktop-icon { display: none; }
+    & .finder-tools .mac-search { max-width: 118px; }
+    & [data-finder-view="icons"] .reading-rows { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    & .reading-rows .finder-columns, & .reading-rows li a { grid-template-columns: minmax(0,1fr) 87px; }
+    & .cover-stage a { transform: translateX(calc(var(--side) * (47% + var(--distance) * 24%))) perspective(450px) rotateY(calc(var(--side) * -57deg)) scale(.76); }
+    & .cover-controls { width: 82%; }
+    & .skin-panel { padding: 14px 10px; }
+    & .skin-preview { height: 74px; }
+  }
+}
+@media (max-width: 380px) {
+  #desktop-shell[data-desktop-skin="osx"] {
+    & .mac-menubar .mac-windows, & .navigation-bar .finder-tools button.finder-settings { display: none; }
+    & .mac-menubar .mac-go > div { right: 0; }
+    & .window-caption { max-width: calc(100% - 152px); }
+    & .finder-tools .mac-search { max-width: 95px; }
+    & .mac-menubar summary { padding-inline: 4px; }
+    & .cover-flow { --size: min(50cqh - 62px, 47cqw); }
+    & .cover-label span { display: none; }
+  }
+}
+@media (max-height: 460px) {
+  #desktop-shell[data-desktop-skin="osx"] {
+    --dock-size: min(9vw,34px);
+    & .aero-window .aero-titlebar { height: 24px; }
+    & .caption-buttons { top: 4px; }
+    & .browser-tools { height: 30px; grid-template-rows: 25px; }
+    & .aero-window .window-status, & .browser-tools .safari-bookmarks { display: none; }
+    & .cover-flow { --size: min(50cqh - 52px,28cqw); }
+    & .cover-label span { display: none; }
+  }
+}

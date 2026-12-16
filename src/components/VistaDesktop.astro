@@ -1,9 +1,13 @@
 ---
 import VistaIcon from './VistaIcon.astro';
 import TopNav from './TopNav.astro';
+import MacMenu from './MacMenu.astro';
+import MacDock from './MacDock.astro';
+import FinderTools from './FinderTools.astro';
 import '../styles/desktop-browser.css';
 import '../styles/desktop-skins.css';
 import '../styles/ie6.css';
+import '../styles/osx.css';
 import DesktopReadingList from './DesktopReadingList.astro';
 import { getPublishedPosts, getTags } from '../lib/posts';
 import { getAboutPath, getArchivePath, getHomePath, getTagIndexPath, withBase } from '../lib/routes';
@@ -15,7 +19,7 @@ const skins = [
   { id: 'xp', name: 'Windows XP', detail: '2001 · 蓝天与绿草', label: 'XP', image: '/images/desktop/xp.svg' },
   { id: 'win2000', name: 'Windows 2000', detail: '2000 · 专业与简洁', label: '2000', image: '' },
   { id: 'win98', name: 'Windows 98', detail: '1998 · 最初的桌面', label: '98', image: '' },
-  { id: 'osx', name: 'Mac OS X', detail: '10.5 · Leopard 拟物', label: 'Mac OS X', image: '/images/desktop/osx.svg' },
+  { id: 'osx', name: 'Mac OS X', detail: '10.5 · Leopard', label: 'Mac OS X', image: '' },
 ];
 const shortcuts = [
   { icon: 'computer', label: '计算机', action: 'welcome' },
@@ -30,7 +34,7 @@ const destinations = [
   { icon: 'person', title: '关于本站', description: '这张桌面的来历', href: getAboutPath() },
 ];
 ---
-<div id="desktop-shell" class="vista-desktop" data-vista-desktop data-desktop-skin="vista" data-active-window={home ? "center" : "browser"} data-home={getHomePath()} style={`--ie-icons: url('${withBase('/icons/desktop/ie6-tools.svg')}'); --wallpaper: url('${withBase('/images/vista/aurora.svg')}'); --xp-wallpaper: url('${withBase('/images/desktop/xp.svg')}'); --osx-wallpaper: url('${withBase('/images/desktop/osx.svg')}')`}>
+<div id="desktop-shell" class="vista-desktop" data-vista-desktop data-desktop-skin="vista" data-active-window={home ? "center" : "browser"} data-home={getHomePath()} style={`--ie-icons: url('${withBase('/icons/desktop/ie6-tools.svg')}'); --wallpaper: url('${withBase('/images/vista/aurora.svg')}'); --xp-wallpaper: url('${withBase('/images/desktop/xp.svg')}')`}>
   <script is:inline>
     try {
       const saved = localStorage.getItem('museum-desktop-skin');
@@ -38,15 +42,16 @@ const destinations = [
       document.getElementById('desktop-shell').toggleAttribute('data-ie6', saved === 'win98' || saved === 'win2000');
     } catch {}
   </script>
-  <nav class="mac-menubar" aria-label="桌面菜单"><button data-open="appearance" aria-label="系统外观"><svg width="16" height="19" viewBox="0 0 24 28" aria-hidden="true"><path fill="currentColor" d="M15 6c2-1 4-4 3-6-3 0-5 2-5 5v1h2ZM20 15c0-3 2-4 3-5-2-3-5-3-6-3-2 0-4 1-5 1S9 7 7 7C3 7 1 10 1 14c0 6 4 13 7 13 2 0 3-1 5-1s3 1 5 1c2 0 5-4 6-7-3-1-4-3-4-5Z"/></svg></button><button data-open="files"><b>Finder</b></button><button data-open="files">文件</button><button data-open="appearance">外观</button><button data-open="welcome">窗口</button><button data-open="help">帮助</button><time data-mac-time></time></nav>
+  <MacMenu />
   <div class="desktop-shortcuts" aria-label="桌面图标">
     {shortcuts.map(item => <button class="desktop-shortcut" data-open={item.action} title={`打开${item.label}`}><VistaIcon name={item.icon}/><span>{item.label}</span></button>)}
     <button class="desktop-shortcut" data-open="appearance" title="打开个性化"><VistaIcon name="paint"/><span>个性化</span></button>
   </div>
 
-  <section class="aero-window" data-aero-window data-window="center" aria-label="欢迎中心" tabindex="-1">
+  <section class="aero-window" data-aero-window data-window="center" data-finder-view="flow" data-panel="welcome" aria-label="欢迎中心" tabindex="-1">
     <header class="aero-titlebar" data-drag-handle>
       <div class="window-caption"><VistaIcon name="documents" size={18}/><span data-caption>欢迎中心</span></div>
+      <button data-mac-only data-toolbar aria-label="切换工具栏" title="切换工具栏" aria-expanded="true"></button>
       <div class="caption-buttons">
         <button data-minimize title="最小化" aria-label="最小化"><span class="minimize-mark"></span></button>
         <button data-maximize title="最大化" aria-label="最大化"><span class="maximize-mark"></span></button>
@@ -56,6 +61,7 @@ const destinations = [
     <div class="navigation-bar">
       <button class="back-button" data-back aria-label="后退" title="后退" disabled>←</button>
       <button class="forward-button" data-forward aria-label="前进" title="前进" disabled>→</button>
+      <FinderTools />
       <span class="navigation-caret" aria-hidden="true">▾</span>
       <div class="address-bar"><button data-open="welcome">桌面</button><span class="crumb-arrow">›</span><span data-address>欢迎中心</span></div>
       <button class="help-button" data-open="help" aria-label="帮助" title="桌面使用帮助">?</button>
@@ -99,16 +105,16 @@ const destinations = [
         <div class="explorer-toolbar">组织 <span>▾</span><i></i>个人文件夹</div>
         <div class="explorer-layout"><aside class="explorer-sidebar"><strong>收藏夹链接</strong><button data-open="welcome">桌面</button><a href={getArchivePath()}>文档</a><a href={getTagIndexPath()}>标签索引</a><hr/><span>文件夹</span></aside><div class="explorer-files">{destinations.map(item => <a href={item.href}><VistaIcon name={item.icon} size={64}/><span>{item.title}</span></a>)}</div></div>
       </section>
-      <section data-view="network" hidden><div class="simple-panel"><VistaIcon name="network" size={72}/><h2 class="panel-title">网络和共享中心</h2><p>本机已连接到怀旧数字博物馆。</p><div class="network-map"><span>这台计算机</span><span>━━━━</span><span>数字博物馆</span></div><a class="native-button" href={getArchivePath()}>浏览文章归档</a></div></section>
-      <section data-view="recycle" hidden><div class="explorer-toolbar">组织 <span>▾</span><i></i>回收站</div><div class="empty-folder"><VistaIcon name="recycle" size={64}/><p>回收站是空的。</p></div></section>
+      <section data-view="network" hidden><div class="simple-panel"><VistaIcon name="network" size={72}/><h2 class="panel-title"><span data-win-label>网络和共享中心</span><span data-mac-only>网络</span></h2><p>本机已连接到怀旧数字博物馆。</p><div class="network-map"><span>这台计算机</span><span>━━━━</span><span>数字博物馆</span></div><a class="native-button" href={getArchivePath()}>浏览文章归档</a></div></section>
+      <section data-view="recycle" hidden><div class="explorer-toolbar">组织 <span>▾</span><i></i>回收站</div><div class="empty-folder"><VistaIcon name="recycle" size={64}/><p><span data-win-label>回收站是空的。</span><span data-mac-only>废纸篓为空。</span></p></div></section>
       <section data-view="appearance" hidden>
-        <div class="skin-panel"><h2 class="panel-title">桌面主题</h2><p>选好桌面外观，浏览器窗口会一起换装。</p>
+        <div class="skin-panel"><h2 class="panel-title">桌面主题</h2><p>切换主题后，桌面和文章窗口会同时更新。</p>
           <div class="skin-choices" role="group" aria-label="桌面主题">{skins.map(skin => <button class="skin-choice" data-skin-choice={skin.id} aria-pressed={skin.id === 'vista'}><span class:list={['skin-preview', `skin-preview--${skin.id}`]} style={skin.image ? `background-image: url('${withBase(skin.image)}')` : undefined}><span class="mini-window"><span class="mini-title">{skin.label}<i>×</i></span><span class="mini-content"><i></i><i></i><i></i></span></span><span class="mini-taskbar"></span></span><strong>{skin.name}</strong><small>{skin.detail}</small><span class="skin-check" aria-hidden="true">✓</span></button>)}</div>
-          <p class="skin-save-status" data-skin-status role="status">当前主题：Windows Vista</p>
+          <p class="skin-save-status"><span data-skin-status role="status">当前主题：Windows Vista</span><button class="native-button" data-mac-only data-open="welcome">完成</button></p>
         </div>
         <div class="appearance-panel" data-vista-options><h2>Vista 窗口颜色和外观</h2><p>为这张桌面选择一种颜色。</p><div class="color-options" role="group" aria-label="窗口颜色"><button data-color="blue" class="selected" aria-pressed="true" title="冰蓝" aria-label="冰蓝" style="--swatch:#72b4d7"></button><button data-color="teal" aria-pressed="false" title="青绿" aria-label="青绿" style="--swatch:#6fbaa6"></button><button data-color="graphite" aria-pressed="false" title="石墨" aria-label="石墨" style="--swatch:#77838b"></button><button data-color="rose" aria-pressed="false" title="玫瑰" aria-label="玫瑰" style="--swatch:#c79eae"></button></div><label class="transparency-option"><input type="checkbox" data-transparency checked/> 启用透明效果</label><h2>桌面背景</h2><button class="wallpaper-choice" data-wallpaper aria-pressed="false"><img src={withBase('/images/vista/aurora.svg')} alt="蓝绿极光桌面背景" width="144" height="90"/><span>Windows Aurora</span><small>点击切换蓝色 / 绿色极光</small></button></div>
       </section>
-      <section data-view="help" hidden><div class="simple-panel help-panel"><h2 class="panel-title">桌面使用帮助</h2><p>点文章会在桌面上打开浏览器。按 / 键可以搜索文章。</p><ul><li>点击桌面图标，打开对应窗口。</li><li>拖动标题栏，调整窗口位置。</li><li>标题栏可以最小化、最大化和关闭窗口。</li><li>点击任务栏切换窗口。最小化浏览器会保留阅读位置，关闭它可回到桌面。</li><li>点击“更换桌面”，切换 Windows 和 Mac 外观。</li></ul></div></section>
+      <section data-view="help" hidden><div class="simple-panel help-panel"><h2 class="panel-title">桌面使用帮助</h2><p>点文章会在桌面上打开浏览器。按 / 键可以搜索文章。</p><ul><li>点击桌面图标，打开对应窗口。</li><li>拖动标题栏，调整窗口位置。</li><li>标题栏可以最小化、最大化和关闭窗口。</li><li><span data-win-label>点击任务栏切换窗口。</span><span data-mac-only>点 Dock 里的 Finder 或 Safari 切换窗口。</span>最小化浏览器会保留阅读位置，关闭它可回到桌面。</li><li><span data-win-label>点击“更换桌面”，切换 Windows 和 Mac 外观。</span><span data-mac-only>从苹果菜单或 Dock 打开“系统偏好设置”，就能切换桌面。</span></li></ul></div></section>
     </div>
     <div class="window-status"><span data-status>怀旧数字博物馆</span><span class="resize-grip" aria-hidden="true">◢</span></div>
   </section>
@@ -120,6 +126,7 @@ const destinations = [
         <span data-browser-title>{title}</span>
         <span class="browser-app" aria-hidden="true"></span>
       </div>
+      <button data-mac-only data-toolbar aria-label="切换工具栏" title="切换工具栏" aria-expanded="true"></button>
       <div class="caption-buttons">
         <button data-minimize title="最小化" aria-label="最小化"><span class="minimize-mark"></span></button>
         <button data-maximize title="最大化" aria-label="最大化"><span class="maximize-mark"></span></button>
@@ -189,16 +196,19 @@ const destinations = [
       <path fill="#387ba4" stroke="#21445a" d="M1 2h17v16H1z"/><path fill="#faf4d6" stroke="#315674" d="M5 6h16v14H5z"/>
       <path fill="#0b4d98" d="M6 7h14v3H6z"/><path d="M8 13h10M8 16h7" stroke="#7a9db0"/>
     </svg></button><button data-open="files" aria-label="个人文件夹" title="个人文件夹"><VistaIcon name="folder" size={23}/></button><span class="quick-divider"></span></div>
-    <button class:list={["taskbar-window", { active: home }]} data-taskbar-window aria-label="欢迎中心"><VistaIcon name="documents" size={21}/><span data-taskbar-title>欢迎中心</span></button>
-    <button class:list={["taskbar-window", "browser-task", { active: !home }]} hidden={home} data-browser-task aria-label="网页浏览器">
+    <button class:list={["taskbar-window", { active: home }]} data-taskbar-window aria-label="欢迎中心" data-dock="Finder"><i data-mac-only class="dock-image"></i><VistaIcon name="documents" size={21}/><span data-taskbar-title>欢迎中心</span></button>
+    <button class:list={["taskbar-window", "browser-task", { active: !home }]} hidden={home} data-browser-task aria-label="网页浏览器" data-dock="Safari">
+      <i data-mac-only class="dock-image"></i>
       <span class="browser-icon" aria-hidden="true"></span><span data-browser-task-title>{title}</span>
     </button>
+    <MacDock />
     <div class="system-tray"><span class="tray-chevron" aria-hidden="true">‹</span><span class="network-tray" aria-label="网络"><i></i><i></i></span><span class="volume-tray" aria-label="音量">◖))</span><span class="tray-language">中</span><time data-time title="当前时间">--:--</time></div>
   </footer>
 </div>
 
 <script>
   import { setupWindows } from '../lib/desktop-windows';
+  import { setupMac } from '../lib/osx';
   const root = document.querySelector<HTMLElement>('[data-vista-desktop]');
   if (root) {
     const win = root.querySelector<HTMLElement>('[data-aero-window]')!;
@@ -208,11 +218,32 @@ const destinations = [
     const search = root.querySelector<HTMLInputElement>('[data-start-search]')!;
     const names: Record<string, string> = { welcome:'欢迎中心', files:'个人文件夹', network:'网络和共享中心', recycle:'回收站', appearance:'个性化', help:'帮助和支持' };
     const skinNames: Record<string, string> = {vista:'Windows Vista', xp:'Windows XP', win2000:'Windows 2000', win98:'Windows 98', osx:'Mac OS X Leopard'};
+    const macNames: Record<string, string> = { welcome:'怀旧数字博物馆', files:'文稿', network:'网络', recycle:'废纸篓', appearance:'系统偏好设置', help:'桌面使用帮助' };
+    const updateTitle = () => {
+      const mac = root.dataset.desktopSkin === 'osx';
+      const view = win.dataset.panel!;
+      const name = (mac ? macNames : names)[view];
+      win.querySelectorAll('[data-caption], [data-address]').forEach(el => el.textContent = name);
+      task.querySelector('[data-taskbar-title]')!.textContent = name;
+      root.querySelector('[data-status]')!.textContent = mac && view === 'welcome'
+        ? root.querySelectorAll('.reading-list li').length + ' 篇随笔'
+        : view === 'welcome' ? '怀旧数字博物馆' : name;
+      win.setAttribute('aria-label', name);
+      task.setAttribute('aria-label', mac ? 'Finder · ' + name : name);
+    };
+    let macReady = false;
     const applySkin = (skin: string, save = true) => {
       if (!skinNames[skin]) skin = 'vista';
       root.dataset.desktopSkin = skin;
       root.toggleAttribute('data-ie6', skin === 'win98' || skin === 'win2000');
-      root.querySelector('.desktop-shortcut[data-open="appearance"] > span')!.textContent = skin === 'osx' ? '系统偏好设置' : '个性化';
+      const disk = root.querySelector<HTMLButtonElement>('.desktop-shortcut[data-open="welcome"]')!;
+      disk.querySelector('span')!.textContent = skin === 'osx' ? 'Macintosh HD' : '计算机';
+      disk.title = skin === 'osx' ? '打开 Macintosh HD' : '打开计算机';
+      updateTitle();
+      if (skin === 'osx' && !macReady) {
+        setupMac(root);
+        macReady = true;
+      }
       root.querySelectorAll<HTMLButtonElement>('[data-skin-choice]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.skinChoice === skin)));
       root.querySelector('[data-skin-brand]')!.textContent = skinNames[skin];
       root.querySelector('[data-signature-brand]')!.textContent = skinNames[skin];
@@ -238,11 +269,9 @@ const destinations = [
       back.disabled = position === 0;
       forward.disabled = position === views.length - 1;
       root.querySelectorAll<HTMLElement>('[data-view]').forEach(panel => panel.hidden = panel.dataset.view !== view);
-      ['[data-caption]', '[data-address]', '[data-taskbar-title]'].forEach(selector => { root.querySelector(selector)!.textContent = names[view]; });
-      root.querySelector('[data-status]')!.textContent = view === 'welcome' ? '怀旧数字博物馆' : names[view];
-      win.setAttribute('aria-label', names[view]);
+      win.dataset.panel = view;
+      updateTitle();
       win.querySelector('.window-interior')!.scrollTop = 0;
-      task.setAttribute('aria-label', names[view]);
       closeStart(); windows.showCenter();
     };
     root.querySelectorAll<HTMLElement>('[data-open]').forEach(button => button.addEventListener('click', () => {
@@ -281,6 +310,10 @@ const destinations = [
       root.querySelector('[data-clock-label]')!.setAttribute('aria-label', `当前时间 ${time}`);
       const rotation = (selector:string, angle:number) => {root.querySelector<HTMLElement>(selector)!.style.transform = `translateX(-50%) rotate(${angle}deg)`;};
       rotation('[data-hour-hand]', (now.getHours()%12)*30+now.getMinutes()/2); rotation('[data-minute-hand]', now.getMinutes()*6+now.getSeconds()/10); rotation('[data-second-hand]', now.getSeconds()*6);
+      if (root.querySelector('[data-dock-day]')!.textContent !== String(now.getDate())) {
+        root.querySelector('[data-dock-month]')!.textContent = now.getMonth() + 1 + '月';
+        root.querySelector('[data-dock-day]')!.textContent = String(now.getDate());
+      }
       root.querySelector('[data-calendar-month]')!.textContent = now.toLocaleDateString('zh-CN', {month:'long'}); root.querySelector('[data-calendar-day]')!.textContent = String(now.getDate()); root.querySelector('[data-calendar-weekday]')!.textContent = now.toLocaleDateString('zh-CN', {weekday:'long'}); root.querySelector('[data-calendar-year]')!.textContent = `${now.getFullYear()}`;
     };
     updateClock(); window.setInterval(updateClock, 1000);
@@ -335,7 +368,6 @@ const destinations = [
     mask-image:linear-gradient(to right,transparent,#000 72%);
   }
   [data-desktop-skin="xp"] .welcome-landscape { background-image:var(--xp-wallpaper); }
-  [data-desktop-skin="osx"] .welcome-landscape { background-image:var(--osx-wallpaper); }
   [data-desktop-skin="win98"] .welcome-landscape,
   [data-desktop-skin="win2000"] .welcome-landscape {
     background:

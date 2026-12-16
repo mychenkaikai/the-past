@@ -55,6 +55,12 @@ export function setupWindows(root: HTMLElement, closeStart: () => void) {
     };
     task.addEventListener('click', () => {
       closeStart();
+      if (root.dataset.desktopSkin === 'osx') {
+        if (name === 'center' && center.dataset.panel !== 'welcome' && !center.hidden) {
+          root.querySelector<HTMLButtonElement>('.desktop-shortcut[data-open="welcome"]')!.click();
+        } else show(name);
+        return;
+      }
       if (!win.hidden && root.dataset.activeWindow === name) minimize(name);
       else show(name);
     });
@@ -71,7 +77,8 @@ export function setupWindows(root: HTMLElement, closeStart: () => void) {
     });
     dragWindow(root, win, bar);
   }
-  resizeBrowser(root, browser);
+  resizeWindow(root, browser);
+  resizeWindow(root, center);
   new MutationObserver(() => {
     resetPosition(center);
     resetPosition(browser);
@@ -236,15 +243,21 @@ function resetPosition(win: HTMLElement) {
   win.style.removeProperty('--desktop-window-top');
   win.style.removeProperty('--browser-width');
   win.style.removeProperty('--browser-height');
+  win.style.removeProperty('--finder-width');
+  win.style.removeProperty('--finder-height');
 }
 
-function resizeBrowser(root: HTMLElement, win: HTMLElement) {
+function resizeWindow(root: HTMLElement, win: HTMLElement) {
+  const finder = win.dataset.window === 'center';
+  const size = finder ? '--finder-' : '--browser-';
   const grip = win.querySelector<HTMLElement>('.resize-grip')!;
   let start: { x: number; y: number; rect: DOMRect } | undefined;
   grip.addEventListener('pointerdown', event => {
+    if (finder && root.dataset.desktopSkin !== 'osx') return;
     if (event.button !== 0 || win.classList.contains('maximized') || window.innerWidth <= 760) return;
     const rect = win.getBoundingClientRect();
     win.style.left = rect.left + 'px';
+    if (finder) win.style.top = rect.top + 'px';
     start = { x: event.clientX, y: event.clientY, rect };
     grip.setPointerCapture(event.pointerId);
     event.preventDefault();
@@ -255,8 +268,8 @@ function resizeBrowser(root: HTMLElement, win: HTMLElement) {
     const bottom = root.querySelector('.vista-taskbar')!.getBoundingClientRect().top;
     const width = Math.min(root.clientWidth - rect.left, Math.max(520, rect.width + event.clientX - x));
     const height = Math.min(bottom - rect.top, Math.max(340, rect.height + event.clientY - y));
-    win.style.setProperty('--browser-width', width + 'px');
-    win.style.setProperty('--browser-height', height + 'px');
+    win.style.setProperty(size + 'width', width + 'px');
+    win.style.setProperty(size + 'height', height + 'px');
   });
   grip.addEventListener('lostpointercapture', () => start = undefined);
 }
@@ -274,10 +287,11 @@ function dragWindow(root: HTMLElement, win: HTMLElement, handle: HTMLElement) {
   handle.addEventListener('pointermove', event => {
     if (!grab || !handle.hasPointerCapture(event.pointerId)) return;
     const mac = root.dataset.desktopSkin === 'osx';
-    const maxTop = root.clientHeight - win.offsetHeight - (mac ? 86 : 36);
+    const bottom = mac ? root.querySelector('.vista-taskbar')!.getBoundingClientRect().top : root.clientHeight - 36;
+    const maxTop = bottom - win.offsetHeight;
     win.style.left = Math.max(0, Math.min(root.clientWidth - win.offsetWidth, event.clientX - grab.x)) + 'px';
-    win.style.top = Math.max(mac ? 25 : 0, Math.min(maxTop, event.clientY - grab.y)) + 'px';
-    if (win.hasAttribute('data-aero-window')) win.style.setProperty('--desktop-window-top', win.style.top);
+    win.style.top = Math.max(mac ? root.querySelector<HTMLElement>('.mac-menubar')!.offsetHeight : 0, Math.min(maxTop, event.clientY - grab.y)) + 'px';
+    if (!mac && win.hasAttribute('data-aero-window')) win.style.setProperty('--desktop-window-top', win.style.top);
   });
   handle.addEventListener('lostpointercapture', () => grab = undefined);
   window.addEventListener('resize', () => resetPosition(win));

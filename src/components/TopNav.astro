@@ -139,6 +139,16 @@ const address = new URL(path === '/' ? getHomePath() : Astro.url.pathname, Astro
       <span>复制网址</span>
     </button>
   </div>
+  <div data-mac-only class="safari-bookmarks">
+    <a href={getHomePath()} aria-label="回到桌面" title="回到桌面">
+      <svg width="17" height="13" viewBox="0 0 17 13" fill="none" stroke="currentColor" aria-hidden="true">
+        <path d="M.5 1.5q4-2 8 0 4-2 8 0v10q-4-2-8 0-4-2-8 0zM8.5 1.5v10"/>
+      </svg>
+    </a>
+    <a href={getHomePath()}>随笔选读</a>
+    {links.map(({label, href}) => <a href={href}>{label}</a>)}
+    <button data-command="copy">复制网址</button>
+  </div>
   <div data-ie-only class="ie-links">
     <button data-ie-action="links">链接</button>
     {links.map(item => <a href={item.href}>{item.label}</a>)}

@@ -185,18 +185,20 @@ export function setupIE6(root: HTMLElement, browser: HTMLElement, address: HTMLI
     address.setCustomValidity('');
   }
 
+  // Safari and IE share the same restricted, same-site address field.
+  const canNavigate = () => enabled() || root.dataset.desktopSkin === 'osx';
   function syncSkin() {
     dismiss();
-    address.readOnly = !enabled();
+    address.readOnly = !canNavigate();
     address.value = location.href;
     status.textContent = '完成';
   }
   syncSkin();
-  new MutationObserver(syncSkin).observe(root, {attributes: true, attributeFilter: ['data-ie6']});
+  new MutationObserver(syncSkin).observe(root, {attributes: true, attributeFilter: ['data-desktop-skin']});
   menu.replaceChildren(...favorites.map(link));
 
   address.addEventListener('keydown', event => {
-    if (!enabled() || event.isComposing) return;
+    if (!canNavigate() || event.isComposing) return;
     if (event.key === 'Enter') go();
     if (event.key === 'Escape') {
       address.setCustomValidity('');

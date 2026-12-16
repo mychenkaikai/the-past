@@ -12,6 +12,25 @@ function* elements(node) {
   for (const child of node.childNodes || []) yield* elements(child);
 }
 
+test('Finder covers and list rows open the same essays in the same order', async () => {
+  const home = [...elements(parse(await read('index.html')))];
+  const links = name => {
+    const parent = home.find(node => attr(node, 'class') === name);
+    assert.ok(parent, name);
+    return [...elements(parent)].filter(node => node.tagName === 'a');
+  };
+  const covers = links('cover-stage');
+  const rows = links('reading-rows');
+  assert.equal(covers.length, 12);
+  assert.equal(new Set(covers.map(cover => attr(cover, 'style'))).size, covers.length);
+  assert.deepEqual(covers.map(cover => attr(cover, 'href')), rows.map(row => attr(row, 'href')));
+  for (const [i, row] of rows.entries()) {
+    const label = row.childNodes.find(child => child.tagName === 'span');
+    assert.equal(attr(covers[i], 'aria-label'), label.childNodes[0].value);
+    assert.equal(attr(covers[i], 'style'), attr(row, 'style'));
+  }
+});
+
 test('in-window navigation and direct article URLs serve the same content', async () => {
   const home = [...elements(parse(await read('index.html')))];
   const canonical = home.find(node => attr(node, 'rel') === 'canonical');

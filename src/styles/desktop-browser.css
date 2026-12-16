@@ -16,16 +16,6 @@
   --browser-width: min(1010px, 100vw - 315px);
   --browser-shift: -22px;
 }
-#desktop-shell[data-desktop-skin="osx"] {
-  --menu-height: 25px;
-  --bar-height: 85px;
-  --browser-shift: -35px;
-  --browser-name: "Safari";
-  --browser-ui: #d0d0d0;
-  --toolbar-text: #262626;
-  --tool-edge: #919191;
-  --tool-push: #b7cfe5;
-}
 #desktop-shell[data-desktop-skin="xp"] {
   --browser-ui: #ece9d8;
   --toolbar-text: #1a2233;
@@ -91,17 +81,6 @@
   content: ''; position: absolute; inset: 5px -1px 5px -2px; border: 1.5px solid #eaa92c;
   transform: rotate(-37deg); border-radius: 50%; border-left-width: 2px;
 }
-#desktop-shell[data-desktop-skin="osx"] .browser-icon {
-  background: repeating-conic-gradient(#ffffff99 0 2deg, transparent 3deg 15deg),radial-gradient(#83e5ff,#137be1);
-  border-radius: 50%; border: 2px solid #ecf1f5; box-shadow: 0 1px 3px #0008;
-}
-#desktop-shell[data-desktop-skin="osx"] .browser-icon::before {
-  content: ''; width: 22%; height: 100%; background: linear-gradient(#ec3325 50%,#fff 50%);
-  clip-path: polygon(50% 0,100% 50%,50% 100%,0 50%); left: 39%; top: 0; transform: rotate(38deg);
-}
-#desktop-shell[data-desktop-skin="osx"] .browser-icon::after { display: none; }
-#desktop-shell[data-desktop-skin="osx"] .browser-task .browser-icon { display: inline-block; width: 52px; height: 52px; border-width: 4px; }
-#desktop-shell[data-desktop-skin="osx"] .browser-window .window-caption { max-width: calc(100% - 152px); }
 #desktop-shell .browser-task { width: 185px; min-width: 0; }
 #desktop-shell .browser-window .window-status { padding: 2px 5px; gap: 6px; }
 #desktop-shell .status-spacer { flex: 1; }
@@ -164,25 +143,18 @@
 #desktop-shell[data-desktop-skin="xp"] .browser-tools { font-family: Tahoma, "Microsoft YaHei", sans-serif; }
 #desktop-shell[data-desktop-skin="xp"] .browser-actions .step { fill: #6ebd38; }
 #desktop-shell[data-desktop-skin="xp"] .url-field { border-color: #7f9db9; }
-#desktop-shell:is([data-desktop-skin="osx"],[data-desktop-skin="vista"]) .browser-menubar { display: none; }
+#desktop-shell[data-desktop-skin="vista"] .browser-menubar { display: none; }
 #desktop-shell[data-desktop-skin="vista"] .browser-tools { display: flex; flex-direction: column-reverse; background: transparent; }
 #desktop-shell[data-desktop-skin="vista"] .browser-location { box-shadow: none; padding: 1px 1px 6px; }
 #desktop-shell[data-desktop-skin="vista"] .browser-location label { display: none; }
 #desktop-shell[data-desktop-skin="vista"] .browser-location button { background: #f4f9fdcf; border-color: #5f8494; }
 #desktop-shell[data-desktop-skin="vista"] .browser-actions { background: linear-gradient(#f9fcff,#e1edf9 49%,#d1e6f7 51%,#edf5fa); border: 1px solid #678ea5; border-bottom: none; }
-#desktop-shell[data-desktop-skin="osx"] .browser-tools { background: linear-gradient(#e4e4e4,#c8c8c8); }
-#desktop-shell[data-desktop-skin="osx"] .browser-actions { border: 0; background: transparent; box-shadow: none; }
-#desktop-shell[data-desktop-skin="osx"] .browser-location { box-shadow: none; padding-bottom: 7px; }
-#desktop-shell[data-desktop-skin="osx"] .url-field { border-radius: 12px; padding-left: 6px; }
-#desktop-shell[data-desktop-skin="osx"] .browser-location label { display:none; }
-#desktop-shell[data-desktop-skin="osx"] .browser-actions .step { fill: #6d747a; stroke: #383d41; }
 @media (max-width: 1200px) {
-  #desktop-shell, #desktop-shell[data-desktop-skin="vista"], #desktop-shell[data-desktop-skin="osx"] {
+  #desktop-shell, #desktop-shell[data-desktop-skin="vista"] {
     --browser-width: calc(100vw - 144px);
     --browser-shift: 40px;
     --window-gap: 27px;
   }
-  #desktop-shell[data-desktop-skin="osx"] { --browser-shift: -40px; }
   #desktop-shell[data-desktop-skin="vista"] .desktop-signature { display:none; }
 }
 @container browser (max-width: 760px) {
@@ -207,11 +179,9 @@
   #desktop-shell .browser-tools .browser-actions { gap: 0; }
   #desktop-shell .browser-window .aero-titlebar { min-height: 31px; }
   #desktop-shell .browser-window .caption-buttons button { min-width: 23px; min-height: 21px; }
-  #desktop-shell[data-desktop-skin="osx"] .browser-window .caption-buttons button { min-width: 16px; min-height: 16px; }
   #desktop-shell[data-desktop-skin]:not([data-desktop-skin="osx"]) .taskbar-window { flex: 1; min-width: 0; padding-inline: 5px; gap: 3px; overflow: hidden; }
   #desktop-shell [data-taskbar-title] { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   #desktop-shell:has(.browser-task:not([hidden])) .quick-launch { display: none; }
-  #desktop-shell[data-desktop-skin="osx"]:has(.browser-task:not([hidden])) .vista-taskbar { justify-content: space-evenly; }
   #desktop-shell .volume-tray, #desktop-shell .network-tray { display:none; }
   #desktop-shell .system-tray { padding: 0 7px; }
   #desktop-shell .browser-window .window-status { height: 20px; font-size: 10px; }

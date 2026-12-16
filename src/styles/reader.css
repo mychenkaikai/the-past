@@ -38,12 +38,6 @@
   --directory-ink: #164799;
   --selection: #316ac5;
 }
-#desktop-shell[data-desktop-skin="osx"] .reader {
-  --directory-heading: linear-gradient(#eff1f4,#ced5de);
-  --directory-ink: #354555;
-  --selection: #4879af;
-}
-#desktop-shell[data-desktop-skin="osx"] .reader { --accent: #254c75; --panel: #eceef2; }
 #desktop-shell .reader[data-paper="win98"] { --accent: #000080; --panel: #efefef; }
 #desktop-shell .reader[data-paper="winxp"] { --accent: #175197; --panel: #eaf1ff; }
 #desktop-shell .reader[data-paper="vista"] { --accent: #145783; --panel: #edf7fa; }

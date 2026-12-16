@@ -1,0 +1,144 @@
+export function setupMac(root: HTMLElement) {
+  const finder = root.querySelector<HTMLElement>('[data-window="center"]')!;
+  const safari = root.querySelector<HTMLElement>('[data-window="browser"]')!;
+  const menu = root.querySelector<HTMLElement>('.mac-menubar')!;
+  const app = menu.querySelector<HTMLElement>('[data-mac-app]')!;
+  const menus = [...menu.querySelectorAll('details')];
+  const active = () => root.dataset.activeWindow === 'browser' ? safari : finder;
+  const close = (keep?: HTMLDetailsElement) => {
+    for (const item of menus) if (item !== keep) item.open = false;
+  };
+
+  function target(button: HTMLElement) {
+    const action = button.dataset.windowAction!;
+    const prefix = active() === safari && ['back', 'forward'].includes(action) ? 'browser-' : '';
+    return active().querySelector<HTMLButtonElement>(`[data-${prefix}${action}]`)!;
+  }
+
+  const updateMenu = () => {
+    close();
+    if (root.dataset.desktopSkin !== 'osx') return;
+    const preferences = !finder.hidden && finder.dataset.panel === 'appearance';
+    app.textContent = active() === safari ? 'Safari' : preferences ? '系统偏好设置' : 'Finder';
+    menu.querySelector('[data-mac-go]')!.textContent = active() === safari ? '历史记录' : '前往';
+    menu.querySelector<HTMLButtonElement>('[data-mac-window="browser"]')!.hidden =
+      root.querySelector<HTMLButtonElement>('[data-browser-task]')!.hidden;
+  };
+  new MutationObserver(updateMenu).observe(root, { attributes: true, attributeFilter: ['data-active-window','data-desktop-skin'] });
+  updateMenu();
+
+  for (const item of menus) {
+    item.addEventListener('toggle', () => {
+      if (!item.open) return;
+      close(item);
+      item.querySelectorAll<HTMLButtonElement>('[data-window-action]').forEach(button => {
+        button.disabled = active().hidden || target(button).disabled;
+      });
+    });
+    item.addEventListener('mouseenter', () => {
+      if (menus.some(other => other.open)) {
+        close(item);
+        item.open = true;
+      }
+    });
+  }
+  document.addEventListener('pointerdown', event => {
+    if (root.dataset.desktopSkin === 'osx' && !menu.contains(event.target as Node)) close();
+  });
+  menu.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      menu.querySelector<HTMLElement>('details[open] summary')?.focus();
+      close();
+    }
+  });
+  menu.addEventListener('click', event => {
+    const el = (event.target as Element).closest<HTMLElement>('a,button');
+    if (!el) return;
+    close();
+    if (el.dataset.windowAction) target(el).click();
+    if (el.dataset.safariAction) safari.querySelector<HTMLButtonElement>(`[data-command="${el.dataset.safariAction}"]`)?.click();
+    const name = el.dataset.macWindow;
+    if (name && root.dataset.activeWindow !== name) {
+      root.querySelector<HTMLButtonElement>(name === 'browser' ? '[data-browser-task]' : '[data-taskbar-window]')!.click();
+    }
+  });
+  for (const win of [finder, safari]) {
+    const toggle = win.querySelector<HTMLButtonElement>('[data-toolbar]')!;
+    toggle.addEventListener('click', () => {
+      toggle.setAttribute('aria-expanded', String(!win.toggleAttribute('data-toolbar-hidden')));
+    });
+  }
+  setupCoverFlow(finder);
+}
+
+function setupCoverFlow(finder: HTMLElement) {
+  const stage = finder.querySelector<HTMLElement>('.cover-stage');
+  if (!stage) return;
+  const covers = [...stage.querySelectorAll('a')];
+  const rows = [...finder.querySelectorAll<HTMLAnchorElement>('.reading-rows li > a')];
+  const track = finder.querySelector<HTMLInputElement>('.cover-controls input')!;
+  const label = finder.querySelector<HTMLElement>('.cover-label')!;
+  const modes = finder.querySelectorAll<HTMLButtonElement>('[data-finder-mode]');
+  const total = covers.length;
+  let selected = 0;
+  function select(index: number, scroll = true) {
+    selected = (index + total) % total;
+    const row = rows[selected];
+    track.valueAsNumber = selected;
+    const title = row.querySelector('span')!.textContent!;
+    label.querySelector('strong')!.textContent = title;
+    label.querySelector('span')!.textContent = row.querySelector('small')!.textContent;
+    track.setAttribute('aria-valuetext', title);
+    covers.forEach((cover, i) => {
+      let offset = i - selected;
+      if (offset > total / 2) offset -= total;
+      if (offset < -total / 2) offset += total;
+      const distance = Math.abs(offset);
+      cover.tabIndex = offset === 0 ? 0 : -1;
+      cover.style.setProperty('--side', String(Math.sign(offset)));
+      cover.style.setProperty('--distance', String(distance));
+      cover.toggleAttribute('data-front', !offset);
+      cover.toggleAttribute('data-far', distance > 3);
+      rows[i].toggleAttribute('data-selected', !offset);
+    });
+    if (scroll) row.scrollIntoView({block:'nearest'});
+  }
+  select(0, false);
+  modes.forEach(button => button.addEventListener('click', () => {
+    finder.dataset.finderView = button.dataset.finderMode;
+    modes.forEach(item => item.setAttribute('aria-pressed', String(button === item)));
+    select(selected);
+  }));
+  finder.querySelector('[data-open-selection]')!.addEventListener('click', () => rows[selected].click());
+  track.addEventListener('input', () => select(track.valueAsNumber));
+  finder.querySelectorAll('.cover-controls button').forEach((b, i) =>
+    b.addEventListener('click', () => select(selected + (i ? 1 : -1))));
+  covers.forEach((cover, i) => {
+    cover.addEventListener('click', event => {
+      if (i === selected) return;
+      event.preventDefault();
+      select(i);
+    });
+    rows[i].addEventListener('focus', () => {
+      if (finder.closest('[data-desktop-skin="osx"]')) select(i, false);
+    });
+  });
+  finder.addEventListener('keydown', event => {
+    if (!stage.offsetWidth || event.target === track || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    select(selected + (event.key === 'ArrowRight' ? 1 : -1));
+    covers[selected].focus({preventScroll: true});
+  });
+
+  let start = 0;
+  stage.addEventListener('touchstart', event => {
+    start = event.touches[0].clientX;
+  }, { passive: true });
+  stage.addEventListener('touchend', event => {
+    const dx = event.changedTouches[0].clientX - start;
+    if (Math.abs(dx) < 35) return;
+    if (event.cancelable) event.preventDefault();
+    select(selected + (dx > 0 ? -1 : 1));
+  }, { passive: false });
+}

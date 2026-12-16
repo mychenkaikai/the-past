@@ -1,0 +1,108 @@
+---
+import { getAboutPath, getArchivePath, getTagIndexPath } from '../lib/routes';
+---
+<nav class="mac-menubar" data-mac-only aria-label="Mac OS X 菜单栏">
+  <details>
+    <summary aria-label="苹果菜单">
+      <svg width="16" height="19" viewBox="0 0 24 28" aria-hidden="true">
+        <path fill="currentColor" d="M15 6c2-1 4-4 3-6-3 0-5 2-5 5v1h2ZM20 15c0-3 2-4 3-5-2-3-5-3-6-3-2 0-4 1-5 1S9 7 7 7C3 7 1 10 1 14c0 6 4 13 7 13 2 0 3-1 5-1s3 1 5 1c2 0 5-4 6-7-3-1-4-3-4-5Z"/>
+      </svg>
+    </summary>
+    <div>
+      <a href={getAboutPath()}>关于本站</a>
+      <hr />
+      <button data-open="appearance">系统偏好设置…</button>
+      <button data-show-desktop>显示桌面</button>
+    </div>
+  </details>
+  <details>
+    <summary><b data-mac-app>Finder</b></summary>
+    <div>
+      <button data-open="welcome">怀旧数字博物馆</button>
+      <button data-open="files">文稿</button>
+      <button data-open="appearance">系统偏好设置…</button>
+      <hr />
+      <button data-window-action="minimize">隐藏当前窗口</button>
+    </div>
+  </details>
+  <details>
+    <summary>文件</summary>
+    <div>
+      <a href={getArchivePath()}>打开文章归档</a>
+      <button data-site-search-trigger>查找文章…</button>
+      <button data-safari-action="print">打印…</button>
+      <hr />
+      <button data-window-action="close">关闭窗口</button>
+    </div>
+  </details>
+  <details class="safari-menu">
+    <summary>编辑</summary>
+    <div>
+      <button data-safari-action="copy">复制网址</button>
+      <button data-safari-action="select">选中正文</button>
+      <button data-site-search-trigger>查找文章…</button>
+    </div>
+  </details>
+  <details>
+    <summary>显示</summary>
+    <div>
+      <button data-window-action="toolbar">切换工具栏</button>
+      <button data-window-action="maximize">缩放窗口</button>
+      <button data-safari-action="larger">放大文字</button>
+      <button data-safari-action="smaller">缩小文字</button>
+      <button data-safari-action="reset">恢复字号</button>
+      <hr />
+      <button data-show-desktop>显示桌面</button>
+    </div>
+  </details>
+  <details class="mac-go">
+    <summary data-mac-go>前往</summary>
+    <div>
+      <button data-window-action="back">后退</button>
+      <button data-window-action="forward">前进</button>
+      <hr />
+      <button data-open="welcome">随笔选读</button>
+      <button data-open="files">文稿</button>
+      <button data-open="network">网络</button>
+      <button data-open="recycle">废纸篓</button>
+    </div>
+  </details>
+  <details class="safari-menu">
+    <summary>书签</summary>
+    <div>
+      <a href={getArchivePath()}>文章归档</a>
+      <a href={getTagIndexPath()}>标签索引</a>
+      <a href={getAboutPath()}>关于本站</a>
+    </div>
+  </details>
+  <details class="mac-windows">
+    <summary>窗口</summary>
+    <div>
+      <button data-window-action="minimize">最小化</button>
+      <button data-window-action="maximize">缩放</button>
+      <hr />
+      <button data-mac-window="center">Finder</button>
+      <button data-mac-window="browser">Safari</button>
+    </div>
+  </details>
+  <details class="mac-help">
+    <summary>帮助</summary>
+    <div>
+      <button data-open="help">桌面使用帮助</button>
+      <a href={getAboutPath()}>关于本站</a>
+    </div>
+  </details>
+  <span class="mac-extras">
+    <button data-open="network" title="网络" aria-label="网络">
+      <svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+        <path d="M.8 5a15.5 15.5 0 0 1 18.4 0M3.2 8a11.5 11.5 0 0 1 13.6 0M5.6 11a7 7 0 0 1 8.8 0M8 14a3 3 0 0 1 4 0"/>
+      </svg>
+    </button>
+    <time data-mac-time></time>
+    <button data-site-search-trigger title="Spotlight · 搜索文章" aria-label="Spotlight 搜索文章" aria-haspopup="dialog">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <circle cx="6.5" cy="6.5" r="4.7"/><path d="m10 10 5 5"/>
+      </svg>
+    </button>
+  </span>
+</nav>

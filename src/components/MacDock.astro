@@ -1,0 +1,12 @@
+---
+import { getAboutPath, getArchivePath, getTagIndexPath } from '../lib/routes';
+---
+<a data-mac-only class="safari-launch" data-dock="Safari" href={getArchivePath()} aria-label="Safari · 打开文章归档"><i class="dock-image"></i></a>
+<a data-mac-only data-dock="关于本站" href={getAboutPath()} aria-label="关于本站"><i class="dock-image"></i></a>
+<a data-mac-only data-dock="文章归档" href={getArchivePath()} aria-label="文章归档"><i class="dock-image calendar" aria-hidden="true"><b data-dock-month></b><strong data-dock-day></strong></i></a>
+<a data-mac-only data-dock="标签索引" href={getTagIndexPath()} aria-label="标签索引"><i class="dock-image"></i></a>
+<a data-mac-only data-dock="怀旧音乐" href={getArchivePath('怀旧音乐')} aria-label="怀旧音乐"><i class="dock-image"></i></a>
+<button data-mac-only data-dock="系统偏好设置" data-open="appearance" aria-label="系统偏好设置"><i class="dock-image"></i></button>
+<span data-mac-only class="dock-divider" aria-hidden="true"></span>
+<button data-mac-only data-dock="文稿" data-open="files" aria-label="文稿"><i class="dock-image"></i></button>
+<button data-mac-only data-dock="废纸篓" data-open="recycle" aria-label="废纸篓"><i class="dock-image"></i></button>
