@@ -1,0 +1,264 @@
+/* The welcome center and browser share one desktop and the same window chrome. */
+#desktop-shell {
+  --bar-height: 35px;
+  --menu-height: 0px;
+  --browser-width: min(1000px, 100vw - 250px);
+  --browser-shift: min(7vw, 110px);
+  --window-gap: clamp(20px, 6vh, 70px);
+  --browser-ui: #e5eff6;
+  --tool-edge: #9db7ce;
+  --tool-light: #fff;
+  --toolbar-text: #203f5b;
+  --tool-push: #c8e5fa;
+  --browser-name: "Windows Internet Explorer";
+}
+#desktop-shell[data-desktop-skin="vista"] {
+  --browser-width: min(1010px, 100vw - 315px);
+  --browser-shift: -22px;
+}
+#desktop-shell[data-desktop-skin="osx"] {
+  --menu-height: 25px;
+  --bar-height: 85px;
+  --browser-shift: -35px;
+  --browser-name: "Safari";
+  --browser-ui: #d0d0d0;
+  --toolbar-text: #262626;
+  --tool-edge: #919191;
+  --tool-push: #b7cfe5;
+}
+#desktop-shell[data-desktop-skin="xp"] {
+  --browser-ui: #ece9d8;
+  --toolbar-text: #1a2233;
+  --tool-edge: #aca899;
+  --tool-push: #cfe3fc;
+  --browser-name: "Microsoft Internet Explorer";
+}
+#desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) {
+  --bar-height: 30px;
+  --browser-ui: #c0c0c0;
+  --toolbar-text: black;
+  --tool-edge: #808080;
+  --tool-push: #dedede;
+  --browser-name: "Microsoft Internet Explorer";
+}
+#desktop-shell[data-desktop-skin="win2000"] { --browser-ui: #d4d0c8; }
+#desktop-shell[data-active-window="center"] [data-window="center"],
+#desktop-shell[data-active-window="browser"] [data-window="browser"] { z-index: 10; }
+#desktop-shell .aero-window.browser-window:not(.maximized) {
+  width: var(--browser-width);
+  height: var(--browser-height, min(900px, calc(100% - var(--bar-height) - var(--menu-height) - 2 * var(--window-gap))));
+  container: browser / inline-size;
+  max-height: none;
+  left: calc((100% - var(--browser-width)) / 2 + var(--browser-shift));
+  top: calc(var(--menu-height) + var(--window-gap));
+}
+#desktop-shell .aero-window.maximized {
+  top: var(--menu-height) !important;
+  height: calc(100% - var(--menu-height) - var(--bar-height));
+  max-height: none;
+}
+#desktop-shell .browser-window .window-interior {
+  min-width: 0;
+  position: relative;
+  isolation: isolate;
+  container-type: size;
+  overscroll-behavior: contain;
+  outline: none;
+  overflow: auto;
+  scrollbar-width: auto;
+  scrollbar-color: #a8c4da #e7f1f8;
+}
+#desktop-shell .browser-window .window-caption { min-width: 0; white-space: nowrap; overflow: hidden; padding-right: 10px; }
+#desktop-shell [data-browser-title], #desktop-shell [data-browser-task-title] { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#desktop-shell .browser-app::after { content: " - " var(--browser-name); }
+#desktop-shell .browser-app, #desktop-shell .caption-buttons, #desktop-shell .browser-icon { flex-shrink: 0; }
+#desktop-shell .browser-icon {
+  display: inline-block;
+  position: relative;
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+  color: #0874c6;
+  text-shadow: none;
+  filter: drop-shadow(0 0 1px #fff);
+}
+#desktop-shell .browser-icon::before {
+  content: 'e'; font: bold italic 24px/.67 Georgia, serif;
+  position: absolute; left: 2px; top: -2px;
+  color: #0876d9; text-shadow: 0 1px #073590, 0 -1px #54defe;
+}
+#desktop-shell .browser-icon::after {
+  content: ''; position: absolute; inset: 5px -1px 5px -2px; border: 1.5px solid #eaa92c;
+  transform: rotate(-37deg); border-radius: 50%; border-left-width: 2px;
+}
+#desktop-shell[data-desktop-skin="osx"] .browser-icon {
+  background: repeating-conic-gradient(#ffffff99 0 2deg, transparent 3deg 15deg),radial-gradient(#83e5ff,#137be1);
+  border-radius: 50%; border: 2px solid #ecf1f5; box-shadow: 0 1px 3px #0008;
+}
+#desktop-shell[data-desktop-skin="osx"] .browser-icon::before {
+  content: ''; width: 22%; height: 100%; background: linear-gradient(#ec3325 50%,#fff 50%);
+  clip-path: polygon(50% 0,100% 50%,50% 100%,0 50%); left: 39%; top: 0; transform: rotate(38deg);
+}
+#desktop-shell[data-desktop-skin="osx"] .browser-icon::after { display: none; }
+#desktop-shell[data-desktop-skin="osx"] .browser-task .browser-icon { display: inline-block; width: 52px; height: 52px; border-width: 4px; }
+#desktop-shell[data-desktop-skin="osx"] .browser-window .window-caption { max-width: calc(100% - 152px); }
+#desktop-shell .browser-task { width: 185px; min-width: 0; }
+#desktop-shell .browser-window .window-status { padding: 2px 5px; gap: 6px; }
+#desktop-shell .status-spacer { flex: 1; }
+#desktop-shell .status-zone { display: flex; align-items: center; gap: 5px; padding: 0 12px; border-left: 1px solid var(--tool-edge); box-shadow: inset 1px 0 #fff9; }
+#desktop-shell .browser-window .resize-grip { margin: 0; touch-action: none; user-select: none; }
+@media (min-width: 761px) {
+  #desktop-shell .browser-window:not(.maximized) .resize-grip {
+    cursor: nwse-resize;
+    padding: 1px 4px;
+    margin-right: -4px;
+  }
+}
+#desktop-shell .browser-tools {
+  color: var(--toolbar-text); background: var(--browser-ui); flex: none; position: relative; z-index: 1;
+  font: 13px/1.35 "Segoe UI", Tahoma, "Microsoft YaHei", sans-serif; user-select: none;
+}
+#desktop-shell .browser-tools :is(button,a,summary) {
+  cursor: pointer; color: inherit; background: none; padding: 0; border: 1px solid transparent;
+  border-radius: 2px; box-shadow: none; text-decoration: none; font: inherit;
+}
+#desktop-shell .browser-tools :is(button,a,summary):hover {
+  background: linear-gradient(#ffffff9e,var(--tool-push));
+  border-color: var(--tool-edge);
+}
+#desktop-shell .browser-tools button:disabled { cursor: default; filter: grayscale(1); opacity: .48; background: transparent; border-color: transparent; }
+#desktop-shell .browser-tools :is(a,button,summary):focus-visible { outline: 1px dotted currentColor; outline-offset: -3px; }
+.browser-menubar, .browser-actions, .browser-location { display: flex; align-items: center; gap: 2px; padding: 2px 6px; }
+.browser-menubar { gap: 0; }
+.browser-menubar details { position: relative; }
+#desktop-shell .browser-menubar summary { list-style: none; padding: 2px 8px; }
+.browser-menubar summary::-webkit-details-marker { display: none; }
+.browser-menubar details > div {
+  display: grid; position: absolute; top: 100%; left: 0; min-width: 136px; z-index: 3;
+  background: var(--browser-ui); border: 1px solid var(--tool-edge); padding: 2px; box-shadow: inset 1px 1px #fff, 2px 2px 3px #0005;
+}
+#desktop-shell .browser-menubar details :is(a,button) { padding: 5px 14px; text-align: left; white-space: nowrap; }
+#desktop-shell .browser-menubar details :is(a,button):hover,
+#desktop-shell .browser-menubar details[open] summary { background: #073c83; color: #fff; }
+.throbber { display: grid; grid-template-columns: 8px 8px; gap: 1px; margin-left: auto; padding: 3px 14px; background: #111; }
+.throbber i { width: 8px; height: 7px; transform: skew(-9deg); background: #e9572c; }
+.throbber i:nth-child(2) { background: #85be39; }
+.throbber i:nth-child(3) { background: #2194ed; }
+.throbber i:nth-child(4) { background: #ffca1e; }
+.browser-actions { background: linear-gradient(#ffffff64,transparent); border-block: 1px solid var(--tool-edge); box-shadow: inset 0 1px var(--tool-light); }
+#desktop-shell .browser-actions :is(button,a), #desktop-shell .browser-location button {
+  display: inline-flex; align-items: center; gap: 5px; justify-content: center; padding: 5px 9px; min-height: 32px;
+}
+#desktop-shell .browser-actions [aria-current] { color: #033975; font-weight: 600; }
+.browser-actions svg { width: 21px; height: 21px; filter: drop-shadow(0 1px #fff); }
+.browser-actions .step { fill: #52a037; stroke: #2b6225; stroke-width: 1.2; }
+.browser-actions .divider { width: 1px; height: 24px; margin: 0 5px; background: var(--tool-edge); box-shadow: 1px 0 white; }
+.browser-location { gap: 6px; padding: 3px 7px; box-shadow: inset 0 1px var(--tool-light); }
+.url-field { background: #fff; display: flex; align-items: center; gap: 4px; padding: 1px 4px; flex: 1; min-width: 0; border: 1px solid var(--tool-edge); height: 25px; box-shadow: inset 0 1px 2px #48647726; }
+#desktop-shell .url-field input {
+  flex: 1; min-width: 0; width: 100%; background: transparent; color: #182737;
+  border: none; border-radius: 0; font: 13px/1.4 Arial,sans-serif; padding: 0; box-shadow: none;
+}
+#desktop-shell .browser-location button { padding: 3px 7px; min-height: 26px; }
+.browser-location button svg { width: 16px; height: 16px; }
+#desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .browser-tools { font: 12px/1.35 Tahoma, SimSun, sans-serif; }
+#desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .browser-tools > div {
+  background: var(--browser-ui); border: 1px solid; border-color: #fff #888 #888 #fff; box-shadow: none; padding: 1px 2px;
+}
+#desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .browser-tools > div::before {
+  content: ''; display: block; width: 3px; align-self: stretch; margin: 2px 4px 2px 0;
+  border: 1px solid; border-color: #fff #888 #888 #fff;
+}
+#desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .browser-actions :is(button,a) { padding: 4px 9px; border-radius: 0; }
+#desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .browser-actions :is(button:enabled,a):hover { background: none; border-color: #fff #777 #777 #fff; }
+#desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .browser-actions :is(button:enabled,a):active { border-color: #777 #fff #fff #777; }
+#desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .browser-actions .step { fill: #2e84c9; stroke: #092c64; }
+#desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) :is(.window-interior,.url-field) { scrollbar-color: var(--browser-ui) #ececec; }
+#desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .url-field { border-color: #808080 #fff #fff #808080; box-shadow: inset 1px 1px #151515, inset -1px -1px #dfdfdf; }
+#desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .browser-icon::after { border-color: #3093de; }
+#desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .browser-window:not(.maximized) { box-shadow: inset -1px -1px #808080,inset 1px 1px #dfdfdf,2px 3px #0004; }
+#desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"],[data-desktop-skin="xp"]) .window-caption { font-family: Tahoma, SimSun, sans-serif; }
+#desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"])[data-active-window="browser"] [data-window="center"] .aero-titlebar,
+#desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"])[data-active-window="center"] .browser-window .aero-titlebar { background: linear-gradient(90deg,#777,#aaa); }
+#desktop-shell[data-desktop-skin="xp"] .browser-tools { font-family: Tahoma, "Microsoft YaHei", sans-serif; }
+#desktop-shell[data-desktop-skin="xp"] .browser-actions .step { fill: #6ebd38; }
+#desktop-shell[data-desktop-skin="xp"] .url-field { border-color: #7f9db9; }
+#desktop-shell:is([data-desktop-skin="osx"],[data-desktop-skin="vista"]) .browser-menubar { display: none; }
+#desktop-shell[data-desktop-skin="vista"] .browser-tools { display: flex; flex-direction: column-reverse; background: transparent; }
+#desktop-shell[data-desktop-skin="vista"] .browser-location { box-shadow: none; padding: 1px 1px 6px; }
+#desktop-shell[data-desktop-skin="vista"] .browser-location label { display: none; }
+#desktop-shell[data-desktop-skin="vista"] .browser-location button { background: #f4f9fdcf; border-color: #5f8494; }
+#desktop-shell[data-desktop-skin="vista"] .browser-actions { background: linear-gradient(#f9fcff,#e1edf9 49%,#d1e6f7 51%,#edf5fa); border: 1px solid #678ea5; border-bottom: none; }
+#desktop-shell[data-desktop-skin="osx"] .browser-tools { background: linear-gradient(#e4e4e4,#c8c8c8); }
+#desktop-shell[data-desktop-skin="osx"] .browser-actions { border: 0; background: transparent; box-shadow: none; }
+#desktop-shell[data-desktop-skin="osx"] .browser-location { box-shadow: none; padding-bottom: 7px; }
+#desktop-shell[data-desktop-skin="osx"] .url-field { border-radius: 12px; padding-left: 6px; }
+#desktop-shell[data-desktop-skin="osx"] .browser-location label { display:none; }
+#desktop-shell[data-desktop-skin="osx"] .browser-actions .step { fill: #6d747a; stroke: #383d41; }
+@media (max-width: 1200px) {
+  #desktop-shell, #desktop-shell[data-desktop-skin="vista"], #desktop-shell[data-desktop-skin="osx"] {
+    --browser-width: calc(100vw - 144px);
+    --browser-shift: 40px;
+    --window-gap: 27px;
+  }
+  #desktop-shell[data-desktop-skin="osx"] { --browser-shift: -40px; }
+  #desktop-shell[data-desktop-skin="vista"] .desktop-signature { display:none; }
+}
+@container browser (max-width: 760px) {
+  #desktop-shell .browser-actions :is(button,a) { flex: 1 0 auto; white-space: nowrap; padding: 3px 6px; }
+  #desktop-shell .browser-actions :is(button[data-command="reload"],button[data-browser-back],button[data-browser-forward]) span { display: none; }
+}
+@container browser (max-width: 620px) {
+  #desktop-shell .browser-actions :is(a,button) span { display: none; }
+}
+@media (max-width: 760px), (max-height: 570px) {
+  #desktop-shell[data-desktop-skin] {
+    --browser-width: calc(100% - 12px);
+    --browser-shift: 0px;
+    --window-gap: 6px;
+  }
+  #desktop-shell[data-desktop-skin] .browser-menubar,
+  #desktop-shell .browser-app, .browser-location label, .browser-location button span, .browser-actions .divider { display: none; }
+  #desktop-shell[data-desktop-skin] .browser-actions :is(button,a) { flex: 1; padding: 4px 0; min-width: 28px; }
+  #desktop-shell .browser-actions :is(a,button) span { display: none; }
+  #desktop-shell .browser-actions svg { width: 19px; height: 19px; }
+  #desktop-shell .browser-location { padding-block: 2px; }
+  #desktop-shell .browser-tools .browser-actions { gap: 0; }
+  #desktop-shell .browser-window .aero-titlebar { min-height: 31px; }
+  #desktop-shell .browser-window .caption-buttons button { min-width: 23px; min-height: 21px; }
+  #desktop-shell[data-desktop-skin="osx"] .browser-window .caption-buttons button { min-width: 16px; min-height: 16px; }
+  #desktop-shell[data-desktop-skin]:not([data-desktop-skin="osx"]) .taskbar-window { flex: 1; min-width: 0; padding-inline: 5px; gap: 3px; overflow: hidden; }
+  #desktop-shell [data-taskbar-title] { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #desktop-shell:has(.browser-task:not([hidden])) .quick-launch { display: none; }
+  #desktop-shell[data-desktop-skin="osx"]:has(.browser-task:not([hidden])) .vista-taskbar { justify-content: space-evenly; }
+  #desktop-shell .volume-tray, #desktop-shell .network-tray { display:none; }
+  #desktop-shell .system-tray { padding: 0 7px; }
+  #desktop-shell .browser-window .window-status { height: 20px; font-size: 10px; }
+  #desktop-shell .browser-icon { flex-shrink: 0; }
+}
+@media (max-height: 570px) {
+  #desktop-shell .browser-location, #desktop-shell .browser-window .window-status { display:none; }
+  #desktop-shell[data-desktop-skin="vista"] .browser-tools .browser-location { display:none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #desktop-shell .browser-window.opening { animation: browser-open 150ms ease-out; }
+  @keyframes browser-open { from { transform: translate(-16px,12px) scale(.97); opacity: .15; } }
+}
+#desktop-shell .browser-window .window-interior::-webkit-scrollbar { width: 16px; }
+#desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .browser-window {
+  --scrollbar-thumb: var(--browser-ui);
+  --scrollbar-bg: #eee;
+  --border-light: #fff;
+  --border-dark: #808080;
+  --border-darkest: #000;
+  --scrollbar-arrow: #111;
+}
+#desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .browser-window .window-interior {
+  scrollbar-color: auto;
+}
+#desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .directory nav a { border-radius: 0; color:#181818; }
+#desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .directory nav a[aria-current] { background: #000080; color: white; border-color: #000080; outline: 1px dotted white; outline-offset: -2px; }
+#desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .directory nav a[aria-current] span { color: white; }
+@media (max-width: 1580px) {
+  #desktop-shell:has([data-browser-window]:not([hidden])) .desktop-signature { display: none; }
+}

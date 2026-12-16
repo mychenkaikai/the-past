@@ -4,20 +4,17 @@
  * 负责文档结构、SEO 元信息和全局样式加载
  */
 
+import { ViewTransitions } from 'astro:transitions';
 import { getFaviconPath, withBase } from '../lib/routes';
 
 interface Props {
-  desktop?: boolean;
   title: string;
   description?: string;
-  theme?: 'retro-web' | 'win98' | 'winxp' | 'macos9' | 'web1' | 'vista';
 }
 
 const {
   title,
-  desktop = false,
   description = '写童年、旧电脑、流行歌曲和游戏的个人随笔。',
-  theme = 'retro-web',
 } = Astro.props;
 
 import '../styles/variables.css';
@@ -33,7 +30,7 @@ const fullTitle = `${title} | 怀旧数字博物馆`;
 ---
 
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme={theme} data-desktop={desktop || undefined}>
+<html lang="zh-CN" data-theme="vista" data-desktop transition:animate="none">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -56,14 +53,10 @@ const fullTitle = `${title} | 怀旧数字博物馆`;
     <link rel="alternate" type="application/rss+xml" title="怀旧数字博物馆" href={withBase('/rss.xml')} />
     <link rel="icon" type="image/x-icon" href={getFaviconPath()} />
 
+    <ViewTransitions fallback="swap" />
     <script is:inline>
       try {
-        const root = document.documentElement;
-        const saved = localStorage.getItem('theme');
-        if (!root.hasAttribute('data-desktop') && ['retro-web', 'web1', 'win98', 'winxp', 'vista', 'macos9'].includes(saved)) {
-          root.dataset.theme = saved;
-        }
-        if (localStorage.getItem('crt_enabled') === 'true') root.dataset.crt = 'on';
+        if (localStorage.getItem('crt_enabled') === 'true') document.documentElement.dataset.crt = 'on';
       } catch {}
     </script>
   </head>

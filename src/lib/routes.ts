@@ -43,7 +43,8 @@ export function getHomePath() {
 }
 
 export function getArchivePath(category?: string) {
-  return withBase(category ? `/archive/${encodeURIComponent(category)}` : '/archive');
+  // Use the directory URL directly so a redirect cannot drop the section hash.
+  return withBase(category ? `/archive/${encodeURIComponent(category)}/` : '/archive');
 }
 
 export function getTagIndexPath() {

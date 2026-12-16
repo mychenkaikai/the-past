@@ -23,16 +23,18 @@ const tags = (await getTagIndex()).sort((a, b) =>
 </ContentLayout>
 
 <script>
-  document.querySelectorAll('[data-tags]').forEach(root => {
-    const field = root.querySelector('input')!;
-    const items = root.querySelectorAll<HTMLElement>('[data-tag]');
-    const filter = () => {
-      const term = field.value.trim().toLowerCase();
-      items.forEach(item => item.hidden = !item.dataset.tag!.includes(term));
-      root.querySelector('p')!.hidden = !!root.querySelector('li:not([hidden])');
-    };
-    field.addEventListener('input', filter);
-    filter();
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll('[data-tags]').forEach(root => {
+      const field = root.querySelector('input')!;
+      const items = root.querySelectorAll<HTMLElement>('[data-tag]');
+      const filter = () => {
+        const term = field.value.trim().toLowerCase();
+        items.forEach(item => item.hidden = !item.dataset.tag!.includes(term));
+        root.querySelector('p')!.hidden = !!root.querySelector('li:not([hidden])');
+      };
+      field.addEventListener('input', filter);
+      filter();
+    });
   });
 </script>
 

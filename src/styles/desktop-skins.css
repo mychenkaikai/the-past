@@ -63,7 +63,7 @@
 /* Classic Windows: compact rectangular controls, solid desktop, bevels. */
 #desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) { background:#008080; }
 #desktop-shell[data-desktop-skin="win2000"] { background:#3a6ea5; }
-#desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) * { font-family:Tahoma,"SimSun",sans-serif !important; }
+#desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) { font-family:Tahoma,"SimSun",sans-serif; }
 #desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .aero-window { background:#c0c0c0; border:1px solid; border-color:#fff #000 #000 #fff; padding:3px; border-radius:0; box-shadow:inset -1px -1px #808080,inset 1px 1px #dfdfdf,2px 3px 0 #0004; backdrop-filter:none; }
 #desktop-shell[data-desktop-skin="win2000"] .aero-window { background:#d4d0c8; }
 #desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .aero-titlebar { height:24px; padding:0 3px; background:linear-gradient(90deg,#000080,#1084d0); }
@@ -78,7 +78,7 @@
 #desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) :is(.address-bar,.window-interior) { border:2px solid; border-color:#808080 #fff #fff #808080; box-shadow:inset 1px 1px #000; }
 #desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .window-status { border:1px solid; border-color:#808080 #fff #fff #808080; margin-top:3px; height:22px; text-shadow:none; color:#222; }
 #desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .welcome-banner { background:#fff; border-bottom:1px solid #808080; }
-#desktop-shell[data-desktop-skin="win98"] .welcome-banner h1 { font-family:Georgia,"SimSun",serif !important; color:#000080; }
+#desktop-shell[data-desktop-skin="win98"] .welcome-banner .museum-title { font-family:Georgia,"SimSun",serif !important; color:#000080; }
 #desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .welcome-bottom { background:#dfdfdf; color:#111; border-color:#999; }
 #desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .vista-taskbar { background:#c0c0c0; height:30px; border-top:2px solid #fff; box-shadow:0 -1px #c0c0c0; padding:2px; gap:5px; backdrop-filter:none; }
 #desktop-shell[data-desktop-skin="win2000"] .vista-taskbar { background:#d4d0c8; }
@@ -146,7 +146,7 @@
  #desktop-shell .skin-panel { padding:18px 14px; }
  #desktop-shell .skin-preview { height:85px; }
  #desktop-shell[data-desktop-skin="osx"] .desktop-shortcuts { top:35px; left:8px; right:8px; }
- #desktop-shell[data-desktop-skin="osx"] .aero-window:not(.maximized) { top:127px; }
+ #desktop-shell[data-desktop-skin="osx"] [data-aero-window]:not(.maximized) { top:127px; }
  #desktop-shell[data-desktop-skin="osx"] .mac-menubar { gap:7px; padding:0 7px; }
  #desktop-shell[data-desktop-skin="osx"] .mac-menubar button { font-size:11px; }
  #desktop-shell[data-desktop-skin="osx"] .mac-menubar time { font-size:10px; }
@@ -157,9 +157,6 @@
 #desktop-shell .classic-desktop-icon { display:none; }
 #desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .vista-icon { display:none; }
 #desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .classic-desktop-icon { display:block; image-rendering:pixelated; }
-#desktop-shell[data-desktop-skin="osx"] .vista-icon linearGradient[id$="-folder"] stop:first-child { stop-color:#c5e9fa; }
-#desktop-shell[data-desktop-skin="osx"] .vista-icon linearGradient[id$="-folder"] stop:nth-child(2) { stop-color:#80bcdc; }
-#desktop-shell[data-desktop-skin="osx"] .vista-icon linearGradient[id$="-folder"] stop:last-child { stop-color:#4d91b8; }
 
 #desktop-shell:not([data-desktop-skin="vista"]) [data-toggle-gadgets] { display:none; }
 #desktop-shell:not([data-desktop-skin="vista"]) .aero-window { left:clamp(110px,20vw,340px); width:min(800px,calc(100vw - 250px)); }
@@ -185,7 +182,7 @@
 #desktop-shell[data-desktop-skin="osx"] .vista-icon { display:none; }
 #desktop-shell[data-desktop-skin="osx"] .mac-desktop-icon { display:block; }
 #desktop-shell[data-desktop-skin="osx"] { background-color:#191326; }
-#desktop-shell[data-desktop-skin="osx"] * { font-family:"Lucida Grande","Helvetica Neue","Microsoft YaHei",sans-serif !important; }
+#desktop-shell[data-desktop-skin="osx"] { font-family:"Lucida Grande","Helvetica Neue","Microsoft YaHei",sans-serif; }
 #desktop-shell[data-desktop-skin="osx"] .aero-window { background:linear-gradient(#e8e8e8,#c0c0c0); border-color:#545454; border-radius:7px; box-shadow:0 20px 38px #0009,0 4px 12px #0007,inset 0 1px #ffffffd9; }
 #desktop-shell[data-desktop-skin="osx"] .aero-titlebar { height:30px; background:linear-gradient(#f2f2f2,#dbdbdb 48%,#d0d0d0); border-bottom:1px solid #aaa; box-shadow:inset 0 1px #fff; }
 #desktop-shell[data-desktop-skin="osx"] .window-caption { font-size:13px; color:#262626; font-weight:600; text-shadow:0 1px #fff; }
@@ -202,7 +199,7 @@
 #desktop-shell[data-desktop-skin="osx"] .address-bar { margin:0 7px; height:25px; border:1px solid #939393; background:linear-gradient(#e5e5e5,#fff 22%); border-radius:13px; padding:0 10px; box-shadow:0 1px #fff8,inset 0 1px 2px #0002; }
 #desktop-shell[data-desktop-skin="osx"] .help-button { background:linear-gradient(#fff,#d3d3d3); color:#646464; border:1px solid #8e8e8e; box-shadow:0 1px #fff; }
 #desktop-shell[data-desktop-skin="osx"] .welcome-banner { background:radial-gradient(ellipse at 82% 40%,#fff,transparent 65%),linear-gradient(#f8f9fb,#e8ecf2); padding:23px 28px; }
-#desktop-shell[data-desktop-skin="osx"] h1 { color:#303b4c; font-size:24px; font-weight:300; letter-spacing:-.5px; }
+#desktop-shell[data-desktop-skin="osx"] :is(.panel-title,.museum-title) { color:#303b4c; font-size:24px; font-weight:300; letter-spacing:-.5px; }
 #desktop-shell[data-desktop-skin="osx"] .item-count { margin-left:auto; }
 #desktop-shell[data-desktop-skin="osx"] .welcome-links { padding:10px 0; }
 #desktop-shell[data-desktop-skin="osx"] .welcome-link { padding:7px; color:#2c313a; }
@@ -245,14 +242,14 @@
 #desktop-shell[data-desktop-skin="osx"] .aero-window.maximized { max-height:none; height:calc(100% - 113px); }
 @media(min-width:701px) and (max-height:810px) {
  #desktop-shell[data-desktop-skin="osx"] { --desktop-window-top:50px; }
- #desktop-shell[data-desktop-skin="osx"] .aero-window:not(.maximized) { top:50px; }
+ #desktop-shell[data-desktop-skin="osx"] [data-aero-window]:not(.maximized) { top:50px; }
 }
 @media(max-width:1340px) {
  #desktop-shell[data-desktop-skin="osx"] .desktop-signature { display:none; }
 }
 @media(max-width:700px) {
  #desktop-shell[data-desktop-skin="osx"] .welcome-banner { padding:14px; }
- #desktop-shell[data-desktop-skin="osx"] .welcome-banner h1 { font-size:clamp(18px,5vw,22px); }
+ #desktop-shell[data-desktop-skin="osx"] .welcome-banner .museum-title { font-size:clamp(18px,5vw,22px); }
  #desktop-shell[data-desktop-skin="osx"] .welcome-links { padding:10px; }
  #desktop-shell[data-desktop-skin="osx"] .mac-menubar { gap:7px; }
  #desktop-shell[data-desktop-skin="osx"] .vista-taskbar { gap:9px; padding-left:10px; padding-right:10px; }

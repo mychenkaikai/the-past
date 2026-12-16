@@ -60,7 +60,7 @@ const groups = Array.from({ length: Math.ceil(selected.length / 3) }, (_, i) => 
   .reading-list { padding: 13px 22px 7px; }
   .list-heading { display: flex; align-items: center; gap: 12px; }
   .list-heading::after { content: ''; flex: 1; height: 1px; background: linear-gradient(to right, #b0cadd, #e8f0f8); }
-  .reading-list h2 { font-size: 15px; font-weight: 600; color: #2b5577; }
+  .reading-list h2 { margin: 0; font-size: 15px; font-weight: 600; color: #2b5577; }
   .reading-list .list-heading button { order: 2; font-size: 13px; color: #225989; display: flex; align-items: center; gap: 5px; padding: 6px 4px; }
   .list-heading button:hover { text-decoration: underline; }
   ul { list-style: none; }
@@ -71,6 +71,7 @@ const groups = Array.from({ length: Math.ceil(selected.length / 3) }, (_, i) => 
     grid-template-columns: 20px 1fr auto;
     column-gap: 12px;
     padding: 8px 6px;
+    text-decoration: none;
     color: #164e81;
     font-size: 15px;
     line-height: 1.5;

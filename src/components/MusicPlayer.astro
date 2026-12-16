@@ -97,7 +97,7 @@ const { tracks, autoplay = false } = Astro.props;
 <script>
   import { Howl } from 'howler';
 
-  document.querySelectorAll('[data-music-player-root]').forEach((rootElement) => {
+  function initMusicPlayer(rootElement: Element) {
     const container = rootElement as HTMLElement;
     const tracksData = JSON.parse(container.dataset.tracks || '[]');
     const autoplay = container.dataset.autoplay === 'true';
@@ -309,12 +309,21 @@ const { tracks, autoplay = false } = Astro.props;
       }
     });
 
+    document.addEventListener('astro:before-swap', () => {
+      sound?.unload();
+      cancelAnimationFrame(updateTimer);
+    }, { once: true });
+
     // 自动播放
     if (autoplay) {
       loadTrack(0, true);
     } else {
       loadTrack(0, false);
     }
+  }
+
+  document.addEventListener('astro:page-load', () => {
+    document.querySelectorAll('[data-music-player-root]').forEach(initMusicPlayer);
   });
 </script>
 

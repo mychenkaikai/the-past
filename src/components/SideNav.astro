@@ -29,17 +29,25 @@ const all = normalizePathname(Astro.url.pathname) === '/archive';
 </aside>
 
 <script>
-  document.querySelectorAll<HTMLDetailsElement>('.directory details').forEach(directory => {
-    const small = matchMedia('(max-width: 780px)');
-    const fit = () => directory.open = !small.matches;
-    fit();
-    small.addEventListener('change', fit);
+  document.addEventListener('astro:page-load', () => {
+    const directory = document.querySelector<HTMLDetailsElement>('.directory details');
+    if (!directory) return;
+    const reader = directory.closest('.reader')!;
+    let compact = reader.clientWidth <= 760 && reader.clientWidth > 0;
+    directory.open = !compact;
+    const observer = new ResizeObserver(([{contentRect}]) => {
+      if (!contentRect.width || compact === (contentRect.width <= 760)) return;
+      compact = !compact;
+      directory.open = !compact;
+    });
+    observer.observe(reader);
+    document.addEventListener('astro:before-swap', () => observer.disconnect(), { once: true });
   });
 </script>
 
 <style>
   .directory { background: var(--panel); border-right: 1px solid var(--rule); }
-  details { position: sticky; top: 0; max-height: 100dvh; overflow: auto; }
+  details { position: sticky; top: 0; max-height: 100cqh; overflow: auto; }
   summary { cursor: pointer; list-style: none; color: #304e68; }
   summary::-webkit-details-marker { display: none; }
   summary img { display: block; width: 100%; height: 105px; object-fit: cover; object-position: right; border-bottom: 1px solid var(--rule); }
@@ -66,7 +74,7 @@ const all = normalizePathname(Astro.url.pathname) === '/archive';
     background: linear-gradient(#f2f9ff, #dbeeff);
     border-color: #a6c9e2;
   }
-  @media(max-width: 780px) {
+  @container(max-width: 760px) {
     .directory { border: 0; border-bottom: 1px solid var(--rule); }
     details { max-height: none; }
     summary img { display: none; }

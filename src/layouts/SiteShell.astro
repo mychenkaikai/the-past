@@ -1,32 +1,31 @@
 ---
 import BaseDocument from './BaseDocument.astro';
-import TopNav from '../components/TopNav.astro';
+import VistaDesktop from '../components/VistaDesktop.astro';
 import SearchModal from '../components/SearchModal.astro';
 import ThemeSelector from '../components/ThemeSelector.astro';
 import CRTOverlay from '../components/CRTOverlay.astro';
-import { normalizePathname, withBase } from '../lib/routes';
+import { withBase } from '../lib/routes';
 import type { ComponentProps } from 'astro/types';
 
-type Props = ComponentProps<typeof BaseDocument>;
-const { desktop } = Astro.props;
+type Props = ComponentProps<typeof BaseDocument> & { desktop?: boolean; theme?: string };
+const { desktop = false, title, description, theme } = Astro.props;
 ---
 
-<BaseDocument {...Astro.props}>
+<BaseDocument {title} {description}>
   <div data-site-shell>
     <CRTOverlay />
     <SearchModal />
-    {desktop ? <slot /> : (
-      <div class="reader">
+    <VistaDesktop {title} home={desktop}>
+      <div class="reader" id="top" data-article-theme={theme}>
         <a class="skip" href="#content">跳到正文</a>
-        <TopNav currentPath={normalizePathname(Astro.url.pathname)} />
         <slot />
         <footer class="site-footer">
           <ThemeSelector />
-          <a href={withBase('/rss.xml')}>RSS 订阅</a>
+          <a data-astro-reload href={withBase('/rss.xml')}>RSS 订阅</a>
           <a href="#top">回到页首 ↑</a>
         </footer>
       </div>
-    )}
+    </VistaDesktop>
   </div>
 
   <script>

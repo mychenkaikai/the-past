@@ -1,7 +1,9 @@
 <div class="theme-controls" data-reading-options>
   <label>
-    阅读主题
+    页面配色
     <select id="theme-select">
+      <option value="auto">跟随桌面</option>
+      <option value="original">页面原配色</option>
       <option value="retro-web">经典网页</option>
       <option value="win98">Windows 98</option>
       <option value="winxp">Windows XP</option>
@@ -14,14 +16,21 @@
 </div>
 
 <script>
-  document.querySelectorAll('[data-reading-options]').forEach(controls => {
+  document.addEventListener('astro:page-load', () => {
+    const controls = document.querySelector('[data-reading-options]');
+    if (!controls) return;
+    const reader = controls.closest<HTMLElement>('.reader')!;
     const root = document.documentElement;
     const select = controls.querySelector('select')!;
     const crt = controls.querySelector('input')!;
-    select.value = root.dataset.theme!;
+    try { select.value = localStorage.getItem('theme') || 'auto'; } catch {}
+    const applyPaper = () => {
+      reader.dataset.paper = select.value === 'original' ? reader.dataset.articleTheme || 'retro-web' : select.value;
+    };
+    applyPaper();
     crt.checked = root.dataset.crt === 'on';
     select.addEventListener('change', () => {
-      root.dataset.theme = select.value;
+      applyPaper();
       try { localStorage.setItem('theme', select.value); } catch {}
       window.dispatchEvent(new CustomEvent('site-theme-change', { detail: { theme: select.value } }));
     });
