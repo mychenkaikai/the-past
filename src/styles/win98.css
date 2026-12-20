@@ -1,6 +1,8 @@
 /* Simplified Chinese Windows 98 SE shell, 96 dpi. 640x480 is a desktop mode. */
-#desktop-shell:not([data-desktop-skin=win98]) :is([data-win98-only],[data-icon98]) { display:none !important }
-#desktop-shell[data-desktop-skin=win98][data-ie6] {
+#desktop-shell:not([data-desktop-skin=win98]) [data-win98-only],
+#desktop-shell:not([data-desktop-skin=win2000]) [data-2000],
+#desktop-shell:not([data-ie6]) :is([data-classic],[data-icon98]) { display:none !important }
+#desktop-shell[data-ie6] {
   --bar-height:28px;
   --desktop-window-top:clamp(2px, 8vh,90px);
   --shell98:url('../assets/desktop/win98-shell.png');
@@ -139,7 +141,7 @@
   }
 }
 @media(max-width: 480px) {
-  #desktop-shell[data-desktop-skin=win98][data-ie6] {
+  #desktop-shell[data-ie6] {
     & .fly98 {left:min(97%,100vw - 184px);width:min(182px,96vw)}
     & .root98 button {height:35px}
     & .fly98 :is(a,button) {height:30px}
@@ -152,7 +154,7 @@
 
 /* The 98 welcome application is a compact launch window. Use the same
    reading links (and the same prerendered articles) as the other desktops. */
-#desktop-shell[data-desktop-skin=win98][data-ie6] {
+#desktop-shell[data-ie6] {
   & [data-panel=welcome]:not(.maximized) {
     --intro-width:min(482px,100% - 12px);
     --intro-height:min(346px,100% - var(--bar-height) - 12px);
@@ -213,7 +215,7 @@
     & .welcome-bottom {
       grid-column:1/-1;grid-row:4;justify-content:space-between;
       background:none;min-height:0;border:none;padding:7px 10px 8px 12px;font:12px var(--ui-font);color:#000;
-      & > :not([data-win98-only]) {display:none}
+      & > :not([data-win98-only],[data-classic],[data-2000]) {display:none}
       & label {display:flex;align-items:center;white-space:nowrap}
       & input {appearance:none;width:13px;height:13px;border-radius:0;margin-right:5px;box-shadow:var(--ie-field);background:white;}
       & input:checked::before {display:block;content:'';width:7px;height:4px;border:2px solid black;border-right:0;border-top:0;transform:translate(3px,3px) rotate(-45deg)}
@@ -223,7 +225,7 @@
   }
 }
 @media (max-width:639px) {
-  #desktop-shell[data-desktop-skin=win98][data-ie6] [data-panel=welcome]:not(.maximized) {
+  #desktop-shell[data-ie6] [data-panel=welcome]:not(.maximized) {
     --intro-height:min(380px,100% - 113px);
     top:max(78px, calc((100% - var(--intro-height) - var(--bar-height)) / 2));
     & .welcome98-art div {left:18px}
@@ -235,7 +237,7 @@
   }
 }
 @media (max-height:435px) {
-  #desktop-shell[data-desktop-skin=win98][data-ie6] [data-panel=welcome]:not(.maximized) {
+  #desktop-shell[data-ie6] [data-panel=welcome]:not(.maximized) {
     --intro-height:calc(100% - var(--bar-height) - 10px);top:5px;
     & [data-view=welcome] {grid-template-rows:58px auto 1fr auto}
     & .welcome98-art div {top:15px}
@@ -248,7 +250,7 @@
 
 
 /* 552 × 392, including the four-pixel frame. Each band has its own grip. */
-#desktop-shell[data-desktop-skin=win98][data-ie6] {
+#desktop-shell[data-ie6] {
   & [data-folder-shell] {
     & > :is(.navigation-bar,.explorer-menu,.window-interior,.window-status) {display:none}
     &:not(.maximized) {
@@ -345,14 +347,14 @@
   }
 }
 @media(max-width:620px) {
-  #desktop-shell[data-desktop-skin=win98][data-ie6] .explorer98 {
+  #desktop-shell[data-ie6] .explorer98 {
     & .tools98 button:not(.arrow98,[data-op98=more]) {width:42px}
     & .menu98 summary {padding-inline:4px}
     & .menu98 details:nth-last-of-type(-n+2) div {left:auto;right:0}
   }
 }
 @media(max-width:490px) {
-  #desktop-shell[data-desktop-skin=win98][data-ie6] .explorer98 {
+  #desktop-shell[data-ie6] .explorer98 {
     & .tools98 :is([data-op98=cut],[data-op98=paste],[data-op98=undo],[data-op98=delete]),
     & .tools98 i:not(:first-of-type),& .explorer-logo98,& aside {display:none!important}
     & .menu98 summary {padding-inline:2px}

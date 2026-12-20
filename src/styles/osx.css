@@ -3,7 +3,7 @@
 #desktop-shell:not([data-desktop-skin="osx"]) :is([data-mac-only], .mac-desktop-icon) { display: none !important; }
 #desktop-shell .skin-preview--osx { background-image: url('../assets/desktop/leopard.webp'); }
 #desktop-shell[data-desktop-skin="osx"] {
-  --menu-height: 23px;
+  --menu-height: 22px;
   --bar-height: 86px;
   --browser-shift: 0px;
   --browser-width: min(1030px, 100% - 210px);
@@ -15,8 +15,8 @@
   --metal: linear-gradient(#e8e8e8 0, #cdcdcd 23px, #aaa 100%);
   --button: linear-gradient(#fafafa,#e9e9e9 48%,#dadada 52%,#cfcfcf);
   --finder-blue: #dbe3ef;
-  --dock-size: clamp(42px, 9.8vw, 68px);
-  --dock-gap: clamp(0px, 1.4vw - 5px, 6px);
+  --dock-size: min(5vw,64px);
+  --dock-gap: min(.28vw,4px);
   --mac-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23666' stroke-width='2'%3E%3Ccircle cx='6' cy='6' r='4'/%3E%3Cpath d='m9 9 5 5'/%3E%3C/svg%3E");
   background: #241935 url('../assets/desktop/leopard.webp') center / cover;
   color: #141414;
@@ -24,8 +24,8 @@
   & :is(.vista-icon, [data-win-label], .desktop-signature, .start-button, .quick-launch, .system-tray,
     .system-task, .start-menu, .navigation-caret, .address-bar, .help-button, .explorer-toolbar, .browser-menubar,
     .browser-icon, .browser-app, .status-zone) { display: none; }
-  & .desktop-shortcuts { top: 32px; left: auto; right: 12px; }
-  & .desktop-shortcut:not([data-open="computer"]) { display: none; }
+  & .desktop-shortcuts { inset: 27px 21px auto auto; }
+  & .desktop-shortcut .mac-desktop-icon, & .desktop-shortcut:not([data-open="computer"]) { display: none; }
   & .desktop-shortcut {
     width: 106px; white-space: nowrap; font: bold 12px var(--mac-font); text-shadow: 0 1px 3px #000, 0 1px 1px #111;
     &:hover { background: none; box-shadow: none; border-color: transparent; }
@@ -161,8 +161,11 @@
   }
   & .finder-tools { display: flex; align-items: center; flex: 1; gap: 9px; min-width: 0; margin-left: 11%; }
   & .finder-views { display: flex; margin-right: 18px; }
-  & [data-window="center"]:not([data-panel="welcome"]) .navigation-bar :is(.finder-views, .finder-open) { display: none; }
-  & :is(.navigation-bar,.browser-tools .browser-actions) button:not([data-ie-only],.help-button) {
+  & [data-window="center"]:not([data-panel="welcome"],[data-panel=computer]) .navigation-bar .finder-views,
+  & [data-window="center"]:not([data-panel=welcome]) .navigation-bar .finder-open,
+  & [data-window="center"]:not([data-panel=computer]) .navigation-bar .volume-info {display:none}
+  & .navigation-bar > :is(.help-button,.navigation-caret) {display:none}
+  & :is(.navigation-bar,.browser-tools .browser-actions) button:not([data-ie-only],.help-button,.navigation-caret) {
     flex: none; width: 29px; height: 23px; min-height: 0; min-width: 0; border: 1px solid #747474;
     border-radius: 4px; padding: 0; display: flex; justify-content: center; align-items: center; font-size: 0;
     background: var(--button); box-shadow: 0 1px #fff7, inset 0 1px #fff8; color: #262626;
@@ -174,7 +177,7 @@
     }
     &:is(.back-button, [data-browser-back], [data-finder-mode="icons"]) { border-radius: 4px 0 0 4px; }
     &:is(.forward-button,[data-browser-forward],[data-finder-mode="flow"]) { border-radius: 0 4px 4px 0; border-left: 0; }
-    &[data-finder-mode="list"] { border-radius: 0; border-left: 0; }
+    &:is([data-finder-mode="list"],[data-finder-mode="columns"]) { border-radius: 0; border-left: 0; }
     &:is(.back-button,.forward-button,[data-browser-back],[data-browser-forward])::before {
       content: ''; width: 9px; height: 9px; background: currentColor; clip-path: polygon(100% 0,0 50%,100% 100%);
     }
@@ -233,7 +236,8 @@
 /* Finder's sidebar, striped file list and thumbnails. */
 #desktop-shell[data-desktop-skin="osx"] {
   & :is(.welcome-links,.welcome-bottom,.list-heading,.welcome-banner > .welcome-landscape,.welcome-copy > :not(.museum-title)) { display: none; }
-  & .welcome-banner { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); padding: 0; border: 0; }
+  & .welcome-copy { overflow: hidden; }
+  & .welcome-banner { overflow:hidden;position: absolute; width: 1px; height: 1px; clip-path: inset(50%); padding: 0; border: 0; }
   & [data-view="welcome"] { max-width: none; height: 100%; }
   & .reading-list {
     padding: 0; height: 100%; display: grid; grid-template-columns: 164px minmax(0,1fr);
@@ -405,15 +409,8 @@
       & b { position: absolute; top: 20%; left: 0; width: 100%; font-size: .3em; color: #fff; text-shadow: 0 1px #7f1816; }
       & strong { position: absolute; top: 42%; left: 0; width: 100%; color: #191919; }
     }
-    & [data-dock="Finder"] { --cell: 0 0; }
-    & [data-dock="Safari"] { --cell: 50% 0; }
-    & [data-dock="关于本站"] { --cell: 100% 0; }
-    & [data-dock="文章归档"] { --cell: 0 50%; }
-    & [data-dock="标签索引"] { --cell: 50% 50%; }
-    & [data-dock="怀旧音乐"] { --cell: 100% 50%; }
-    & [data-dock="系统偏好设置"] { --cell: 0 100%; }
-    & [data-dock="文稿"] { --cell: 50% 100%; }
-    & [data-dock="废纸篓"] { --cell: 100% 100%; }
+    & [data-dock="iCal"] { --cell: 0 50%; }
+    & [data-dock="iTunes"] { --cell: 100% 50%; }
   }
 }
 @media (hover:hover) and (min-width:780px) and (prefers-reduced-motion:no-preference) {
@@ -531,7 +528,7 @@
 }
 @media (max-width: 760px), (max-height: 570px) {
   #desktop-shell[data-desktop-skin="osx"] {
-    --dock-size: min(9vw,54px); --bar-height: calc(var(--dock-size) + 19px);
+    --dock-size: min(5vw,54px); --bar-height: calc(var(--dock-size) + 19px);
     --browser-width: calc(100% - 12px); --finder-width: calc(100% - 12px); --browser-shift: 0px; --window-gap: 6px;
     --finder-height: calc(100% - var(--bar-height) - var(--menu-height) - 12px);
     & [data-window="center"]:not(.maximized) { top: calc(var(--menu-height) + 6px); left: 6px; }
@@ -539,7 +536,7 @@
     & .mac-menubar summary, & .mac-menubar .mac-extras button { padding-inline: 6px; }
     & .mac-extras { gap: 2px; font-size: 12px; }
     & .mac-menubar details > div :is(a,button) { padding-block: 7px; }
-    & .mac-menubar :is(.mac-help,.mac-windows,.safari-menu) > div { left: auto; right: 0; }
+    & .mac-menubar :is(.mac-help,.mac-windows,.edit-menu) > div { left: auto; right: 0; }
     & .aero-window .aero-titlebar { height: 29px; min-height: 0; }
     & .caption-buttons { top: 6px; gap: 9px; }
     & .caption-buttons button { width: 16px; height: 16px; min-width: 16px; min-height: 16px; }
@@ -571,7 +568,7 @@
 }
 @media (max-width: 580px) {
   #desktop-shell[data-desktop-skin="osx"] {
-    & .mac-menubar :is(.safari-menu,.mac-help,.mac-extras button[data-open="network"]) { display: none; }
+    & .mac-menubar :is(.edit-menu,.mac-help,.mac-extras button[data-open="network"]) { display: none; }
     & .mac-menubar .mac-go > div { left: auto; right: -20px; }
     & .mac-menubar details > div { min-width: 147px; }
     & .mac-menubar summary { padding-inline: 5px; }
@@ -608,5 +605,100 @@
     & .aero-window .window-status, & .browser-tools .safari-bookmarks { display: none; }
     & .cover-flow { --size: min(50cqh - 52px,28cqw); }
     & .cover-label span { display: none; }
+  }
+}
+
+/* Leopard Finder volumes and the reflective application shelf. */
+#desktop-shell[data-desktop-skin=osx] {
+  & [data-leopard],& .vista-taskbar .dock-image[data-leopard] {
+    display:block;flex:none;background:url('../assets/desktop/leopard-icons.webp') var(--cell-position) / 600% 400% no-repeat;
+  }
+  & .desktop-shortcut [data-leopard] {width:48px;height:48px}
+  & .desktop-shortcut[data-open=computer] {min-height:0}
+  & [data-panel=computer] .window-caption .mac-desktop-icon,
+  & [data-panel]:not([data-panel=computer]) .window-caption [data-leopard] {display:none}
+  & .window-caption [data-leopard],& .finder-sidebar [data-leopard] {width:16px;height:16px}
+  & .mac-extras :is(button,a) {display:flex;align-items:center;padding:0 3px;color:#111;text-decoration:none}
+  & .mac-menubar .mac-extras button {padding-inline:4px}
+  &[data-active-window=browser] [data-mac-copy] {display:none}
+  & .tray-popover {top:22px;right:85px;bottom:auto;border-radius:0 0 5px 5px;background:#fffffff2}
+  & :is([data-view=computer],.mac-volume) {height:100%}
+  & .mac-volume {display:grid;grid-template-columns:164px minmax(0,1fr);background:white}
+  & .volume-contents {
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));align-content:start;overflow:auto;
+    & :is(a,button) {
+      display:flex;flex-direction:column;justify-content:center;align-items:center;color:#111;font:13px var(--mac-font);
+      text-decoration:none;padding:12px 4px 16px;gap:5px;cursor:default;border:0;
+      &:hover {color:white;background:#3875d7}
+    }
+    & [data-leopard] {width:48px;height:48px}
+  }
+  & .volume-preview {display:none}
+  & [data-finder-view=flow] .volume-preview {
+    grid-column:1/-1;display:flex;align-items:center;justify-content:center;flex-direction:column;
+    gap:15px;color:white;background:radial-gradient(#333,#000);height:min(29vh,235px);
+    & [data-leopard] {width:min(20vh,128px);height:min(20vh,128px)}
+  }
+  & [data-finder-view]:not([data-finder-view=icons]) .volume-contents {
+    grid-template-columns:1fr;background:repeating-linear-gradient(#fff 0 24px,#eff4fc 24px 48px);
+    & :is(button,a) {padding:2px 10px;flex-direction:row;justify-content:start;height:24px}
+    & :is(button,a) i {height:18px;width:18px}
+  }
+  & [data-finder-view=columns] {
+    & .volume-contents {width:min(100%,210px);border-right:1px solid #aaa;background:white}
+    & .volume-contents :is(button,a)::after {content:'▸';margin-left:auto;color:#777}
+    & .reading-list {grid-template-columns:164px minmax(0,1.3fr) minmax(0,1fr)}
+    & .reading-rows {border-right:1px solid #999;background:white}
+    & .reading-rows :is(time,em,.finder-columns) {display:none}
+    & .reading-rows li a {grid-template-columns:1fr}
+    & .reading-rows li a::after {content:'▸';position:absolute;right:6px}
+    & .cover-flow {display:flex;grid-column:3;grid-row:1/-1;background:white;color:#222;--size:min(28cqw,38cqh)}
+    & .cover-flow a:not([data-front]) {visibility:hidden}
+    & .cover-label {color:#111;text-shadow:none}
+    & .cover-stage {max-height:55%}
+  }
+  & .vista-taskbar {
+    & :is([data-dock=Finder],[data-dock=Dashboard],[data-dock=Mail]) {order:-1}
+    & .spaces-icon {
+      background:
+        linear-gradient(160deg,#7ccaff,#2a6ba3) 10% 12%,
+        linear-gradient(160deg,#747d88,#2f353b) 90% 12%,
+        linear-gradient(160deg,#34373b,#676f7f) 10% 88%,
+        linear-gradient(160deg,#737985,#151619) 90% 88%,#172028;
+      background-size:43% 42%;background-repeat:no-repeat;
+      border-radius:10%;border:1px solid #000;box-shadow:inset 0 1px 2px #fff8;
+      transform:scale(.91,.84)
+    }
+  }
+  &[data-dashboard] .windows-sidebar {
+    position:absolute;inset:var(--menu-height) 0 var(--bar-height);width:auto;height:auto;z-index:25;
+    display:flex!important;flex-direction:row;flex-wrap:wrap;align-content:center;justify-content:center;
+    gap:30px;background:#0008;
+    & .sidebar-tools {display:none}
+  }
+}
+@media(max-width:760px) {
+  #desktop-shell[data-desktop-skin=osx] {
+    & .mac-menubar .mac-extras .mac-extra {display:none}
+    & .vista-taskbar [data-dock]:is([data-dock=Spaces],[data-dock=Mail],[data-dock=iChat],[data-dock=下载],[data-dock=标签索引],[data-dock=地址簿],[data-dock="Time Machine"],[data-dock=iPhoto]) {display:none}
+    --dock-size:min(10vw,52px);--bar-height:calc(var(--dock-size) + 20px);
+  }
+}
+@media(max-width:600px) {
+  #desktop-shell[data-desktop-skin=osx] {
+    & .mac-menubar .safari-menu {display:none}
+    & .mac-volume {grid-template-columns:0 minmax(0,1fr)}
+    & [data-finder-view=columns] .reading-list {grid-template-columns:0 minmax(0,1fr) minmax(0,.8fr)}
+    & .volume-contents {grid-template-columns:repeat(auto-fill,minmax(102px,1fr))}
+    & .navigation-bar .finder-tools button[data-finder-mode=columns] {display:none}
+    & .tray-popover {right:3px}
+  }
+}
+
+@media(max-width:385px) {
+  #desktop-shell[data-desktop-skin=osx] .mac-menubar {
+    padding-inline:3px;
+    & summary {padding-inline:5px}
+    & .mac-go {display:none}
   }
 }

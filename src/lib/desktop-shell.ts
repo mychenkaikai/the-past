@@ -1,6 +1,6 @@
 import { navigate } from 'astro:transitions/client';
 import { setupDisplay } from './display-options';
-import { setupClock } from './desktop-clock';
+import { setupClock, setupHeadlines } from './desktop-clock';
 import { setupBrowser } from './desktop-windows';
 import { setupWindowManager } from './window-manager';
 import { setupMenus } from './desktop-menus';
@@ -23,11 +23,20 @@ export function setupDesktop(root: HTMLElement) {
     const skin = skinOf(root);
     const view = views[position];
     const name = labels[skin][view];
+    const parent = center.querySelector<HTMLButtonElement>('.address-bar [data-open]')!;
+    parent.dataset.open = skin === 'vista' && view === 'welcome' ? 'control' : 'welcome';
+    parent.querySelector('.vista-only')!.textContent = view === 'welcome' ? '系统和维护' : '桌面';
+    const addressIcon = center.querySelector<HTMLElement>('.address-bar [data-ui-icon]')!;
+    addressIcon.dataset.uiIcon = view === 'computer' ? 'computer' : view === 'drive' ? 'disk' : 'control';
     root.toggleAttribute('data-exploring', view === 'computer');
     center.querySelectorAll('[data-caption],[data-address]').forEach(el => el.textContent = name);
     task.querySelector('[data-taskbar-title]')!.textContent = name;
-    root.querySelector('[data-status]')!.textContent = view !== 'welcome' ? name
-      : skin === 'osx' ? root.querySelectorAll('.reading-list li').length + ' 篇随笔' : '怀旧数字博物馆';
+    let status = view === 'welcome' ? '怀旧数字博物馆' : name;
+    if (skin === 'osx') {
+      if (view === 'welcome') status = root.querySelectorAll('.reading-list li').length + ' 篇随笔';
+      if (view === 'computer') status = '4 个项目，' + machines.osx.free + ' GB 可用';
+    }
+    root.querySelector('[data-status]')!.textContent = status;
     center.setAttribute('aria-label', name);
     task.setAttribute('aria-label', skin === 'osx' ? 'Finder · ' + name : name);
   }
@@ -46,8 +55,7 @@ export function setupDesktop(root: HTMLElement) {
     windows.show('center');
   }
   function open(place: string) {
-    if (place === 'computer' && skinOf(root) === 'osx') place = 'welcome';
-    if (!panels.has(place) && !(skinOf(root) === 'win98' && Object.hasOwn(folderNames98,place))) return;
+    if (!panels.has(place) && !(root.hasAttribute('data-ie6') && Object.hasOwn(folderNames98,place))) return;
     if (place !== views[position]) {
       views.splice(position + 1, views.length, place as Place);
       position++;
@@ -90,12 +98,14 @@ export function setupDesktop(root: HTMLElement) {
   };
   pane.addEventListener('pointerover', describe);
   pane.addEventListener('focusin', describe);
+  center.querySelector('.xp-location [data-open-history]')!.addEventListener('click', () => center.querySelector<HTMLButtonElement>('[data-panel-history]')!.click());
   const menus = setupMenus(root, windows, open, system, () => views.map((id, i) => ({
     name: labels[skinOf(root)][id], run: () => showView(i), checked: position === i
   })));
   setupBrowser(root, windows, menus.dismiss);
   setupWin98(root,windows,open,system,menus.dismiss);
   setupClock(root);
+  setupHeadlines(root);
   setupDisplay(root);
   root.addEventListener('click', event => {
     const el = (event.target as Element).closest<HTMLElement>('[data-open],[data-system],[data-show-desktop]');
@@ -107,7 +117,7 @@ export function setupDesktop(root: HTMLElement) {
 
   function applySkin(value: unknown, save = true) {
     const skin = isSkin(value) ? value : 'vista';
-    if (skin !== 'win98' && views.some(view => Object.hasOwn(folderNames98,view))) {
+    if (skin !== 'win98' && skin !== 'win2000' && views.some(view => Object.hasOwn(folderNames98,view))) {
       const current = views[position];
       views.splice(0,views.length,'welcome');
       if (current !== 'welcome' && panels.has(current)) views.push(current);
@@ -137,7 +147,7 @@ export function setupDesktop(root: HTMLElement) {
     root.querySelector('[data-optical]')!.textContent = skin === 'vista' || skin === 'xp' ? 'DVD 驱动器' : 'CD 驱动器';
     root.querySelector('[data-free]')!.textContent = pc.free + ' GB 可用，共 ' + pc.disk + ' GB';
     root.style.setProperty('--used', (100 - pc.free / pc.disk * 100) + '%');
-    root.querySelector('[data-machine-label]')!.textContent = readLocal('museum-name-' + skin) || pc.name;
+    root.querySelectorAll('[data-machine-label],[data-summary-name]').forEach(el => el.textContent = readLocal('museum-name-' + skin) || pc.name);
     root.querySelector('[data-group-label]')!.textContent = readLocal('museum-group-' + skin) || 'WORKGROUP';
     root.classList.toggle('motion-off', readLocal('museum-motion-' + skin) === 'off');
     if (skin === 'osx' && !macReady) { setupMac(root); macReady = true; }
@@ -153,6 +163,24 @@ export function setupDesktop(root: HTMLElement) {
     if (event.key === 'museum-desktop-skin') { menus.dismiss(); applySkin(event.newValue, false); }
   });
   setupAppearance(root);
+
+  // Direct links preview a desktop state without changing the saved theme or an article.
+  if (windows.active() === 'center') {
+    const params = new URLSearchParams(location.search);
+    const view = isSkin(params.get('skin')) ? params.get('view') : null;
+    if (view === 'computer') open('computer');
+    else if (view === 'desktop' || view === 'start' || view === 'system') {
+      windows.close('center');
+      if (view === 'system') void system('general');
+      if (view === 'start') {
+        // Finder updates its application menu when the front window changes.
+        queueMicrotask(() => root.querySelector<HTMLElement>(skinOf(root) === 'osx'
+          ? '.mac-menubar summary' : '[data-start-toggle]')!.click());
+      }
+    } else if (root.hasAttribute('data-ie6') && !root.querySelector<HTMLInputElement>('[data-startup98]')!.checked) {
+      windows.close('center');
+    }
+  }
 }
 
 function setupAppearance(root: HTMLElement) {

@@ -19,7 +19,6 @@ test('computer properties, desktop menus and article windows', { skip: !base }, 
     page.on('pageerror', err => errors.push(err.message));
     const desktop = page.locator('#desktop-shell');
     const properties = page.locator('[data-window="system"]');
-    const computer = page.locator('.desktop-shortcut[data-open="computer"]');
     const menu = page.locator('[data-context-menu]');
     const click = selector => page.locator(selector).click();
     const escape = () => page.keyboard.press('Escape');
@@ -29,12 +28,14 @@ test('computer properties, desktop menus and article windows', { skip: !base }, 
     await page.waitForSelector('[data-task="center"][aria-pressed="true"]');
 
     for (const [skin, system] of Object.entries(systems)) {
+      const classic = skin === 'win98' || skin === 'win2000';
+      const computer = page.locator((classic || skin === 'osx' ? '.desktop-shortcut' : '.start-places ') + '[data-open="computer"]');
       if (skin !== 'vista') {
-        if (await desktop.getAttribute('data-desktop-skin') === 'win98') {
+        if (await desktop.getAttribute('data-ie6') !== null) {
           await click('[data-start-toggle]');
           await click('[data-branch="settings"]');
           await click('#menu98-settings [data-open="appearance"]');
-        } else await click('.desktop-shortcut[data-open="appearance"]');
+        } else await click('.personalize-links [data-open="appearance"]');
         await click('[data-skin-choice="' + skin + '"]');
         await click('[data-back]');
       }
@@ -43,14 +44,16 @@ test('computer properties, desktop menus and article windows', { skip: !base }, 
         await click('.mac-menubar summary[aria-label="苹果菜单"]');
         await click('.mac-menubar [data-system="general"]');
       } else {
-        if (skin === 'win98') {
+        if (classic) {
           await computer.click();
           await page.locator('[data-view="welcome"]').waitFor();
           await computer.dblclick();
           await page.locator('[data-folder98="computer"]').waitFor();
         } else {
+          await click('[data-start-toggle]');
           await computer.click();
           await page.locator('[data-view="computer"]').waitFor();
+          await click('[data-start-toggle]');
         }
         await computer.click({button:'right'});
         await menu.getByText('属性(R)', {exact:true}).click();
@@ -69,11 +72,12 @@ test('computer properties, desktop menus and article windows', { skip: !base }, 
       await escape();
       assert.equal(await properties.isVisible(),false);
       if (skin !== 'osx') {
+        if (!classic) await click('[data-start-toggle]');
         await computer.focus();
         await page.keyboard.press('Alt+Enter');
         await properties.waitFor();
         await properties.locator('[data-close]').click();
-        await click(skin === 'win98' ? '.tools98 [data-op98="back"]' : '[data-back]');
+        await click(classic ? '.tools98 [data-op98="back"]' : '[data-back]');
       }
       await page.locator('.reading-rows li a').first().click();
       await page.waitForSelector('.reader .prose');
@@ -85,7 +89,7 @@ test('computer properties, desktop menus and article windows', { skip: !base }, 
         await click('.mac-menubar [data-system="general"]');
       } else {
         await click('[data-start-toggle]');
-        if (skin === 'win98') await click('[data-branch="settings"]');
+        await click(classic ? '[data-branch="settings"]' : '[data-all-programs]');
         await page.locator('[data-start-menu] [data-system="general"]:visible').first().click();
       }
       await properties.waitFor();
@@ -155,4 +159,76 @@ test('98 SE at 640×480 keeps the native desktop, Start and drive grids', { skip
   } finally {
     await browser.close();
   }
+});
+
+test('desktop previews use the appropriate icons, menus, volumes and system windows', {skip:!base}, async () => {
+  const { chromium } = createRequire(import.meta.url)('playwright-core');
+  const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
+  const cases = [
+    ['win2000',800,600,410,462], ['xp',800,600,420,486],
+    ['vista',1024,768,844,622], ['osx',1280,800,307,394],
+  ];
+  try {
+    const page = await browser.newPage({locale:'zh-CN'});
+    const errors = [];
+    page.on('pageerror',err => errors.push(err.message));
+    const visible = s => page.locator(s+':visible');
+    const open = async (skin,view) => {
+      await page.goto(new URL('?skin='+skin+'&view='+view,base).href);
+      await page.locator('[data-taskbar-window][aria-pressed]').waitFor({state:'attached'});
+      await page.evaluate(() => document.fonts.ready);
+    };
+    for (const [skin,width,height,w,h] of cases) {
+      await page.setViewportSize({width,height});
+      await open(skin,'desktop');
+      const icons = await visible('.desktop-shortcut').evaluateAll(nodes => nodes.map(item => ({
+        name:item.innerText.replace(/\s+/g,' '), y:item.offsetTop, left:item.getBoundingClientRect().x
+      })).sort((a,b) => a.y-b.y));
+      if (skin === 'win2000') {
+        assert.deepEqual(icons.map(i=>i.name),['我的文档','我的电脑','网上邻居','回收站','Internet Explorer','连接到 Internet']);
+        assert.deepEqual(icons.map(i=>i.y),[0,75,150,225,300,375]);
+        await page.locator('[data-start-toggle]').click();
+        assert.equal(await visible('.root98 > button').count(),8);
+        assert.match(await page.locator('.stripe98').innerText(),/2000.*Professional/);
+      } else if (skin === 'osx') {
+        assert.deepEqual(icons.map(i=>i.name),['Macintosh HD']);
+        assert.equal(await visible('[data-dock]').count(),16);
+        await page.locator('[data-dashboard-toggle]').click();
+        await visible('[data-clock-label]').waitFor();
+        await page.keyboard.press('Escape');
+        await page.locator('[data-clock-label]').waitFor({state:'hidden'});
+      } else {
+        assert.deepEqual(icons.map(i=>i.name),['回收站']);
+        assert.ok(skin==='xp' ? icons[0].left > width-100 : icons[0].left < 10);
+        await page.locator('[data-start-toggle]').click();
+        await visible('.start-places [data-open=computer]').waitFor();
+        assert.equal(await page.locator('[data-start-search]').isVisible(),skin==='vista');
+      }
+      await open(skin,'computer');
+      if (skin==='win2000') {
+        assert.equal(await visible('[data-folder98=computer] > button').count(),4);
+        await page.locator('[data-op98=folders]').click();
+        await visible('.explorer98[data-tree]').waitFor();
+      } else if (skin==='osx') {
+        await visible('.mac-volume').waitFor();
+        assert.equal(await visible('.volume-contents [data-leopard]').count(),4);
+        for (const mode of ['list','columns','flow','icons']) {
+          await page.locator('[data-finder-mode='+mode+']').click();
+          assert.equal(await page.locator('[data-panel=computer]').getAttribute('data-finder-view'),mode);
+        }
+      } else {
+        await visible('.computer-list [data-open=drive]').waitFor();
+        await visible('[data-command-pc=views]').click();
+        assert.equal(await page.locator('#desktop-shell').getAttribute('data-pc-view'),'list');
+      }
+      await open(skin,'system');
+      const dialog = page.locator('[data-window=system][data-page=general]');
+      await dialog.waitFor();
+      const rect = await dialog.boundingBox();
+      assert.deepEqual([rect.width,rect.height],[w,h],skin);
+      assert.ok(rect.y+rect.height <= (await page.locator('.vista-taskbar').boundingBox()).y);
+      assert.equal(await page.evaluate(()=>localStorage.getItem('museum-desktop-skin')),null);
+    }
+    assert.deepEqual(errors,[]);
+  } finally { await browser.close(); }
 });

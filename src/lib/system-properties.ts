@@ -44,24 +44,32 @@ function general(skin: Skin, pc: Machine) {
       <p>注册为:</p><p>时光访客<br>怀旧数字博物馆（模拟配置）</p>
       <p>计算机:</p><p>GenuineIntel<br>${pc.cpu}<br>${pc.ram} RAM</p></div>
   </div>`;
-  const version = skin === 'xp' ? 'Professional<br>版本 2002<br>Service Pack 3'
-    : 'Professional<br>版本 5.00.2195<br>Service Pack 4';
+  const xp = skin === 'xp';
   return `<div class="classic-general">
-    <div>${logo(skin)}</div>
-    <div><p>系统：</p><p class="indent">Microsoft ${pc.os}<br>${version}</p>
-    <p>注册给：</p><p class="indent">时光访客<br>怀旧数字博物馆</p>
-    <p>计算机：</p><p class="indent">${pc.cpu}<br>${skin==='xp' ? pc.speed : 'GenuineIntel'}<br>${pc.ram} RAM</p></div>
+    <div>${logo(xp ? 'xp' : 'win98')}</div>
+    <div><p>系统：</p><p class="indent">Microsoft ${pc.os}<br>${xp ? 'Professional<br>版本 2002<br>Service Pack 3' : pc.version+'<br>Service Pack 4'}</p>
+    <p>注册给：</p><p class="indent">时光访客<br>怀旧数字博物馆<br><span class="model-id">模拟配置 · ${pc.name}</span></p>
+    <p>计算机：</p><p class="indent">${pc.cpu}<br>${xp ? pc.speed + '<br>' + pc.ram + ' 的内存' : 'GenuineIntel<br>AT/AT COMPATIBLE<br>' + pc.ram + ' RAM'}</p></div>
   </div>`;
 }
 
 function vista(pc: Machine) {
-  return `<div class="vista-path"><button type="button" data-place-link="control">控制面板</button>　▸　系统和维护　▸　系统</div>
+  return `<div class="vista-path">
+    <button type="button" class="back-button" data-place-link="control" aria-label="返回控制面板">←</button>
+    <button type="button" class="forward-button" aria-label="前进" disabled>→</button>
+    <div class="address-bar"><button type="button" data-place-link="control">控制面板</button>▸<span>系统和维护</span>▸ 系统</div>
+    <button type="button" class="vista-search" data-site-search-trigger>搜索</button>
+  </div>
   <div class="vista-info">
-    <aside><button type="button" data-place-link="control">控制面板主页</button>
+    <aside><strong>任务</strong>
       ${link('devices')}${link('remote','远程设置')}${link('protection')}${link('advanced','高级系统设置')}
-      <button type="button" data-place-link="appearance">个性化</button>
+      <strong>另请参阅</strong>
+      ${link('updates','Windows Update')}
+      <button type="button" data-place-link="control">控制面板</button>
+      ${link('rating','性能信息和工具')}
     </aside>
     <div class="info-main">
+      <button type="button" data-place-link="help" class="help-button" aria-label="帮助">?</button>
       <h2>查看有关计算机的基本信息</h2>
       <h3>Windows 版本</h3>
       ${logo('vista')}<p>Windows Vista™ Ultimate</p>
@@ -76,9 +84,10 @@ function vista(pc: Machine) {
       <h3>计算机名称、域和工作组设置</h3>
       <dl>
         <dt>计算机名</dt><dd><span data-pc-name></span>　${link('name','更改设置')}</dd>
+        <dt>计算机全名</dt><dd data-pc-name></dd>
         <dt>工作组</dt><dd data-pc-group></dd>
       </dl>
-      <h3>Windows 激活</h3><p>博物馆模拟系统，无需激活。</p>
+      <h3>Windows 激活</h3><p>此处展示博物馆的模拟配置。</p>
     </div>
   </div>`;
 }
@@ -86,9 +95,11 @@ function vista(pc: Machine) {
 function mac(pc: Machine) {
   return `<div class="mac-about">${logo('osx')}<strong>Mac OS X</strong>
     <p>版本 ${pc.version}</p>${link('updates','软件更新…')}
-    <p>处理器　${pc.speed} ${pc.cpu}</p><p>内存　${pc.ram}</p>
-    <p>启动磁盘　Macintosh HD</p>${link('profiler','更多信息…')}
-    <small>怀旧数字博物馆 · 模拟配置</small></div>`;
+    <dl><dt>处理器</dt><dd>${pc.speed} ${pc.cpu}</dd>
+      <dt>内存</dt><dd>${pc.ram}</dd>
+      <dt>启动磁盘</dt><dd>Macintosh HD</dd></dl>
+    ${link('profiler','更多信息…')}
+    <small>TM 与 © 1983–2009 Apple Inc.<br>怀旧数字博物馆 · 模拟配置</small></div>`;
 }
 
 // Templates contain only constants from this module and the built-in hardware profiles.
@@ -209,7 +220,7 @@ export function setupProperties(root: HTMLElement, windows: WindowManager, openP
     }
     const saved = writeLocal('museum-name-'+skin,draft.name) && writeLocal('museum-group-'+skin,draft.group)
       && writeLocal('museum-motion-'+skin,draft.motion?'on':'off');
-    root.querySelector('[data-machine-label]')!.textContent = draft.name;
+    root.querySelectorAll('[data-machine-label],[data-summary-name]').forEach(el => el.textContent = draft.name);
     root.querySelector('[data-group-label]')!.textContent = draft.group;
     root.classList.toggle('motion-off',!draft.motion);
     dirty = false;

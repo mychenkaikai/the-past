@@ -4,7 +4,7 @@
     <linearGradient id="silver" x2="0" y2="1"><stop stop-color="#aaa"/><stop offset=".13" stop-color="#f5f4ef"/><stop offset=".9" stop-color="#e9e6e3"/><stop offset="1" stop-color="#888"/></linearGradient>
     <radialGradient id="tube"><stop stop-color="#fff"/><stop offset=".87" stop-color="#eee"/><stop offset="1" stop-color="#b2b5bb"/></radialGradient>
     <radialGradient id="glass" cx=".37" cy=".73" r=".73"><stop stop-color="#7eeafa"/><stop offset=".49" stop-color="#1479be"/><stop offset=".84" stop-color="#073976"/><stop offset="1" stop-color="#031a39"/></radialGradient>
-    <linearGradient id="apple" x2=".25" y2="1"><stop stop-color="#65676b"/><stop offset=".25" stop-color="#bbb"/><stop offset=".44" stop-color="#f4f4f4"/><stop offset=".58" stop-color="#9b9b9b"/><stop offset=".87" stop-color="#565656"/><stop offset="1" stop-color="#d7d7d7"/></linearGradient>
+    <linearGradient id="apple" x2=".35" y2="1"><stop stop-color="#d1d1d1"/><stop offset=".27" stop-color="#fff"/><stop offset=".53" stop-color="#fafafa"/><stop offset=".54" stop-color="#eee"/><stop offset=".85" stop-color="#dbdbdb"/><stop offset="1" stop-color="#ececec"/></linearGradient>
     <linearGradient id="red"><stop stop-color="#e7350c"/><stop offset=".45" stop-color="#ff9b24"/><stop offset="1" stop-color="#e7350c"/></linearGradient>
 <linearGradient id="green"><stop stop-color="#4f9a0e"/><stop offset=".45" stop-color="#d5ff55"/><stop offset="1" stop-color="#4f9a0e"/></linearGradient>
 <linearGradient id="blue"><stop stop-color="#0957bc"/><stop offset=".45" stop-color="#5edbff"/><stop offset="1" stop-color="#0957bc"/></linearGradient>

@@ -64,6 +64,10 @@ export function setupMac(root: HTMLElement) {
     const el = (event.target as Element).closest<HTMLElement>('a,button');
     if (!el) return;
     close();
+    if (el.hasAttribute('data-mac-copy')) {
+      const text = active().querySelector('[data-caption],[data-system-title]')?.textContent;
+      if (text) navigator.clipboard?.writeText(text).catch(() => {});
+    }
     if (el.dataset.windowAction) target(el)?.click();
     if (el.dataset.safariAction) safari.querySelector<HTMLButtonElement>(`[data-command="${el.dataset.safariAction}"]`)?.click();
     const name = el.dataset.macWindow;
@@ -77,6 +81,20 @@ export function setupMac(root: HTMLElement) {
       toggle.setAttribute('aria-expanded', String(!win.toggleAttribute('data-toolbar-hidden')));
     });
   }
+  const dashboard = root.querySelector<HTMLButtonElement>('[data-dashboard-toggle]')!;
+  const gadgets = root.querySelector<HTMLElement>('[data-gadgets]')!;
+  function toggleDashboard(show: boolean) {
+    root.toggleAttribute('data-dashboard',show);
+    dashboard.setAttribute('aria-expanded',String(show));
+  }
+  dashboard.addEventListener('click',() => toggleDashboard(!root.hasAttribute('data-dashboard')));
+  root.addEventListener('pointerdown',event => {
+    const target = event.target as Element;
+    if (!dashboard.contains(target) && (!gadgets.contains(target) || target.closest('a'))) toggleDashboard(false);
+  });
+  document.addEventListener('keydown',event => {
+    if (event.key === 'Escape' && root.hasAttribute('data-dashboard')) toggleDashboard(false);
+  },true);
   setupCoverFlow(finder);
 }
 
@@ -89,6 +107,14 @@ function setupCoverFlow(finder: HTMLElement) {
   const label = finder.querySelector<HTMLElement>('.cover-label')!;
   const modes = finder.querySelectorAll<HTMLButtonElement>('[data-finder-mode]');
   const total = covers.length;
+  const previous = { folder:'icons', reading:'flow' };
+  const viewKey = () => finder.dataset.panel==='computer' ? 'folder' : 'reading';
+  const restoreMode = () => {
+    finder.dataset.finderView = previous[viewKey()];
+    modes.forEach(button => button.setAttribute('aria-pressed',String(button.dataset.finderMode === finder.dataset.finderView)));
+  };
+  new MutationObserver(restoreMode).observe(finder,{attributes:true,attributeFilter:['data-panel']});
+  restoreMode();
   let selected = 0;
   function select(index: number, scroll = true) {
     selected = (index + total) % total;
@@ -114,9 +140,9 @@ function setupCoverFlow(finder: HTMLElement) {
   }
   select(0, false);
   modes.forEach(button => button.addEventListener('click', () => {
-    finder.dataset.finderView = button.dataset.finderMode;
-    modes.forEach(item => item.setAttribute('aria-pressed', String(button === item)));
-    select(selected);
+    previous[viewKey()] = button.dataset.finderMode!;
+    restoreMode();
+    if (finder.dataset.panel === 'welcome') select(selected);
   }));
   finder.querySelector('[data-open-selection]')!.addEventListener('click', () => rows[selected].click());
   track.addEventListener('input', () => select(track.valueAsNumber));

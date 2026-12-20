@@ -1,14 +1,11 @@
 ---
 import MacIcon from './MacIcon.astro';
 import DesktopClassicIcon from './DesktopClassicIcon.astro';
-import { withBase } from '../lib/routes';
+
 
 interface Props { name: string; size?: number }
 const { name, size = 48 } = Astro.props;
-const sprite = withBase('/icons/desktop/illustrations.svg');
 ---
-<svg class="vista-icon" width={size} height={size} aria-hidden="true">
-  <use href={`${sprite}#vi-${name}`} />
-</svg>
+<i class="vista-icon" data-ui-icon={name} style={{'--glyph': size + 'px'}} aria-hidden="true"></i>
 <DesktopClassicIcon {name} {size} />
 <MacIcon {name} {size} />

@@ -36,9 +36,10 @@ import { getAboutPath, getArchivePath, getTagIndexPath } from '../lib/routes';
       <button data-window-action="close">关闭窗口</button>
     </div>
   </details>
-  <details class="safari-menu">
+  <details class="edit-menu">
     <summary>编辑</summary>
     <div>
+      <button data-mac-copy>复制名称</button>
       <button data-safari-action="copy">复制网址</button>
       <button data-safari-action="select">选中正文</button>
       <button data-site-search-trigger>查找文章…</button>
@@ -62,6 +63,7 @@ import { getAboutPath, getArchivePath, getTagIndexPath } from '../lib/routes';
       <button data-window-action="back">后退</button>
       <button data-window-action="forward">前进</button>
       <hr />
+      <button data-open="computer">电脑</button>
       <button data-open="welcome">随笔选读</button>
       <button data-open="files">文稿</button>
       <button data-open="network">网络</button>
@@ -95,12 +97,18 @@ import { getAboutPath, getArchivePath, getTagIndexPath } from '../lib/routes';
     </div>
   </details>
   <span class="mac-extras">
+    <a class="mac-extra" href={getArchivePath()} aria-label="Time Machine · 文章归档" title="Time Machine">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8a6 6 0 1 1 1 3M0 6l2 3 2-3M8 4v4l3 1"/></svg>
+    </a>
     <button data-open="network" title="网络" aria-label="网络">
       <svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
         <path d="M.8 5a15.5 15.5 0 0 1 18.4 0M3.2 8a11.5 11.5 0 0 1 13.6 0M5.6 11a7 7 0 0 1 8.8 0M8 14a3 3 0 0 1 4 0"/>
       </svg>
     </button>
+    <button class="mac-extra" data-open="appearance" aria-label="显示器"><svg width="17" height="15" viewBox="0 0 17 15" fill="currentColor" aria-hidden="true"><path d="M1 1h15v10H1zm6 10h3v2h2v1H5v-1h2z"/></svg></button>
+    <button class="mac-extra" data-tray="volume" aria-label="站内音乐音量"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1 6h3l4-4v12l-4-4H1z"/><path stroke="currentColor" fill="none" d="M10 5q3 3 0 6m2-8q5 5 0 10"/></svg></button>
     <time data-mac-time></time>
+    <button class="mac-extra" data-open="files">时光访客</button>
     <button data-site-search-trigger title="Spotlight · 搜索文章" aria-label="Spotlight 搜索文章" aria-haspopup="dialog">
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <circle cx="6.5" cy="6.5" r="4.7"/><path d="m10 10 5 5"/>

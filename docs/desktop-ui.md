@@ -1,13 +1,13 @@
 # 桌面、资源管理器和系统属性
 
-桌面仍以 Vista 为初始外观，沿用本地保存的主题。Windows 98 桌面上用鼠标单击选中、双击打开，触屏和其余主题单击即可打开。进入计算机可查看磁盘和文件夹，右键或长按计算机选择「属性」。键盘焦点在计算机上时也可以按 Alt + Enter，或按 Shift + F10 展开菜单。文章区保留浏览器原生右键菜单。
+桌面仍以 Vista 为初始外观，沿用本地保存的主题。Windows 98 和 Windows 2000 桌面上用鼠标单击选中、双击打开，触屏和其余主题单击即可打开。进入计算机可查看磁盘和文件夹，右键或长按计算机选择「属性」。键盘焦点在计算机上时也可以按 Alt + Enter，或按 Shift + F10 展开菜单。文章区保留浏览器原生右键菜单。
 
 | 桌面 | 查看配置 | 界面字体 |
 | --- | --- | --- |
 | Windows 98 第二版 | 我的电脑 → 属性，常规、设备管理器、硬件配置文件、性能 | 宋体，西文用 MS Sans Serif |
 | Windows 2000 Professional SP4 | 我的电脑 → 属性，含网络标识、硬件和用户配置文件 | 宋体，西文用 Tahoma |
-| Windows XP Professional SP3 | 我的电脑 → 属性，双排标签页 | 宋体，西文用 Tahoma，标题栏优先 Trebuchet MS |
-| Windows Vista Ultimate SP2 | 计算机 → 属性 → 高级系统设置 | 微软雅黑，西文用 Segoe UI |
+| Windows XP Professional SP3 | 开始 → 我的电脑 → 属性，双排标签页 | 宋体，西文用 Tahoma，标题栏优先 Trebuchet MS |
+| Windows Vista Ultimate SP2 | 开始 → 计算机 → 属性 → 高级系统设置 | 微软雅黑，西文用 Segoe UI |
 | Mac OS X 10.5.8 | 苹果菜单 → 关于本机 → 更多信息，右键 Macintosh HD → 显示简介 | Lucida Grande 和系统可用的中文字体 |
 
 Windows 版还能从「开始」打开系统属性和控制面板。「运行」只识别站内列出的命令，例如 `sysdm.cpl`、`desk.cpl` 和 `devmgmt.msc`，不执行输入的脚本或系统命令。桌面背景、模拟计算机名、工作组和动画偏好保存在当前浏览器。设备、磁盘和性能评分是为主题选配的示例数据。更新、还原和远程连接仅展示状态。模拟关机只覆盖当前页面，点「启动桌面」即可返回。
@@ -20,6 +20,19 @@ Windows 版还能从「开始」打开系统属性和控制面板。「运行」
 - 欢迎窗口采用[Windows 98 的目录和介绍双栏布局](https://tecnoblog.net/comunidade/t/quem-se-lembra-do-windows-98/92223)。选读和文章列表、模拟磁盘、Outlook Express 中的站内链接属于本站内容。保留 IE6 阅读器。桌面不提供真实系统服务、收发邮件或写磁盘。文件工具栏的破坏性和不可用操作保持禁用。
 - 访问首页时可使用 `?skin=win98&view=desktop`、`?skin=win98&view=start`、`?skin=win98&view=computer`、`?skin=win98&view=system` 直接对照。链接只指定本次打开时的外观，不改动保存的桌面。
 - [图标来源及位深](../public/icons/desktop/SOURCES.md)列出用于核对的档案。桌面与文件夹取 32 像素原图，菜单使用独立的调色板版本，均按整数像素放置。
+
+## Windows 2000、XP、Vista 和 Mac OS X 的对照
+
+首页保留可操作的文章入口。每套主题另提供四种一次性预览。首页地址加上 `?skin=win2000&view=desktop` 可以单看桌面。将 `skin` 换成 `xp`、`vista`、`osx` 或 `win98` 切换系统。将 `view` 换成 `start`、`computer` 或 `system`，分别查看开始菜单或苹果菜单、磁盘窗口、系统信息。预览不改动浏览器里保存的主题。
+
+| 系统 | 桌面和菜单 | 文件窗口 | 系统信息 |
+| --- | --- | --- | --- |
+| Windows 2000 Professional | [桌面](https://guidebookgallery.org/pics/gui/desktop/empty/win2000pro.png)从我的文档开始，图标按 75 像素排列。[单栏菜单](https://guidebookgallery.org/pics/gui/system/managers/applicationmanager/win2000pro-1-1.png)保留竖向版本条和级联子菜单。[入门窗口](https://www.zx.net.nz/netware/client/nt5-ms/ins-01.png)提供文章入口。 | [我的电脑](https://guidebookgallery.org/pics/gui/system/managers/filemanager/win2000pro.png)采用 550 × 380 的窗口，左侧在说明和目录树之间切换。 | [系统属性](https://www.simulationexams.com/tutorials/aplus/essentials/images/cpu-speed.gif)按 410 × 462、五个标签和旧式显示器对照。 |
+| Windows XP Professional | [桌面](https://guidebookgallery.org/pics/gui/desktop/empty/winxppro.png)只保留右下角回收站。[开始菜单](https://guidebookgallery.org/pics/gui/system/managers/applicationmanager/winxppro-1-1.png)为双栏，带棋子头像和注销、关闭按钮。 | [我的电脑](https://guidebookgallery.org/pics/gui/system/managers/filemanager/winxppro.png)按文档、硬盘和可移动存储分区，左侧可以折叠系统任务或切到目录树。 | [XP 属性页](https://windows-cdn.softpedia.com/screenshots/Windows-XP-SP3_1.png)用来核对 420 × 486 的窗口、双排标签和常规页。本站使用蓝色 Luna 和 Professional 的版本信息。 |
+| Windows Vista Ultimate | [桌面、开始菜单及欢迎中心](https://i.blogs.es/f76bb9/windows_vista/1366_2000.png)采用左上角回收站、玻璃菜单、侧边栏时钟、照片和订阅标题。[开始菜单](https://cdn.mos.cms.futurecdn.net/5kSP5dZNkdonAdnVdXNa3o.jpg)支持搜索。 | [计算机](https://images.hanselman.com/blog/WindowsLiveWriter/AdobeAcrobat8onVistaTheTempFolderisaonDr_FA5B/Computer%5B4%5D.png)保留收藏夹链接、文件夹树、青色命令栏和底部磁盘信息。 | [Vista SP2 系统](https://static.100-downloads.com/media/programs/windows-vista-sp2.png)采用控制面板布局，分级、计算机名和高级设置能继续打开。 |
+| Mac OS X 10.5 Leopard | [桌面与 Finder 菜单](https://media.512pixels.net/downloads/macos-screenshots/10-5/10-5-Leopard-Finder-Menu-scaled.png)采用顶栏、右上角硬盘、带反射和运行指示的 Dock。 | [Macintosh HD](https://www.macosxautomation.com/applescript/firsttutorial/gfx/CH01_image13.jpg)展示应用程序、资源库、系统和用户。磁盘与文章分别记住显示方式。 | [关于本机](https://media.512pixels.net/downloads/macos-screenshots/10-5/10-5-Leopard-About-This-Mac.png)按 307 × 394 和小标题栏排版，配置使用本站的 Intel iMac。 |
+
+参考截图来自不同语言和安装环境。保留各主题的中文菜单、虚拟配置和网站内容。XP 漫游、Vista 欢迎中心与 Finder 中的文章列表为本站改编。应用图标通往相关随笔或站内工具，部分图标和系统图案采用近似素材。没有挂载参考图中的外置硬盘，也不显示真实的序列号。窄屏下收起部分工具栏、侧栏和 Dock 项目。图标、壁纸及来源见[素材说明](../public/icons/desktop/SOURCES.md)。
 
 ## 维护入口
 
@@ -43,4 +56,4 @@ Windows 版还能从「开始」打开系统属性和控制面板。「运行」
 DESKTOP_TEST_URL=http://127.0.0.1:4379/ CHROMIUM_PATH=/path/to/chromium node --test tests/desktop-ui.test.mjs
 ```
 
-该用例覆盖五套主题的属性入口、选项卡、阅读位置与返回流程。人工检查时可在 Chromium 的 Rendered Fonts 面板分别查看「我的电脑」、系统版本文字和文章标题，确认中文字形以及西文的实际字体。
+用例覆盖五套主题的属性入口、选项卡、阅读位置与返回流程，也检查预览隔离、默认图标排列、开始菜单或 Dock、磁盘视图与属性窗口尺寸。人工检查时可在 Chromium 的 Rendered Fonts 面板分别查看「我的电脑」、系统版本文字和文章标题，确认中文字形以及西文的实际字体。

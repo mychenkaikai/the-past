@@ -26,11 +26,19 @@ export function setupClock(root: HTMLElement) {
     time.title = now.toLocaleDateString('zh-CN', {dateStyle:'full'});
     root.querySelector('[data-dock-month]')!.textContent = now.getMonth()+1 + '月';
     root.querySelector('[data-dock-day]')!.textContent = String(now.getDate());
-    root.querySelector('[data-calendar-month]')!.textContent = now.toLocaleDateString('zh-CN', {month:'long'});
-    root.querySelector('[data-calendar-day]')!.textContent = String(now.getDate());
-    root.querySelector('[data-calendar-weekday]')!.textContent = now.toLocaleDateString('zh-CN', {weekday:'long'});
-    root.querySelector('[data-calendar-year]')!.textContent = String(now.getFullYear());
   }
   update();
   window.setInterval(update, 1000);
+}
+
+export function setupHeadlines(root: HTMLElement) {
+  const posts = [...root.querySelectorAll<HTMLElement>('[data-headline]')];
+  const groups = Math.max(1,Math.ceil(posts.length/4));
+  let group = 0;
+  root.querySelectorAll<HTMLElement>('[data-feed-step]').forEach(button => {
+    button.addEventListener('click',() => {
+      group = (group + Number(button.dataset.feedStep) + groups) % groups;
+      posts.forEach((post,i) => post.hidden = Math.floor(i / 4) !== group);
+    });
+  });
 }

@@ -3,57 +3,91 @@ import VistaIcon from './VistaIcon.astro';
 import { getArchivePath, getTagIndexPath, getPostPath } from '../lib/routes';
 ---
 <section data-view="computer" hidden>
-  <div class="pc-actions">
-    <button data-open="welcome" class="pc-home">上一级</button>
-    <button data-site-search-trigger class="pc-search">搜索</button>
-    <button data-system="general"><VistaIcon name="computer" size={16}/>系统属性</button>
-    <button data-open="control"><VistaIcon name="paint" size={16}/>控制面板</button>
-    <button data-system="devices"><VistaIcon name="documents" size={16}/>设备管理器</button>
+  <div class="pc-actions vista-only">
+    <button data-command-pc="organize" aria-haspopup="menu"><i data-ui-icon="documents"></i>组织 ▾</button>
+    <button data-command-pc="views" aria-pressed="false"><i data-ui-icon="views"></i>查看 ▾</button>
+    <button data-system="disk"><i data-ui-icon="check"></i>属性</button>
+    <button data-system="general"><i data-ui-icon="computer"></i>系统属性</button>
+    <button data-open="control"><i data-ui-icon="control"></i>打开控制面板</button>
+    <button data-open="network"><i data-ui-icon="network"></i>网络和共享中心</button>
+    <button data-open="help" class="help-button" aria-label="帮助">?</button>
   </div>
-  <div class="computer-pane">
+  <div class="computer-pane" data-win-label>
     <aside>
-      <div class="pc-description">
-        <VistaIcon name="computer" size={32}/><h2>我的电脑</h2>
-        <p>选择一个项目查看说明。</p>
+      <div class="xp-only xp-tasks">
+        <details open>
+          <summary>系统任务</summary>
+          <button data-system="general"><i data-ui-icon="check"></i>查看系统信息</button>
+          <button data-system="devices"><i data-ui-icon="system"></i>设备管理器</button>
+          <button data-open="control"><i data-ui-icon="control"></i>更改一个设置</button>
+        </details>
+        <details open>
+          <summary>其他位置</summary>
+          <button data-open="network"><i data-ui-icon="network"></i>网上邻居</button>
+          <button data-open="files"><i data-ui-icon="documents"></i>我的文档</button>
+          <a href={getArchivePath()}><i data-ui-icon="shared"></i>共享文档</a>
+          <button data-open="control"><i data-ui-icon="control"></i>控制面板</button>
+        </details>
+        <details open class="pc-description"><summary>详细信息</summary><p>我的电脑<br/>系统文件夹</p></details>
       </div>
-      <details open>
-        <summary>系统任务</summary>
-        <button data-system="general">查看系统信息</button>
-        <button data-open="control">控制面板</button>
-      </details>
-      <details open>
-        <summary>其他位置</summary>
-        <button data-open="files" data-place="files">文档</button>
-        <button data-open="network" data-place="network">网络</button>
+      <div class="vista-only favorites">
+        <strong>收藏夹链接</strong>
+        <button data-open="welcome"><i data-ui-icon="desktop"></i>桌面</button>
+        <a href={getArchivePath()}><i data-ui-icon="folder"></i>文章归档</a>
+        <button data-open="files"><i data-ui-icon="documents"></i>文档</button>
+      </div>
+      <details class="folder-tree" open>
+        <summary>文件夹</summary>
+        <button data-open="welcome"><i data-ui-icon="desktop"></i>桌面</button>
+        <button data-open="files"><i data-ui-icon="person"></i>时光访客</button>
+        <button data-open="computer" aria-current="true"><i data-ui-icon="computer"></i><span data-place="computer">计算机</span></button>
+        <button data-open="drive"><i data-ui-icon="disk"></i>本地磁盘 (C:)</button>
+        <a href={getArchivePath('怀旧音乐')}><i data-ui-icon="optical"></i>DVD 驱动器 (D:)</a>
+        <button data-open="network"><i data-ui-icon="network"></i><span data-place="network">网络</span></button>
+        <button data-open="control"><i data-ui-icon="control"></i>控制面板</button>
       </details>
     </aside>
     <div class="computer-list">
-      <h3>硬盘</h3>
-      <div class="disk-row">
-        <button data-open="drive"><i class="disk-icon" aria-hidden="true"></i>
-          <span><b>本地磁盘 (C:)</b><i class="disk-meter"></i><span data-free></span></span>
-        </button>
-        <button class="native-button" data-system="disk">磁盘属性</button>
+      <div class="drive-headings vista-only"><span>名称</span><span>类型</span><span>总大小</span><span>可用空间</span></div>
+      <h3 class="xp-only">存储在这台计算机上的文件</h3>
+      <div class="volumes xp-only">
+        <a href={getArchivePath()} title="文章归档"><i data-ui-icon="shared"></i>共享文档</a>
+        <button data-open="files"><i data-ui-icon="folder"></i>时光访客的文档</button>
       </div>
-      <h3>可移动存储设备</h3>
-      <div class="pc-media">
-        <a href={getPostPath('floppy-discs-burned-cds')} title="阅读《软盘、光盘和刻录盘》">
-          <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
-            <path fill="#172846" stroke="black" d="M2 2h26l4 4v26H2z"/>
-            <path fill="#a3a6ad" d="M7 2h19v12H7z"/><path fill="#1a2131" d="M19 3h5v9h-5z"/>
-            <path fill="#fdfaf1" d="M6 18h22v14H6z"/><path stroke="#6483bb" d="M9 22h16M9 25h16M9 28h16"/>
-          </svg>3½ 软盘 (A:)
-        </a>
-        <a href={getArchivePath('怀旧音乐')} title="浏览怀旧音乐"><i class="cd-icon" aria-hidden="true"></i>
-          <span><span data-optical>CD 驱动器</span> (D:)<small>怀旧音乐</small></span>
-        </a>
+      <h3 class="xp-only">硬盘</h3>
+      <div class="volumes">
+        <button data-open="drive"><i data-ui-icon="disk"></i><span>本地磁盘 (C:)</span></button>
       </div>
-      <h3>存储在这台计算机上的文件</h3>
-      <div class="pc-items">
-        <button data-open="files"><VistaIcon name="folder"/><span data-place="files">文档</span></button>
-        <button data-open="control"><VistaIcon name="paint"/>控制面板</button>
-        <a href={getArchivePath()}><VistaIcon name="documents"/>文章归档</a>
+      <h3 class="xp-only">有可移动存储的设备</h3>
+      <div class="volumes">
+        <a class="xp-only" href={getPostPath('floppy-discs-burned-cds')} title="阅读《软盘、光盘和刻录盘》"><i data-ui-icon="floppy"></i>3½ 软盘 (A:)</a>
+        <a href={getArchivePath('怀旧音乐')} title="浏览怀旧音乐"><i data-ui-icon="optical"></i><span><span data-optical>DVD 驱动器</span> (D:)</span></a>
       </div>
+    </div>
+  </div>
+  <button class="drive-details vista-only" data-system="disk">
+    <i data-ui-icon="disk"></i><span>本地磁盘 (C:)<br/>本地磁盘</span>
+    <span>已用空间 <i class="disk-meter"></i><span data-free></span></span><span>文件系统　NTFS</span>
+  </button>
+  <div data-mac-only class="mac-volume">
+    <aside class="finder-sidebar">
+      <strong>设备</strong>
+      <button data-open="computer" aria-current="true"><i data-leopard="disk"></i>Macintosh HD</button>
+      <button data-open="network"><i data-leopard="network"></i>网络</button>
+      <strong>位置</strong>
+      <button data-open="welcome"><i data-leopard="desktop"></i>桌面</button>
+      <button data-open="files"><i data-leopard="documents"></i>文稿</button>
+      <a href={getArchivePath()}><i data-leopard="folder"></i>文章归档</a>
+      <a href={getArchivePath('怀旧音乐')}><i data-leopard="media"></i>音乐</a>
+      <strong>搜索</strong>
+      <button data-site-search-trigger><i data-leopard="search"></i>搜索随笔</button>
+    </aside>
+    <div class="volume-contents">
+      <div class="volume-preview"><i data-leopard="disk"></i><strong>Macintosh HD</strong></div>
+      <button data-open="welcome"><i data-leopard="applications"></i>应用程序</button>
+      <a href={getArchivePath()}><i data-leopard="library"></i>资源库</a>
+      <button data-system="general"><i data-leopard="system"></i>系统</button>
+      <button data-open="files"><i data-leopard="users"></i>用户</button>
     </div>
   </div>
 </section>

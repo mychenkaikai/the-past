@@ -1,10 +1,10 @@
 // These are virtual museum PCs. Never derive their specs from the visitor's device.
 export const skins = [
-  { id: 'vista', name: 'Windows Vista', detail: '2007 · Aero 玻璃', label: 'Vista', image: '/images/vista/aurora.svg' },
-  { id: 'xp', name: 'Windows XP', detail: '2001 · 蓝天与绿草', label: 'XP', image: '/images/desktop/xp.svg' },
-  { id: 'win2000', name: 'Windows 2000', detail: '2000 · Professional', label: '2000', image: '' },
-  { id: 'win98', name: 'Windows 98', detail: '1999 · 第二版', label: '98', image: '' },
-  { id: 'osx', name: 'Mac OS X', detail: '10.5 · Leopard', label: 'Mac OS X', image: '' },
+  { id: 'vista', name: 'Windows Vista', detail: '2007 · Aero 玻璃', label: 'Vista' },
+  { id: 'xp', name: 'Windows XP', detail: '2001 · 蓝天与绿草', label: 'XP' },
+  { id: 'win2000', name: 'Windows 2000', detail: '2000 · Professional', label: '2000' },
+  { id: 'win98', name: 'Windows 98', detail: '1999 · 第二版', label: '98' },
+  { id: 'osx', name: 'Mac OS X', detail: '10.5 · Leopard', label: 'Mac OS X' },
 ] as const;
 export type Skin = typeof skins[number]['id'];
 export const isSkin = (value: unknown): value is Skin => skins.some(s => s.id === value);
@@ -30,8 +30,8 @@ const vista = {
 const classic = { ...vista, computer:'我的电脑', files:'我的文档', network:'网上邻居', appearance:'显示属性', system:'系统属性' };
 export const labels = {
   vista,
-  xp: { ...classic, help:'帮助和支持' },
-  win2000: { ...classic, help:'帮助' },
+  xp: { ...classic, welcome:'Windows XP 漫游', help:'帮助和支持' },
+  win2000: { ...classic, welcome:'Windows 2000 入门', disc:'光盘 (D:)', help:'帮助' },
   win98: { ...classic, welcome:'欢迎使用 Windows 98', drive:'(C:)', help:'帮助' },
   osx: { ...vista, welcome:'怀旧数字博物馆', computer:'Macintosh HD', drive:'Macintosh HD', files:'文稿', recycle:'废纸篓', appearance:'系统偏好设置', help:'桌面使用帮助', system:'关于本机' },
 };

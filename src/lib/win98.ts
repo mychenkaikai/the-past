@@ -1,4 +1,4 @@
-import { readLocal, skinOf, writeLocal } from './desktop-profiles';
+import { readLocal, writeLocal } from './desktop-profiles';
 import type { WindowManager } from './window-manager';
 
 const artwork: Record<string,string> = {
@@ -9,10 +9,11 @@ const artwork: Record<string,string> = {
 
 export function setupWin98(root: HTMLElement, windows: WindowManager, open: (name:string)=>void,
   system:(name:string)=>void, dismiss:()=>void) {
-  const active = () => skinOf(root) === 'win98';
+  const active = () => root.hasAttribute('data-ie6');
   const center = root.querySelector<HTMLElement>('[data-window="center"]')!;
   const toolbar = center.querySelector<HTMLElement>('.explorer98')!;
   const panes = [...toolbar.querySelectorAll<HTMLElement>('[data-folder98]')];
+  const startupKey = () => root.dataset.desktopSkin==='win2000' ? 'museum-2000-welcome' : 'museum-98-welcome';
   const startup = root.querySelector<HTMLInputElement>('[data-startup98]')!;
   const hint = toolbar.querySelector<HTMLElement>('[data-hint98]')!;
   const status = toolbar.querySelector<HTMLElement>('[data-count98]')!;
@@ -21,7 +22,7 @@ export function setupWin98(root: HTMLElement, windows: WindowManager, open: (nam
   const forward = center.querySelector<HTMLButtonElement>('[data-forward]')!;
   const options = [...toolbar.querySelectorAll('details')];
   const current = () => center.dataset.panel || 'welcome';
-  const items = () => [...toolbar.querySelectorAll<HTMLElement>('[data-folder98]:not([hidden]) > :is(button,a)')];
+  const items = () => [...toolbar.querySelectorAll<HTMLElement>('[data-folder98]:not([hidden]) > :is(button,a)')].filter(item => item.getClientRects().length);
   const renderCount = () => {
     status.textContent = items().length + ' 个对象';
   };
@@ -59,6 +60,7 @@ export function setupWin98(root: HTMLElement, windows: WindowManager, open: (nam
     center.style.removeProperty('left');
     center.style.removeProperty('top');
     center.style.removeProperty('--desktop-window-top');
+    startup.checked = readLocal(startupKey()) !== 'off';
     if (view==='welcome' && center.classList.contains('maximized')) center.querySelector<HTMLButtonElement>('[data-maximize]')!.click();
   }
   const observer = new MutationObserver(sync);
@@ -66,19 +68,8 @@ export function setupWin98(root: HTMLElement, windows: WindowManager, open: (nam
   observer.observe(root,{attributes:true,attributeFilter:['data-desktop-skin']});
   sync();
 
-  startup.checked = readLocal('museum-98-welcome') !== 'off';
-  startup.onchange = () => writeLocal('museum-98-welcome',startup.checked ? 'on':'off');
-  // A shared 98 desktop link is a one-visit preview. No changes to saved settings.
-  if (active() && windows.active()==='center') {
-    const params = new URLSearchParams(location.search);
-    const view = params.get('skin')==='win98' ? params.get('view') : null;
-    if (view === 'computer') open('computer');
-    else if (view === 'start' || view === 'desktop' || view === 'system') {
-      windows.close('center');
-      if (view==='start') root.querySelector<HTMLButtonElement>('[data-start-toggle]')!.click();
-      if (view==='system') system('general');
-    } else if (!startup.checked) windows.close('center');
-  }
+  center.querySelector('[data-exit-intro]')!.addEventListener('click', () => windows.close('center'));
+  startup.onchange = () => writeLocal(startupKey(),startup.checked ? 'on':'off');
   center.querySelector('[data-read98]')!.addEventListener('click', () => {
     center.querySelector<HTMLAnchorElement>('.reading-rows ul:not([hidden]) a')?.click();
   });
@@ -148,6 +139,11 @@ export function setupWin98(root: HTMLElement, windows: WindowManager, open: (nam
         catch { status.textContent='未获得剪贴板权限'; }
         break;
       }
+      case 'folders': {
+        const show = toolbar.toggleAttribute('data-tree');
+        target.setAttribute('aria-pressed',String(show));
+        break;
+      }
       case 'more': toolbar.querySelector<HTMLElement>('[data-view-menu] summary')!.click(); break;
       case 'toolbar':
       case 'status': {
@@ -190,7 +186,7 @@ function setupStart98(root: HTMLElement, active:()=>boolean, dismiss:()=>void) {
   start.addEventListener('keydown', event => {
     if (!active()) return;
     const list = (event.target as Element).closest<HTMLElement>('.root98,.fly98') ?? primary;
-    const entries = [...list.querySelectorAll<HTMLElement>('button,a')];
+    const entries = [...list.querySelectorAll<HTMLElement>('button,a')].filter(el => el.offsetWidth);
     const index = entries.indexOf(document.activeElement as HTMLElement);
     const key = event.key;
     if (key==='ArrowUp'||key==='ArrowDown') {

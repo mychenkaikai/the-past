@@ -126,12 +126,6 @@
     height:13px;width:13px;border-radius:50%;border:2px solid currentColor;position:relative;
     &::before {content:'';position:absolute;top:-3px;left:4px;width:2px;height:7px;background:currentColor;box-shadow:0 0 0 1px #345668}
   }
-  & :is(.start-help-icon,.start-search-icon,.start-run-icon) {display:grid;place-items:center;margin:0 7px;width:18px;height:18px}
-  & .start-help-icon {background:radial-gradient(at 40% 22%,#a6d9ff,#2373c1 48%,#0a488a);color:white;border-radius:50%;font:bold 15px Georgia}
-  & .start-search-icon {background:#a3dcf9;border:2px solid #164c86;border-radius:50%;position:relative;transform:scale(.76) translate(2px,-2px)}
-  & .start-search-icon::after {content:'';position:absolute;width:12px;height:5px;bottom:-6px;left:-9px;background:#444;transform:rotate(-45deg)}
-  & .start-run-icon {border:1px solid #777;background:linear-gradient(#094f9c 0 3px,white 3px 10px,#ddd 10px);height:14px}
-  &:not([data-ie6]) .start-menu:not([data-expanded],[data-filter]) .start-program-list :is([data-open="computer"],[data-open="control"],[data-open="help"],[data-system],[data-open="network"]) {display:none}
   & .start-menu .start-program-list :is(a,button) {padding:4px 6px}
   &:not([data-ie6]) .start-menu:not([data-expanded]) .start-program-list :is(.windows-era-icon,.vista-icon) {width:30px;height:30px}
   & .start-menu .start-program-list :is(a,button):focus-visible {outline-offset:-2px}
@@ -161,25 +155,6 @@
     display:flex;flex-direction:column;gap:0;box-shadow:var(--ie-button);background:var(--ie-face);
     border:0;border-radius:0;color:black;backdrop-filter:none
   }
-  & .start-menu::before {
-    content:'Windows 98';writing-mode:vertical-rl;transform:rotate(180deg);position:absolute;inset:3px auto 3px 3px;
-    background:linear-gradient(#001578,#2187cc);color:white;font:bold 17px Arial;padding:6px 1px;letter-spacing:.3px;
-  }
-  &[data-desktop-skin="win2000"] .start-menu::before {content:'Windows 2000 Professional';font-size:15px}
-  & .start-menu :is(.start-user,.start-search,.start-places) {display:none}
-  & .start-programs {display:contents}
-  & .start-menu .start-program-list {background:none;overflow:auto;flex:auto;min-height:0;padding:0}
-  & .start-menu :is(.start-program-list,.start-bottom) :is(button,a),& .start-menu .all-programs {
-    color:black;border:none;box-shadow:none;border-radius:0;min-height:30px;width:100%;padding:3px 8px;gap:9px;background:none;
-  }
-  & .start-menu:not([data-expanded]) .start-program-list :is([data-open="computer"],[data-open="control"],[data-open="help"],[data-system="run"]) {display:flex}
-  & .start-menu:not([data-expanded]) .start-program-list :is([data-open="appearance"],[data-open="network"],[data-open="recycle"]) {display:none}
-  & .start-menu :is(a,button) :is(svg,.windows-era-icon) {width:22px;height:22px}
-  & .start-menu :is(.start-help-icon,.start-search-icon,.start-run-icon) {margin:0 2px}
-  & .start-menu .all-programs {order:-1;justify-content:space-between;flex-direction:row-reverse;padding-left:39px}
-  & .start-bottom {border-top:2px groove #fff;margin:3px;flex-direction:column;gap:0}
-  & .start-menu :is(.start-program-list,.start-bottom) :is(a,button):hover,& .start-menu .all-programs:hover {color:white;background:var(--ie-active)}
-  & .start-menu hr {height:2px;background:none;border-top:2px groove white;margin:3px}
 }
 #desktop-shell .desk-popup,#desktop-shell .tray-popover {
   position:absolute; z-index:45;color:#111;padding:3px;background:var(--menu-bg);border:1px solid var(--menu-border);
@@ -231,29 +206,19 @@
   & .computer-list {flex:1;min-width:0;padding:18px 22px;}
   & .computer-list h3 {color:#155082;font:14px var(--reading-font);margin:0;display:flex;align-items:center;gap:10px}
   & .computer-list h3::after {content:'';flex:1;height:1px;background:linear-gradient(90deg,#9db4d1,transparent)}
-  & .disk-row {display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:8px 0 26px}
-  & .disk-row button:first-child {display:flex;align-items:center;gap:14px;text-align:left;padding:6px}
-  & .disk-row b {font-weight:normal}
   & .disk-icon {width:46px;height:29px;display:inline-block;background:linear-gradient(#747878,#f5f6f8 15%,#949797 46%,#545459 50%,#bac0c4 58%,#9b9ea2);border:1px solid #343945;box-shadow:inset 1px 1px white,1px 2px 2px #0003;position:relative;border-radius:4px}
   & .disk-icon::after {content:'';position:absolute;left:4px;right:4px;bottom:5px;height:3px;background:linear-gradient(90deg,#baff38 12%,transparent 12% 25%,#555 25%);border-bottom:1px solid #eee}
-  & .disk-row .native-button {border:1px solid #8a9aaa;padding:4px 13px;background:linear-gradient(white,#e3eaf0);border-radius:3px}
-  & .disk-row .native-button:hover {border-color:#4d86bf}
-  &[data-ie6] .disk-row .native-button {background:var(--ie-face);border:0;border-radius:0}
   & .disk-meter {display:block;width:165px;max-width:42vw;height:14px;margin:4px 0;background:linear-gradient(transparent,#0002 45%,#0003 51%,transparent),linear-gradient(to right,#57cff4 var(--used),#fafafa var(--used));border:1px solid #aaa;box-shadow:inset 0 1px 2px #0004}
   & [data-free] {display:block;color:#595959}
   & .pc-items {display:flex;align-items:flex-start;flex-wrap:wrap;gap:15px;padding:18px 8px;min-height:160px}
   & .pc-items :is(button,a) {display:flex;flex-direction:column;gap:10px;text-align:center;text-decoration:none;align-items:center;justify-content:center;color:#111;width:98px;min-height:84px;padding:6px;border:1px solid transparent}
-  & .disk-row button:first-child:hover,& .pc-items :is(button,a):hover {background:#e0efff;border-color:#aacff5}
+  & .pc-items :is(button,a):hover {background:#e0efff;border-color:#aacff5}
   &[data-desktop-skin=xp] .computer-pane aside {display:flex;flex-direction:column;gap:6px;width:170px;background:linear-gradient(#7596df,#6079d6);padding:12px}
   & .computer-pane aside button {text-align:left;color:#fff}
   & .computer-pane aside button:hover {text-decoration:underline}
-  &[data-ie6] .pc-actions {background:var(--ie-face);border:0}
-  &[data-ie6] .computer-list h3 {font:bold 12px var(--ui-font);color:black}
   &:not([data-desktop-skin=vista]) .disk-meter {display:none}
-  &[data-ie6] .disk-row {margin-bottom:14px}
   &[data-ie6] .disk-icon {height:19px;width:32px;box-shadow:inset 1px 1px white,1px 1px black;border-radius:0;}
-  &[data-ie6] .disk-row button:first-child:hover [data-free] {color:inherit}
-  &[data-ie6] .disk-row button:first-child:hover,&[data-ie6] .pc-items :is(button,a):hover {color:white;background:var(--ie-active)}
+  &[data-ie6] .pc-items :is(button,a):hover {color:white;background:var(--ie-active)}
 }
 @media(max-width:760px) {
   #desktop-shell {
@@ -261,7 +226,7 @@
     &:not([data-desktop-skin=osx]) .vista-taskbar .system-tray :is(.network-tray,.volume-tray,.tray-language) {display:none}
     & .property-window .sys-page {overscroll-behavior:contain}
     & .system-tray {padding-inline:3px}
-    & .computer-pane aside {display:none!important}
+
     & .pc-items {gap:4px}
     & .pc-items :is(button,a) {width:83px}
     & .pc-actions {gap:0;padding:2px}
@@ -280,14 +245,6 @@
 
 #desktop-shell {
   & .pc-caption-icon, & .display-tabs, & .display-page {display:none}
-  & .pc-media {display:flex;flex-wrap:wrap;gap:18px;margin:12px 0 21px}
-  & .pc-media a {display:flex;align-items:center;gap:12px;min-width:158px;padding:7px;text-decoration:none;color:#111;border:1px solid transparent}
-  & .pc-media a:hover {background:#e0efff;border-color:#aacff5}
-  & .pc-media small {display:block;font:inherit;color:#555}
-  & .cd-icon {display:block;width:37px;height:37px;border:1px solid #535a68;border-radius:50%;box-shadow:1px 1px 2px #0005;
-    background:radial-gradient(#fff 0 11%,#777 12%,#bbb 14% 21%,#ddd 23%,#888 24%,transparent 25%),conic-gradient(#ccc,#fff,#adc9ff,#d5c4fd,#ffce8f,#ffe,#a4a7ac,#fff,#c7fbff,#baadff,#fff,#aaa,#ccc)}
-  &[data-ie6] .pc-media a:hover {background:var(--ie-active);color:white; & small {color:inherit}}
-  &[data-desktop-skin=vista] .pc-media a:first-child {display:none}
   &[data-exploring]:not([data-desktop-skin=osx]) [data-task=center],
   &:not([data-desktop-skin=osx]) :is([data-panel=computer],[data-panel=drive]) .window-caption {
     & > :is(.windows-era-icon,.vista-icon) {display:none}
@@ -357,8 +314,6 @@
   #desktop-shell [data-display=saver] .display-screen span,#desktop-shell [data-saver-preview] span {animation:none}
 }
 @media(max-width:560px) {
-  #desktop-shell .pc-media {gap:3px;}
-  #desktop-shell .pc-media a {min-width:124px;padding:2px;gap:4px}
   #desktop-shell:is([data-ie6],[data-desktop-skin=xp]) [data-display] .skin-panel {padding:10px}
   #desktop-shell:is([data-ie6],[data-desktop-skin=xp]) .display-tabs button {padding-inline:8px}
   #desktop-shell .display-page {padding:8px}
@@ -366,8 +321,7 @@
 }
 
 #desktop-shell :is(.explorer-menu,.pc-description) {display:none}
-#desktop-shell .pc-actions :is(.pc-home,.pc-search) {display:none}
-#desktop-shell:is([data-ie6],[data-desktop-skin=xp]) {
+#desktop-shell[data-desktop-skin=xp] {
   & [data-panel=computer] .explorer-menu {
     display:flex;align-items:center;position:relative;flex-shrink:0;background:var(--face);
     border-block:1px solid #fff;box-shadow:0 -1px #999;min-height:24px;margin-top:1px;
@@ -386,66 +340,13 @@
   }
   & [data-panel=computer] .navigation-bar {height:30px;padding:2px 4px;gap:3px}
   & [data-panel=computer] :is(.back-button,.forward-button) {width:23px;height:23px;line-height:18px}
-  & .computer-list {display:flex;flex-direction:column;padding:10px 15px}
-  & .pc-actions :is(.pc-home,.pc-search) {display:flex}
-  & .pc-actions :is(.pc-search,.pc-home)::before {
-    content:'';width:16px;height:16px;display:block;background:var(--ie-icons) -80px 0 / 224px 16px
-  }
-  & .pc-actions .pc-home::before {background-position:0;transform:rotate(90deg)}
   & .pc-actions button {min-height:23px;white-space:nowrap}
   & .pc-actions button:hover {box-shadow:var(--ie-raised,inset 0 0 0 1px #75a5cf);border-color:transparent}
   & .computer-pane aside {font:12px/1.5 var(--ui-font)}
   & .computer-pane aside button {text-align:left}
-  & .computer-list .pc-items {min-height:0}
-  &[data-pc-view=list] .computer-list {
-    display:flex;flex-direction:column;align-items:stretch;
-    & h3 {display:none}
-    & :is(.disk-row,.pc-items,.pc-media) {display:contents}
-    & :is(.disk-row,.pc-items,.pc-media) > :is(a,button) {
-      grid-column:auto;display:flex;flex-direction:row;justify-content:start;align-items:center;width:100%;min-height:36px;gap:8px;padding:4px;text-align:left;
-    }
-    & :is(.cd-icon,.disk-icon,.windows-era-icon,svg:not(.vista-icon,.mac-desktop-icon)) {width:20px;height:20px;margin:0}
-    & [data-free],& small {display:none}
-  }
-}
-#desktop-shell[data-ie6] {
-  & [data-panel=computer] .explorer-menu > span {background:black}
-  & [data-panel=computer] .pc-actions {padding:1px 3px;border-bottom:2px groove white;gap:3px;min-height:26px}
-  & [data-panel=computer] .pc-actions button:not(:hover) { & svg, & i, &::before {filter:grayscale(1)} }
-  & .computer-pane {min-height:266px}
-  & .computer-pane aside {display:flex;flex-direction:column;padding:14px 10px;flex:0 0 166px;gap:3px;overflow-wrap:anywhere}
-  & .computer-pane aside button {color:navy;text-decoration:underline;padding:0 4px}
-  & .computer-pane aside summary {font-weight:bold;color:#111;cursor:pointer;margin-top:4px}
-  & .computer-pane aside button {display:block}
-  & .pc-description {display:block;}
-  & .pc-description h2 {font:bold 18px/1.6 var(--reading-font);margin:4px 0 13px;border-bottom:2px solid #4a8ed2}
-  & .pc-description p {min-height:45px;margin:0 0 14px}
-  &:not([data-pc-view=list]) .computer-list {
-    display:grid;grid-template-columns:repeat(auto-fill,minmax(95px,1fr));align-content:start;padding:8px;
-    & h3,& .disk-row [data-system],& .pc-media small,& [data-free] {display:none}
-    & :is(.disk-row,.pc-items,.pc-media) {display:contents}
-    & :is(.disk-row,.pc-media,.pc-items) > :is(a,button):not([data-system]) {
-      grid-row:auto;min-width:0;min-height:80px;width:100%;padding:4px;display:flex;
-      flex-direction:column;justify-content:start;text-align:center;align-items:center;gap:6px;color:#000;border-radius:0;
-      &:hover {color:white;background:var(--ie-active)}
-    }
-    & .disk-row b {white-space:nowrap}
-    & .pc-media a:first-child {order:-1}
-    & .cd-icon {width:32px;height:32px;box-shadow:1px 1px #333}
-    & .disk-icon {margin-top:13px}
-  }
-  &[data-desktop-skin=win98] .computer-pane aside {
-    background:linear-gradient(138deg,#82bceb 0,#e2f4ff77 23%,white 41%);
-    & h2 {font-size:22px;border:0;padding-bottom:6px;background:linear-gradient(90deg,red,orange,green,#07f) bottom / 100% 1px no-repeat}
-  }
-  &[data-desktop-skin=win2000] .computer-pane aside {
-    background:linear-gradient(125deg,#e6f3ff,#fff 43%) top/100% 80px no-repeat;
-    & .pc-description p {background:#ffffdd; padding:4px;border:1px solid #dedec3}
-  }
 }
 #desktop-shell[data-desktop-skin=xp] {
-  & [data-panel=computer] .pc-actions {background:var(--face);border-bottom:1px solid #aaa;padding:2px 4px}
-  & .computer-pane aside {padding:11px;gap:0;width:194px}
+  & .computer-pane aside {gap:0}
   & .computer-pane aside button {width:100%;background:#d6dff7;color:#1641a5;border:0;border-radius:0;padding:6px 10px}
   & .computer-pane aside summary {background:linear-gradient(90deg,#fff,#bcccf5);color:#173b9b;padding:5px 9px;border-radius:4px 4px 0 0;border:1px solid #fff}
   & .computer-pane aside details + details {margin-top:15px}
@@ -455,18 +356,11 @@
   & .computer-pane aside summary::after {content:'⌃';float:right;color:#2164c4;border-radius:50%;background:white;box-shadow:1px 1px 2px #7192bf;width:17px;text-align:center}
   & .computer-list h3 {color:#111;font:bold 12px var(--ui-font);padding:3px 0 5px 6px;background:linear-gradient(90deg,#91a8db,transparent 75%) bottom / 100% 1px no-repeat}
   & .computer-list h3::after {display:none}
-  & .computer-list .pc-items,& .computer-list h3:last-of-type {order:-1}
-  & .computer-list .pc-items {padding:6px 0;flex-wrap:wrap}
-  & .computer-list .pc-items :is(button,a) {min-height:52px;width:auto;flex-direction:row}
-  & .computer-list .pc-items .windows-era-icon {width:40px;height:40px}
-  & .computer-list .disk-row {margin-bottom:12px}
 }
 @media (max-width:600px){
-  #desktop-shell:is([data-ie6],[data-desktop-skin=xp]) [data-panel=computer] .explorer-menu {
+  #desktop-shell[data-desktop-skin=xp] [data-panel=computer] .explorer-menu {
     & summary {padding:4px}
     & > span {display:none}
     & details:nth-last-of-type(-n+2) div {left:auto;right:0}
   }
-  #desktop-shell:is([data-ie6],[data-desktop-skin=xp]) [data-panel=computer] .pc-actions button {padding-inline:3px}
-  #desktop-shell:is([data-ie6],[data-desktop-skin=xp]) [data-panel=computer] .pc-actions :is(.pc-home,.pc-search) {display:none}
 }

@@ -36,7 +36,8 @@ export function setupMenus(root: HTMLElement, windows: WindowManager, open: (pla
     const query = search.value.trim().toLowerCase();
     start.toggleAttribute('data-filter', !!query);
     start.querySelectorAll<HTMLElement>('[data-program]').forEach(el => {
-      el.hidden = !((el.dataset.program + el.textContent).toLowerCase().includes(query));
+      const hiddenForSkin = el.classList.contains(skinOf(root) === 'xp' ? 'vista-only' : 'xp-only');
+      el.hidden = hiddenForSkin || !(el.dataset.program + el.textContent).toLowerCase().includes(query);
       if (!el.hidden) hits++;
     });
     start.querySelector<HTMLElement>('[data-start-empty]')!.hidden = hits !== 0;
@@ -56,9 +57,9 @@ export function setupMenus(root: HTMLElement, windows: WindowManager, open: (pla
     trigger = toggle;
     start.hidden = false;
     toggle.setAttribute('aria-expanded', 'true');
-    if (skinOf(root)==='win98') start.querySelector<HTMLButtonElement>('.root98 > button')!.focus({preventScroll:true});
+    if (root.hasAttribute('data-ie6')) start.querySelector<HTMLButtonElement>('.root98 > button')!.focus({preventScroll:true});
     else if (search.offsetWidth) search.focus();
-    else start.querySelector<HTMLElement>('[data-program]')!.focus();
+    else start.querySelector<HTMLElement>('[data-program]')!.focus({preventScroll:true});
   });
   all.addEventListener('click', () => programs(!start.hasAttribute('data-expanded')));
   search.addEventListener('input', filter);
@@ -66,7 +67,18 @@ export function setupMenus(root: HTMLElement, windows: WindowManager, open: (pla
     if (event.key === 'Enter' && !event.isComposing) start.querySelector<HTMLElement>('[data-program]:not([hidden])')?.click();
   });
   start.addEventListener('click', event => {
-    const exit = (event.target as Element).closest<HTMLElement>('[data-exit98]');
+    const target = event.target as Element;
+    if (target.closest('[data-desktop-print]')) { dismiss(); window.print(); return; }
+    if (target.closest('[data-session-choices]')) {
+      const rect = target.closest('[data-session-choices]')!.getBoundingClientRect();
+      menu([
+        {name:'锁定', run:() => suspend('登录 时光访客')},
+        {name:'显示桌面',run:windows.showDesktop},
+        {name:'关闭计算机…',run:() => power.showModal(),divider:true}
+      ],toggle,rect.right,rect.bottom);
+      return;
+    }
+    const exit = target.closest<HTMLElement>('[data-exit98]');
     if (exit) {
       dismiss();
       if (exit.dataset.exit98==='logout') suspend('登录 时光访客');
@@ -132,6 +144,26 @@ export function setupMenus(root: HTMLElement, windows: WindowManager, open: (pla
     dismiss();
     item.run();
   });
+  root.querySelector('[data-window=center]')!.addEventListener('click', event => {
+    const button = (event.target as Element).closest<HTMLElement>('[data-command-pc]');
+    if (!button) return;
+    const action = button.dataset.commandPc;
+    if (action === 'views') {
+      const list = root.dataset.pcView !== 'list';
+      root.dataset.pcView = list ? 'list' : 'icons';
+      root.querySelectorAll('[data-command-pc=views]').forEach(item => item.setAttribute('aria-pressed',String(list)));
+    }
+    if (action === 'folders') {
+      const show = root.toggleAttribute('data-folder-tree');
+      root.querySelectorAll('[data-command-pc=folders]').forEach(item => item.setAttribute('aria-pressed',String(show)));
+    }
+    if (action === 'organize') {
+      const rect = button.getBoundingClientRect();
+      menu([{name:'系统属性',run:() => system('general')},{name:'磁盘属性',run:() => system('disk')},
+        {name:'打开控制面板',run:() => open('control')},{name:'关闭',run:() => windows.close('center'),divider:true}],
+        button,rect.left,rect.bottom);
+    }
+  });
   explorer.addEventListener('click', event => {
     const button = (event.target as Element).closest<HTMLElement>('button,a,summary');
     if (!button) return;
@@ -139,6 +171,8 @@ export function setupMenus(root: HTMLElement, windows: WindowManager, open: (pla
     closeExplorerMenus();
     if (button.dataset.pcView) {
       root.dataset.pcView = button.dataset.pcView;
+      root.querySelectorAll('[data-command-pc=views]').forEach(item =>
+        item.setAttribute('aria-pressed',String(button.dataset.pcView === 'list')));
       open('computer');
     } else if (button.hasAttribute('data-close-explorer')) windows.close('center');
     else if (button.hasAttribute('data-open-history')) history.click();
@@ -152,7 +186,8 @@ export function setupMenus(root: HTMLElement, windows: WindowManager, open: (pla
   });
   history.addEventListener('click', () => {
     const location = root.querySelector<HTMLElement>('.location98 button')!;
-    const rect = (location.offsetWidth ? location : history).getBoundingClientRect();
+    const xp = root.querySelector<HTMLElement>('.xp-location [data-open-history]')!;
+    const rect = (location.offsetWidth ? location : xp.offsetWidth ? xp : history).getBoundingClientRect();
     menu(historyItems(), history, rect.left, rect.bottom, true);
   });
   function context(el: Element, x: number, y: number, keyboard = false) {
@@ -179,7 +214,7 @@ export function setupMenus(root: HTMLElement, windows: WindowManager, open: (pla
             {name:'查找(F)…',run:() => root.querySelector<HTMLButtonElement>('.desktop-search')!.click()},
             {name:'属性(R)',run:info.run,divider:true});
         } else if (place === 'computer' && !mac) {
-          entries.push({name:'资源管理器',run:() => open('files')},
+          entries.push({name:'资源管理器',run:() => open('computer')},
             {name:'管理(G)',run:() => system('devices')},
             {name:'控制面板',run:() => open('control')},
             {name:'属性(R)',run:info.run,divider:true});
@@ -198,7 +233,7 @@ export function setupMenus(root: HTMLElement, windows: WindowManager, open: (pla
       { name:mac ? '显示桌面图标' : '显示桌面图标(D)', checked:!shortcuts.hidden, run:() => {shortcuts.hidden = !shortcuts.hidden;} },
       { name:'刷新',run:() => {shortcuts.getAnimations().forEach(a=>a.cancel());shortcuts.animate([{opacity:.25},{opacity:1}],120);} },
       { name:'显示桌面',run:windows.showDesktop,divider:true },
-      ...(skin==='win98' ? [] : [{ ...info,divider:true }]), {...appearance,divider:skin==='win98'}
+      ...(root.hasAttribute('data-ie6') ? [] : [{ ...info,divider:true }]), {...appearance,divider:root.hasAttribute('data-ie6')}
     ],root,x,y,keyboard);
     return true;
   }

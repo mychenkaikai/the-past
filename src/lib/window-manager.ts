@@ -12,7 +12,7 @@ export function setupWindowManager(root: HTMLElement, closeStart: () => void, cl
     const shortcuts = root.querySelector<HTMLElement>('.desktop-shortcuts')!;
     const target = shortcuts.hidden
       ? root.querySelector<HTMLElement>(root.dataset.desktopSkin === 'osx' ? '.mac-menubar summary' : '.start-button')
-      : shortcuts.querySelector<HTMLElement>('.desktop-shortcut');
+      : [...shortcuts.querySelectorAll<HTMLElement>('.desktop-shortcut')].find(item => item.offsetWidth);
     target?.focus({preventScroll:true});
   };
   function sync() {
@@ -160,7 +160,7 @@ function dragWindow(root: HTMLElement, win: HTMLElement, handle: HTMLElement) {
   let grab: { x: number; y: number } | undefined;
   handle.addEventListener('pointerdown', event => {
     if (event.button !== 0 || (event.target as Element).closest('button') ||
-        win.classList.contains('maximized') || (window.innerWidth <= (root.dataset.desktopSkin==='win98' ? 560 : 700) && win.dataset.window !== 'system')) return;
+        win.classList.contains('maximized') || (window.innerWidth <= (root.hasAttribute('data-ie6') ? 560 : 700) && win.dataset.window !== 'system')) return;
     const rect = win.getBoundingClientRect();
     grab = { x: event.clientX - rect.left, y: event.clientY - rect.top };
     handle.setPointerCapture(event.pointerId);

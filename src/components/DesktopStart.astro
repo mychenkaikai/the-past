@@ -1,57 +1,84 @@
 ---
 import Win98Start from './Win98Start.astro';
-import VistaIcon from './VistaIcon.astro';
-import { getAboutPath, getArchivePath, getTagIndexPath } from '../lib/routes';
+import { getAboutPath, getArchivePath, getTagIndexPath, getPostPath } from '../lib/routes';
 
 const programs = [
-  { icon:'documents', place:'welcome', name:'欢迎中心' },
-  { icon:'computer', place:'computer', name:'计算机' },
-  { icon:'folder', place:'files', name:'文档' },
-  { icon:'paint', place:'control', name:'控制面板' },
-  { icon:'network', place:'network', name:'网络' },
-  { icon:'paint', place:'appearance', name:'个性化' },
-  { icon:'recycle', place:'recycle', name:'回收站' },
+  ['welcome','welcome','欢迎中心'], ['computer','computer','计算机'], ['documents','files','文档'],
+  ['control','control','控制面板'], ['network','network','网络'], ['paint','appearance','个性化'],
+  ['recycle','recycle','回收站'], ['help','help','帮助'],
+];
+const recent = [
+  ['msn','MSN Explorer',getPostPath('msn-signature-status'),'xp'],
+  ['center','Windows Media Center',getArchivePath('怀旧影视'),'vista'],
+  ['games','Windows Ultimate Extras',getArchivePath('怀旧游戏'),'vista'],
+  ['player','Windows Media Player',getArchivePath('怀旧音乐'),'both'],
+  ['pictures','Windows 照片库',getArchivePath('怀旧物件'),'vista'],
+  ['messenger','Windows Live Messenger',getPostPath('msn-signature-status'),'vista'],
+  ['dvd','Windows DVD Maker',getPostPath('floppy-discs-burned-cds'),'vista'],
+  ['movie','Windows Movie Maker',getArchivePath('怀旧影视'),'xp'],
 ];
 ---
 <section class="start-menu" data-start-menu hidden aria-label="开始菜单">
   <Win98Start />
-  <div class="start-user"><VistaIcon name="person" size={40}/><strong>时光访客</strong></div>
+  <div class="start-user"><i aria-hidden="true"></i><strong>时光访客</strong></div>
   <div class="start-programs">
     <div class="start-program-list">
-      <a href={getArchivePath()} data-program="文章归档 Internet Explorer"><VistaIcon name="documents" size={32}/>文章归档</a>
-      <a href={getTagIndexPath()} data-program="标签索引"><VistaIcon name="pictures" size={32}/>标签索引</a>
-      <a href={getAboutPath()} data-program="关于本站"><VistaIcon name="person" size={32}/>关于本站</a>
-      <hr />
-      {programs.map(item =>
-        <button data-open={item.place} data-program={item.name}>
-          <VistaIcon name={item.icon} size={32}/><span data-place={item.place}>{item.name}</span>
-        </button>
+      <a href={getArchivePath()} data-program="文章归档 Internet Explorer" title="Internet Explorer · 文章归档"><i data-ui-icon="ie"></i><span><b>Internet</b><small>Internet Explorer</small></span></a>
+      <a href={getPostPath('email-attachments-first-files')} data-program="电子邮件" title="阅读《收件箱里的回形针》">
+        <i data-ui-icon="mail"></i><span><b>电子邮件</b><small class="xp-only">Outlook Express</small><small class="vista-only">Windows Mail</small></span>
+      </a>
+      <hr/>
+      <button class="vista-only" data-open="welcome" data-program="欢迎中心"><i data-ui-icon="welcome"></i>欢迎中心</button>
+      {recent.map(([icon,name,href,skin]) =>
+        <a href={href} class:list={[skin!=='both' && skin+'-only']} data-program={name} title={name+' · 阅读相关随笔'}>
+          <i data-ui-icon={icon}></i>{name}
+        </a>
       )}
-      <button data-system="general" data-program="系统属性 sysdm.cpl"><VistaIcon name="computer" size={32}/>系统属性</button>
-      <button data-site-search-trigger data-program="搜索 查找"><span class="start-search-icon"></span>搜索文章</button>
-      <button data-open="help" data-program="帮助"><span class="start-help-icon">?</span>帮助</button>
-      <button data-system="run" data-program="运行"><span class="start-run-icon"></span>运行…</button>
+      <button class="xp-only" data-open="welcome" data-program="Windows XP 漫游"><i data-ui-icon="welcome"></i>Windows XP 漫游</button>
+      <button class="xp-only" data-open="files" data-program="文件和设置转移向导" title="浏览个人文档"><i data-ui-icon="transfer"></i>文件和设置转移向导</button>
+      <button class="xp-only" data-open="appearance" data-program="画图" title="桌面外观与颜色"><i data-ui-icon="paint"></i>画图</button>
+      <a class="vista-only" href={getArchivePath('校园记忆')} data-program="Windows 会议室" title="浏览校园记忆"><i data-ui-icon="meeting"></i>Windows 会议室</a>
+      <div class="program-catalog">
+        {programs.map(([icon,place,name]) =>
+          <button data-open={place} data-program={name}>
+            <i data-ui-icon={icon}></i><span data-place={place}>{name}</span>
+          </button>
+        )}
+        <a href={getTagIndexPath()} data-program="标签索引"><i data-ui-icon="pictures"></i>标签索引</a>
+        <a href={getAboutPath()} data-program="关于本站"><i data-ui-icon="person"></i>关于本站</a>
+        <button data-system="general" data-program="系统属性 sysdm.cpl"><i data-ui-icon="system"></i>系统属性</button>
+        <button data-site-search-trigger data-program="搜索 查找"><i data-ui-icon="search"></i>搜索文章</button>
+        <button data-system="run" data-program="运行"><i data-ui-icon="run"></i>运行…</button>
+      </div>
       <p class="start-empty" data-start-empty hidden>没有找到匹配的项目</p>
     </div>
     <button class="all-programs" data-all-programs aria-expanded="false">所有程序</button>
     <div class="start-search"><input type="search" placeholder="开始搜索" aria-label="搜索开始菜单" data-start-search/></div>
   </div>
   <div class="start-places">
-    <strong>时光访客</strong>
-    <button data-open="files"><span data-place="files">文档</span></button>
-    <button data-open="computer"><span data-place="computer">计算机</span></button>
-    <button data-open="network"><span data-place="network">网络</span></button>
-    <hr />
-    <button data-open="control">控制面板</button>
-    <button data-system="general">系统属性</button>
-    <button data-open="appearance"><span data-place="appearance">个性化</span></button>
-    <button data-toggle-gadgets>Windows 边栏</button>
-    <hr />
-    <button data-open="help">帮助和支持</button>
-    <button data-system="run">运行…</button>
+    <button class="vista-only" data-open="files">时光访客</button>
+    <button data-open="files"><i data-ui-icon="documents"></i><span class="xp-only">我的文档</span><span class="vista-only">文档</span></button>
+    <a class="xp-only" href={getArchivePath()}><i data-ui-icon="recent"></i>我最近的文档</a>
+    <a href={getArchivePath('怀旧物件')}><i data-ui-icon="pictures"></i><span class="xp-only">图片收藏</span><span class="vista-only">图片</span></a>
+    <a href={getArchivePath('怀旧音乐')}><i data-ui-icon="music"></i><span class="xp-only">我的音乐</span><span class="vista-only">音乐</span></a>
+    <a class="vista-only" href={getArchivePath('怀旧游戏')}>游戏</a>
+    <hr class="vista-only"/>
+    <a class="vista-only" href={getArchivePath()}>最近的项目</a>
+    <button data-open="computer"><i data-ui-icon="computer"></i><span data-place="computer">计算机</span></button>
+    <button class="vista-only" data-open="network">网络</button>
+    <button class="vista-only" data-open="network">连接到</button>
+    <hr/>
+    <button data-open="control"><i data-ui-icon="control"></i>控制面板</button>
+    <button class="xp-only" data-desktop-print><i data-ui-icon="print"></i>打印机和传真</button>
+    <button class="vista-only" data-open="appearance">个性化</button>
+    <hr class="xp-only"/>
+    <button data-open="help"><i data-ui-icon="help"></i>帮助和支持</button>
+    <button class="xp-only" data-site-search-trigger><i data-ui-icon="search"></i>搜索</button>
+    <button class="xp-only" data-system="run"><i data-ui-icon="run"></i>运行…</button>
   </div>
   <div class="start-bottom">
-    <button data-show-desktop>显示桌面</button>
-    <button data-power title="关闭模拟桌面"><span aria-hidden="true"></span>关机…</button>
+    <button data-exit98="logout" aria-label="注销或锁定模拟桌面"><i class="xp-only" data-ui-icon="logout"></i><i class="vista-only" data-ui-icon="lock"></i><span class="xp-only">注销</span></button>
+    <button data-power title="关闭模拟桌面" aria-label="关闭计算机"><i data-ui-icon="power"></i><span class="vista-only" aria-hidden="true"></span><b class="xp-only">关闭计算机</b></button>
+    <button class="vista-only" data-session-choices aria-label="电源选项">▶</button>
   </div>
 </section>

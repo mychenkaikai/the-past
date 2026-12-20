@@ -6,23 +6,23 @@ const groups = [
   ['settings', '设置', 'S'], ['find', '查找', 'F'],
 ];
 ---
-<div class="start98" data-win98-only>
-  <div class="stripe98" aria-hidden="true"><b>Windows<span>98</span></b></div>
+<div class="start98" data-classic>
+  <div class="stripe98" aria-hidden="true"><b>Windows<span data-win98-only>98</span><span data-2000> 2000 <strong>Professional</strong></span></b></div>
   <div class="root98">
     <button data-system="updates"><i data-icon98="update"></i>Windows Update</button>
     <hr/>
     {groups.map(([id,name,key])=>
-      <button data-branch={id} aria-expanded="false" aria-haspopup="true" aria-controls={'menu98-'+id}>
-        <i data-icon98={id}></i><span>{name}(<u>{key}</u>)</span>
+      <button data-win98-only={id==='favorites' ? true : undefined} data-branch={id} aria-expanded="false" aria-haspopup="true" aria-controls={'menu98-'+id}>
+        <i data-icon98={id}></i><span>{id==='find' ? <><span data-win98-only>查找</span><span data-2000>搜索</span></> : name}(<u>{key}</u>)</span>
       </button>)}
     <button data-open="help"><i data-icon98="help"></i><span>帮助(<u>H</u>)</span></button>
     <button data-system="run"><i data-icon98="run"></i><span>运行(<u>R</u>)…</span></button>
     <hr/>
-    <button data-exit98="logout"><i data-icon98="logout"></i><span>注销 时光访客(<u>L</u>)…</span></button>
+    <button data-win98-only data-exit98="logout"><i data-icon98="logout"></i><span>注销 时光访客(<u>L</u>)…</span></button>
     <button data-exit98="off"><i data-icon98="power"></i><span>关闭系统(<u>U</u>)…</span></button>
   </div>
   <div id="menu98-programs" class="fly98" hidden>
-    <button data-open="welcome"><i data-icon98="tour"></i>欢迎使用 Windows 98</button>
+    <button data-open="welcome"><i data-icon98="tour"></i><span data-place="welcome">欢迎使用 Windows 98</span></button>
     <button data-open="services"><i data-icon98="folder"></i>联机服务</button>
     <a href={getArchivePath()}><i data-icon98="ieQuick"></i>Internet Explorer</a>
     <button data-open="outlook"><i data-icon98="mail"></i>Outlook Express</button>

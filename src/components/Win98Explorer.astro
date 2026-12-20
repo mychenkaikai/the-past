@@ -2,7 +2,7 @@
 import Win98Folders from './Win98Folders.astro';
 import { getAboutPath, getArchivePath, getTagIndexPath } from '../lib/routes';
 ---
-<div data-win98-only class="explorer98" hidden>
+<div data-classic class="explorer98" hidden>
   <nav class="bar98 menu98" aria-label="资源管理器菜单">
     <details>
       <summary>文件(<u>F</u>)</summary>
@@ -31,7 +31,7 @@ import { getAboutPath, getArchivePath, getTagIndexPath } from '../lib/routes';
         <button data-op98="refresh">刷新(R)</button>
       </div>
     </details>
-    <details>
+    <details data-win98-only>
       <summary>转到(<u>G</u>)</summary>
       <div>
         <button data-op98="back">后退(B)</button><button data-op98="forward">前进(F)</button>
@@ -47,6 +47,10 @@ import { getAboutPath, getArchivePath, getTagIndexPath } from '../lib/routes';
         <a href={getAboutPath()}>关于本站</a>
       </div>
     </details>
+    <details data-2000>
+      <summary>工具(<u>T</u>)</summary>
+      <div><button data-open="network">网络和拨号连接</button><button data-open="control">控制面板</button></div>
+    </details>
     <details>
       <summary>帮助(<u>H</u>)</summary>
       <div><button data-open="help">帮助主题</button><button data-system="general">关于 Windows</button></div>
@@ -58,6 +62,10 @@ import { getAboutPath, getArchivePath, getTagIndexPath } from '../lib/routes';
     <button data-op98="forward">前进</button><button data-op98="history" aria-label="前进列表" class="arrow98"></button>
     <button data-op98="up">向上</button>
     <i></i>
+    <button data-2000 data-site-search-trigger><i data-icon98="search"></i>搜索</button>
+    <button data-2000 data-op98="folders" aria-pressed="false"><i data-icon98="folder"></i>文件夹</button>
+    <button data-2000 data-op98="history"><i data-icon98="recent"></i>历史记录</button>
+    <i data-2000></i>
     <button data-op98="cut" disabled>剪切</button>
     <button data-op98="copy">复制</button>
     <button data-op98="paste" disabled>粘贴</button>
@@ -70,12 +78,21 @@ import { getAboutPath, getArchivePath, getTagIndexPath } from '../lib/routes';
     <button data-op98="history" aria-haspopup="menu">
       <i data-folder-icon data-icon98="pc"></i><span data-address></span><i class="arrow98"></i>
     </button>
+    <button data-2000 data-op98="refresh" title="转到当前位置">转到</button>
   </div>
   <div class="pane98">
     <aside>
       <i data-folder-icon data-icon98="pc"></i>
       <h2 data-address>我的电脑</h2>
       <p data-hint98></p>
+      <nav data-2000>
+        <span>另请参阅：</span>
+        <button data-open="computer">我的电脑</button>
+        <button data-open="files">我的文档</button>
+        <button data-open="network">网上邻居</button>
+        <button data-open="network">网络和拨号连接</button>
+        <button data-open="control">控制面板</button>
+      </nav>
     </aside>
     <div class="files98"><Win98Folders /></div>
   </div>
