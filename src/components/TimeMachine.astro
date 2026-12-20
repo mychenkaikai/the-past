@@ -1,0 +1,95 @@
+---
+import { getArchivePath, getPostPath } from '../lib/routes';
+import type { PublishedPost } from '../lib/posts';
+
+interface Props { posts: PublishedPost[] }
+const { posts } = Astro.props;
+const bySlug = new Map(posts.map(post => [post.slug, post]));
+
+// The years describe the memories. Publication dates belong to the regular archive.
+// Illustrations are the cells of Finder's cover-flow.webp sprite.
+function story(slug: PublishedPost['slug'], cell: number) {
+  const post = bySlug.get(slug);
+  if (!post) throw new Error(`Time Machine requires a published post: ${slug}`);
+  const position = `${cell % 4 * 100 / 3}% ${Math.floor(cell / 4) * 50}%`;
+  return { title: post.data.title, description: post.data.description, href: getPostPath(slug), position };
+}
+const eras = [
+  { year: 1998, title: '客厅里的电视', stories: [story('vcd-era', 8), story('old-tv', 9)] },
+  { year: 2000, title: '放学路上', stories: [story('water-margin-cards', 5), story('after-school-store', 6)] },
+  { year: 2003, title: '第一次上网', stories: [story('school-computer-room', 1), story('first-internet-cafe', 7)] },
+  { year: 2005, title: '我的第一张歌单', stories: [story('qianqian-listen-mp3', 2), story('qq-zone-homepage', 4)] },
+  { year: 2007, title: '口袋里的声音', stories: [story('first-music-phone-mp4', 7), story('webcam-first-video-chat', 11)] },
+];
+---
+<dialog id="time-machine" data-time-machine aria-label="Time Machine · 年代归档">
+  <div class="tn-stage">
+    <canvas aria-hidden="true" class="tn-stars"></canvas>
+    <div class="tn-years" role="group" aria-label="回忆年代">
+      {eras.map(({ year, title }) =>
+        <button data-year={year} data-title={title} aria-label={`${year} 年 · ${title}`}>{year}</button>
+      )}
+    </div>
+    <div class="tn-portal">
+      <div class="tn-back" aria-hidden="true"></div>
+      <div class="tn-finder">
+        <div class="tn-caption">
+          <button data-time-close aria-label="退出 Time Machine"><i class="tn-lights"></i></button>
+          <i class="tn-folder" aria-hidden="true"></i><span id="tnFolderName"></span>
+        </div>
+        <div class="tn-bar">
+          <button class="tn-metal" data-shift="-1" aria-label="较早的年代">◀</button>
+          <button class="tn-metal" data-shift="1" aria-label="较晚的年代">▶</button>
+          <span class="tn-viewseg">
+            <button class="tn-metal" data-mode="grid" aria-label="图标显示" aria-pressed="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M1 1h5v5H1zm7 0h5v5H8zM1 8h5v5H1zm7 0h5v5H8z"/></svg></button>
+            <button class="tn-metal" data-mode="list" aria-label="列表显示" aria-pressed="false"><svg width="14" height="14" viewBox="0 0 14 14" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 2h12M1 5.3h12M1 8.6h12M1 12h12"/></svg></button>
+          </span>
+          <button class="tn-metal tn-eye" aria-label="快速查看" data-look><svg aria-hidden="true" viewBox="0 0 20 13" width="19" height="13"><path d="M0 6.5Q10-6 20 6.5Q10 19 0 6.5" fill="#222"/><circle cx="10" cy="6.5" r="4.7" fill="#eee"/><circle cx="10" cy="6.5" r="3.1" fill="#222"/></svg></button>
+          <a class="tn-stamp" href={getArchivePath()}>全部归档</a>
+        </div>
+        <div class="tn-fcontent">
+          <aside class="tn-source" aria-hidden="true">
+            <b>▾ 设备</b>
+            <span><i data-leopard="disk"></i>Macintosh HD</span>
+            <span><i data-leopard="clock"></i>Time Machine</span>
+            <b>▾ 位置</b>
+            <span><i data-leopard="desktop"></i>桌面</span>
+            <span class="tn-active"><i data-leopard="folder"></i>年代归档</span>
+            <span><i data-leopard="documents"></i>文稿</span>
+          </aside>
+          <div class="tn-fmain">
+            {eras.map(({ stories }) =>
+              <div class="tn-filepick" hidden>
+                {stories.map(({ title, description, position, href }) =>
+                  <button data-description={description} data-url={href} style={{'--obj': position}} aria-pressed="false">
+                    <i class="tn-object" aria-hidden="true"></i><span>{title}</span>
+                  </button>
+                )}
+              </div>
+            )}
+            <div class="tn-desc"><p aria-live="polite"></p><a data-read>阅读全文</a></div>
+          </div>
+        </div>
+        <div class="tn-footline"></div>
+      </div>
+    </div>
+    <div class="tn-rewind">
+      <button data-shift="-1" aria-label="向过去翻"><svg viewBox="0 0 60 38" width="50" height="33" aria-hidden="true"><path d="m1 22 17-18 39 6-16 6 15 11-20 6-15-13z" fill="#999" stroke="#efefef"/><path d="M1 22l20-2 15 13 20-6v4l-21 6-15-14-19 3" fill="#414449"/></svg></button>
+      <button data-shift="1" aria-label="向现在翻"><svg viewBox="0 0 60 38" width="50" height="33" aria-hidden="true"><path d="m1 10 18-5 16 11 23-3-16 20-40-9 14-5z" fill="#919399" stroke="#e9e9ea"/><path d="m2 24 40 9 16-20v4L42 37 2 28" fill="#424549"/></svg></button>
+    </div>
+    <div class="tn-return">
+      <button data-time-close>取消</button><strong id="tnEra" aria-live="polite"></strong>
+      <button data-look>快速查看</button>
+    </div>
+    <dialog class="tn-quick" aria-labelledby="tnTitle">
+      <button aria-label="关闭快速查看" id="tnDismiss">×</button>
+      <i class="tn-object" aria-hidden="true"></i>
+      <h2 id="tnTitle"></h2><p></p>
+      <div class="tn-actions">
+        <button data-step="-1">◀ 上一篇</button>
+        <a data-read>阅读全文</a>
+        <button data-step="1">下一篇 ▶</button>
+      </div>
+    </dialog>
+  </div>
+</dialog>

@@ -105,6 +105,27 @@ export function setupMac(root: HTMLElement) {
   },true);
   setupFolderPreview(finder);
   setupCoverFlow(finder);
+
+  // Keep the star field, timeline and their styles off the desktop's initial load.
+  let timeline: ReturnType<typeof import('./time-machine').setupTimeMachine> | undefined;
+  const links = root.querySelectorAll<HTMLAnchorElement>('[data-open-time-machine]');
+  async function timeMachine(year?: string | null) {
+    try {
+      const { setupTimeMachine } = await import('./time-machine');
+      if (root.dataset.desktopSkin !== 'osx') return;
+      timeline ??= setupTimeMachine(root);
+      timeline(year);
+    } catch (error) {
+      console.error('Time Machine failed to load', error);
+      if (root.dataset.desktopSkin === 'osx') location.assign(links[0].href);
+    }
+  }
+  links.forEach(link => link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    event.preventDefault();
+    void timeMachine();
+  }));
+  return { timeMachine };
 }
 
 function setupFolderPreview(finder: HTMLElement) {

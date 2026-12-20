@@ -434,3 +434,59 @@ test('period chrome keeps distinct desktop proportions at 96 dpi', {skip:!base},
     }
   } finally { await browser.close(); }
 });
+
+test('Leopard Time Machine opens its selections in the same Safari desktop', {skip:!base}, async () => {
+  const { chromium } = createRequire(import.meta.url)('playwright-core');
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
+  try {
+    const page = await browser.newPage({ locale:'zh-CN', viewport:{width:1280, height:800} });
+    const errors = [];
+    let loads = 0;
+    page.on('load', () => loads++);
+    page.on('pageerror', error => errors.push(error.message));
+    await page.goto(base + '?skin=osx&app=time-machine&year=2000');
+    const machine = page.locator('[data-time-machine]');
+    const preview = machine.locator('.tn-quick');
+    const item = machine.locator('.tn-filepick:visible [aria-pressed=true]');
+    await machine.waitFor();
+    assert.equal(await item.innerText(), '小浣熊干脆面里的水浒卡');
+    await page.keyboard.press('ArrowDown');
+    assert.equal(await item.innerText(), '学校里的微机室');
+    await page.keyboard.press('Space');
+    await preview.waitFor();
+    const rect = await preview.boundingBox();
+    assert.ok(Math.abs(rect.x + rect.width / 2 - 640) < 2);
+    assert.ok(Math.abs(rect.y + rect.height / 2 - 400) < 2);
+    await page.keyboard.press('ArrowRight');
+    assert.equal(await preview.locator('h2').innerText(), '网吧里找座位');
+    await page.keyboard.press('Escape');
+    await preview.waitFor({state:'hidden'});
+    assert.equal(await machine.isVisible(), true);
+    await page.keyboard.press('Escape');
+    await machine.waitFor({state:'hidden'});
+    await page.locator('[data-dock="Time Machine"]').click();
+    assert.equal(await item.innerText(), '网吧里找座位');
+    await machine.locator('.tn-return [data-look]').click();
+    await preview.locator('[data-step="-1"]').click();
+    await preview.locator('[data-read]').click();
+    await page.waitForSelector('.reader .prose');
+    assert.equal(page.url(), base + 'posts/school-computer-room/');
+    assert.equal(await page.locator('[data-mac-app]').innerText(), 'Safari');
+    assert.equal((await page.locator('.mac-menubar').boundingBox()).y, 0);
+    assert.equal(await machine.isVisible(), false);
+    assert.equal(loads, 1);
+
+    await page.setViewportSize({width:320, height:568});
+    await page.locator('.mac-menubar summary[aria-label="苹果菜单"]').click();
+    await page.locator('.mac-menubar details [data-open-time-machine]').click();
+    await machine.locator('[data-year="2007"]').click();
+    await machine.locator('[data-mode="list"]').click();
+    assert.equal(await item.innerText(), '口袋里装得下几首歌');
+    await machine.locator('.tn-return [data-time-close]').click();
+    assert.equal(await page.locator('.reader .prose').isVisible(), true);
+    assert.equal(await page.evaluate(() => localStorage.getItem('museum-desktop-skin')), null);
+    assert.deepEqual(errors, []);
+  } finally {
+    await browser.close();
+  }
+});

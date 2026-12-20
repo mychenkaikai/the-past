@@ -93,3 +93,9 @@ Vista 桌面和开始菜单中有 Messenger、Windows Media Player、Windows Med
 聊天、快捷回复、振屏、好友和留言只供体验，关闭页面后清空。播放器、媒体中心与音乐主页共享一条播放流。不会连接即时通讯服务器、登录真实账号、读取光盘或执行刻录和设备同步。照片分组年份、专辑名称及节目时间是为展品编排的内容。
 
 入口在 [catalog.ts](../src/lib/apps/catalog.ts) 与 [desktop-apps.ts](../src/lib/apps/desktop-apps.ts)，素材见[来源记录](../public/icons/desktop/SOURCES.md)。在同一个静态预览与 Chromium 环境下运行 `node --test tests/desktop-ui.test.mjs tests/desktop-apps.test.mjs`。
+
+## Mac OS X Leopard 的 Time Machine
+
+[从 2003 年进入](https://www.tinynote.cn/?skin=osx&app=time-machine&year=2003)，或在 Mac 桌面的 Dock、菜单栏的圆形箭头和苹果菜单中打开。画面对照 [Leopard 的 Time Machine 界面](https://images.macworld.com/images/legacy/2007/10/images/content/tminterface.jpg) 绘制。时间轴上的年份按随笔里的回忆编排，完整的文章归档仍按发表时间排列。
+
+上下键切换年代，左右键选择文章。选中文件后按空格可快速查看，按 Esc 退回一层。点「阅读全文」会沿用桌面中的 Safari。选文和插图在 [TimeMachine.astro](../src/components/TimeMachine.astro) 中配对，标题和摘要随文章更新。

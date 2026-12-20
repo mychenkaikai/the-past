@@ -1,0 +1,157 @@
+/* Mac OS X Leopard's full-screen archive. Loaded with the Time Machine module. */
+#time-machine {
+  width: 100%; max-width: none; height: 100vh; height: 100dvh; max-height: none;
+  border: 0; margin: 0; padding: 0; overflow: hidden; background: #030609; color: #fff;
+  color-scheme: light; font: 13px/1.4 var(--mac-font, 'Lucida Grande',Arial,sans-serif);
+  &::backdrop { background: black }
+  & .tn-stage { position: relative; isolation: isolate; width: 100%; height: 100% }
+  & * { box-sizing: border-box }
+  & button { font: inherit; color: inherit; appearance: none; margin: 0; border: 0; padding: 0; background: transparent; text-align: inherit; touch-action: manipulation }
+  & a { text-decoration: none }
+  & a:hover { text-decoration: underline }
+  & :is(h2,p) { margin: 0 }
+  & [hidden] { display: none!important }
+  & :focus-visible { outline: 2px solid #459aff; outline-offset: 1px }
+  & .tn-stars { position: absolute; width: 100%; height: 100%; inset: 0; pointer-events: none; background: radial-gradient(ellipse 36% 55% at 47% 17%,#fff4cf 0%,#fbd88a 6%,#83aca1 14%,#1c4b4c 30%,#081e27 50%,transparent 92%),linear-gradient(#04090b,#000) }
+  & .tn-portal { position: absolute; left: 47%; top: min(34%,17% + 151px); width: min(58%,790px); height: min(50%,445px); transform: translateX(-50%); color: #151515 }
+  & .tn-back, & .tn-back > div, & .tn-finder { position: absolute; inset: 0 }
+  & .tn-back > div { overflow: hidden; border-radius: 6px; background: linear-gradient(#dae3e5,#939fa7 18%,#45505b 19%,#182329); box-shadow: 0 -2px 8px #02091399; border: 1px solid #1d252b; transform-origin: 50% 0 }
+  & .tn-shadowbar { display: flex; gap: 14px; height: 34px; padding: 3px 8px; background: linear-gradient(#cbcbcb,#afafaf) }
+  & .tn-shadowbar i { padding: 2px 10px; font: 11px Arial; background: var(--button); border: 1px solid #787878; border-radius: 4px }
+  & .tn-shadowbar i:first-child { margin-right: 5% }
+  & .tn-finder { display: flex; flex-direction: column; background: #ececec; border-radius: 6px; box-shadow: 0 0 0 1px #272c32,0 14px 28px #0009; overflow: hidden }
+  & .tn-caption { display: flex; height: 23px; flex: none; align-items: center; justify-content: center; gap: 5px; position: relative; background: linear-gradient(#f4f4f4,#cbcbcb); border-top: 1px solid white; text-shadow: 0 1px 0 #fff; font-size: 12px }
+  & .tn-lights { position: absolute; left: 7px; width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(ellipse at 50% 20%,#fffc,transparent 39%),linear-gradient(#dc190c,#ff9880); box-shadow: inset 0 0 0 1px #8a291a99,0 1px #fffc }
+  & .tn-lights:before, & .tn-lights:after { position: absolute; content: ''; left: 18px; top: 0; width: 100%; height: 100%; border-radius: 50%; background: inherit; box-shadow: inherit; filter: hue-rotate(46deg) }
+  & .tn-lights:after { left: 36px; filter: hue-rotate(92deg) }
+  & .tn-folder { display: inline-block; width: 15px; height: 10px; border-radius: 1px; background: linear-gradient(#d3ecff,#70aad1); border: 1px solid #5f99b8; box-shadow: inset 0 1px 0 white; position: relative; vertical-align: middle }
+  & .tn-folder:before { content: ''; position: absolute; left: 0; top: -3px; width: 7px; height: 2px; border-radius: 1px 1px 0 0; background: #7eb4d8 }
+  & .tn-caption button { position: absolute; left: 2px; top: 0; width: 22px; height: 22px }
+  & .tn-caption button .tn-lights { left: 5px; top: 5px; pointer-events: none }
+  & .tn-caption button:hover::after { content: '×'; position: relative; display: block; font: bold 12px Arial; color: #6e1406; text-shadow: none }
+  & .tn-bar { display: flex; align-items: center; gap: 0; padding: 3px 8px 7px; background: linear-gradient(#cbcbcb,#afafaf); border-bottom: 1px solid #7e7e7e; flex: none }
+  & .tn-bar .tn-metal { height: 22px; min-width: 27px; text-align: center; display: grid; place-items: center; color: #333; background: linear-gradient(#fff,#ddd 55%,#cfcfcf); border: 1px solid #787878; box-shadow: inset 0 1px white,0 1px #fff9; border-radius: 4px; font-size: 11px }
+  & .tn-bar button:active, & .tn-viewseg [aria-pressed=true] { color: white; background: linear-gradient(#555,#8c8c8c); box-shadow: inset 0 1px 3px #0006 }
+  & .tn-viewseg { display: flex; margin: 0 15px 0 8% }
+  & .tn-bar button:first-child { border-radius: 4px 0 0 4px }
+  & .tn-bar button:nth-child(2) { margin-left: -1px; border-radius: 0 4px 4px 0 }
+  & .tn-bar .tn-eye { width: 40px }
+  & .tn-bar button:disabled { opacity: .48 }
+  & .tn-stamp { margin-left: auto; color: #383838; text-shadow: 0 1px #fff9; font-size: 12px }
+  & .tn-fcontent { display: flex; flex: 1; min-height: 0; background: white }
+  & .tn-source { width: 26%; min-width: 139px; max-width: 178px; flex: none; border-right: 1px solid #a8adb5; background: linear-gradient(#d5deeb,#e5ebf4); display: flex; flex-direction: column; font-size: 12px }
+  & .tn-source b { color: #5a6779; font-size: 11px; padding: 7px 6px 3px; text-shadow: 0 1px white }
+  & .tn-source span { display: flex; align-items: center; gap: 5px; padding: 2px 5px 2px 15px; white-space: nowrap; line-height: 17px }
+  & .tn-source [data-leopard] { width: 16px; height: 16px }
+  & .tn-source .tn-active { background: linear-gradient(#729fd2,#3e72b6); color: white }
+  & .tn-fmain { flex: 1; min-width: 0; overflow: auto; display: flex; flex-direction: column; justify-content: center }
+  & .tn-filepick { display: flex; justify-content: space-evenly; align-items: start; padding: 4px 3px 1px; flex: none }
+  & .tn-filepick button { flex: 0 0 47%; display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; font-size: 12px }
+  & .tn-object { display: block; width: min(15vw,21vh,136px); aspect-ratio: 1; background: url('../assets/desktop/cover-flow.webp') var(--obj) / 400% 300% no-repeat; filter: drop-shadow(0 3px 2px #0002) }
+  & .tn-filepick button span { padding: 2px 5px; border-radius: 9px }
+  & .tn-filepick [aria-pressed=true] span { color: white; background: #366dc3 }
+  & .tn-filepick button:focus-visible { outline: none }
+  & .tn-filepick button:focus-visible span { box-shadow: 0 0 0 2px #82b3ee }
+  & .tn-filepick button:hover .tn-object { transform: scale(1.04) }
+  & .tn-fmain .tn-desc { display: flex; gap: 8px; align-items: baseline; margin: 12px 16px 0; padding: 9px 2px 0; border-top: 1px solid #e2e6eb; color: #354456; font-size: 12px; line-height: 1.5; min-height: 43px }
+  & .tn-footline { flex: none; text-align: center; background: linear-gradient(#d9d9d9,#b5b5b5); border-top: 1px solid #888; box-shadow: inset 0 1px white; font-size: 11px; color: #333; text-shadow: 0 1px #fff9; padding: 3px 0 }
+  & .tn-desc a { margin-left: auto; white-space: nowrap; color: #174f9d }
+  & .tn-list .tn-filepick { flex-direction: column; padding: 0 }
+  & .tn-list .tn-filepick button { flex: auto; flex-direction: row; padding: 4px 10px; width: 100%; text-align: left }
+  & .tn-list .tn-object { width: 24px }
+  & .tn-list button[aria-pressed=true] { background: #366dc3; color: white }
+  & .tn-list .tn-fmain { justify-content: flex-start }
+
+  /* Timeline, chrome arrows and the bottom command bar. */
+  & .tn-years { display: flex; flex-direction: column; justify-content: space-around; position: absolute; top: 12%; bottom: 19%; right: 0; width: 11%; min-width: 70px; background: repeating-linear-gradient(#ecfaffb3 0 1px,transparent 1px 8px) right/9px 100% no-repeat }
+  & .tn-years button { position: relative; display: block; min-height: 38px; padding-right: 29px; text-align: right; color: #c9d6e2; width: 100%; font: 13px Arial }
+  & .tn-years button:after { content: ''; position: absolute; right: 0; top: 49%; width: 22px; height: 1px; background: #ecfaff }
+  & .tn-years button[aria-pressed=true] { color: white; font-weight: bold; font-size: 16px; text-shadow: 0 0 7px #70bbff }
+  & .tn-years button[aria-pressed=true]:after { background: #70d1ff; box-shadow: 0 0 6px #49d1ff; height: 3px }
+  & .tn-rewind { position: absolute; right: 13%; bottom: 12%; display: grid; transform: rotate(-8deg) }
+  & .tn-rewind button { height: 33px; filter: drop-shadow(0 3px 3px #000) }
+  & .tn-rewind button:hover { filter: brightness(1.6) }
+  & .tn-rewind button:disabled { opacity: .32 }
+  & .tn-return { position: absolute; bottom: max(2%,env(safe-area-inset-bottom)); left: 1.5%; right: 1.5%; height: 34px; display: flex; justify-content: space-between; align-items: center; background: linear-gradient(#767679,#414145 43%,#222226 50%,#101012); border: 1px solid #888; border-bottom: 4px solid #272729; box-shadow: 0 1px #656566; border-radius: 9px 9px 4px 4px; text-shadow: 0 1px #000 }
+  & .tn-return button { display: grid; place-items: center; width: 16%; height: 100%; font-size: 12px }
+  & .tn-return button:last-child { border-left: 1px solid #777 }
+  & .tn-return button:hover { background: #fff2 }
+  & .tn-return button:first-child { border-right: 1px solid #777 }
+  & .tn-return strong { text-align: center }
+
+  /* Quick Look has its own native modal focus and Escape behavior. */
+  & .tn-quick[open] { margin: auto; inset: 0; border: 1px solid #888; width: min(92%,690px); height: min(80%,535px); font: inherit; border-radius: 12px; background: #181a1cf7; box-shadow: 0 12px 46px #000d,0 0 0 1px #ffffff80; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px; color: white; text-align: center; padding: 22px }
+  & .tn-quick .tn-object { width: min(26vh,38vw,180px) }
+  & .tn-quick h2 { font-size: 19px; color: white }
+  & .tn-quick p { font-size: 14px; color: #ebeff8; max-width: 340px; line-height: 1.7 }
+  & .tn-quick :is(button,a) { display: inline-block; color: white; margin: 9px 2px; padding: 5px 12px; background: linear-gradient(#686868,#303030); border-radius: 18px; font-size: 12px; border: 1px solid #999 }
+  & .tn-quick #tnDismiss { border-radius: 50%; padding: 0; width: 27px; height: 27px; position: absolute; left: 8px; top: 2px; font-size: 20px }
+  & .tn-quick::backdrop { background: #0003 }
+  & .tn-quick a[data-read] { background: linear-gradient(#669bd9,#134482); border-color: #b4d7f5 }
+  & .tn-quick :is(button,a):hover { filter: brightness(1.25); text-decoration: none }
+  & .tn-actions { white-space: nowrap }
+
+  @media (min-width:1000px) and (min-height:650px) {
+    & .tn-filepick button, & .tn-fmain .tn-desc { font-size: 14px }
+    & .tn-fmain .tn-desc { margin-inline: 24px }
+    & .tn-source span { padding-block: 4px }
+    & .tn-return { height: 41px }
+    & .tn-return button, & .tn-return strong { font-size: 14px }
+  }
+  @media (min-width:821px) and (max-height:630px) {
+    & .tn-portal { top: 27%; height: 57% }
+    & .tn-object { width: 16vh }
+  }
+  @media (max-width:820px) {
+    & .tn-rewind { display: none }
+    & .tn-portal { top: 29%; height: 56%; width: 74%; left: 41% }
+    & .tn-finder .tn-viewseg { margin-inline: 10px }
+    & .tn-source { min-width: 126px }
+    & .tn-source span { padding-left: 8px }
+  }
+  @media (max-width:670px), (max-height:440px) {
+    & .tn-source, & .tn-rewind { display: none }
+    & .tn-quick[open] { width: 96%; max-width: 96%; padding: 12px; gap: 5px }
+    & .tn-quick :is(button,a) { padding: 6px 8px; margin: 5px 0 }
+    & .tn-quick h2 { font-size: 17px }
+    & .tn-quick p { font-size: 13px }
+    & .tn-fmain .tn-desc { margin: 6px 10px 0; padding: 6px 0 0 }
+    & .tn-bar .tn-metal { min-width: 32px; height: 26px }
+    & .tn-return button { width: 22% }
+  }
+  @media (max-width:520px) {
+    & .tn-portal { left: 50%; width: 94%; top: 20%; height: 54% }
+    & .tn-years { left: 2%; right: 2%; width: auto; top: 75%; bottom: 14%; flex-direction: row; background: none }
+    & .tn-years button { font-size: 13px; padding: 0; text-align: center }
+    & .tn-years button:after { right: calc(50% - 9px); width: 18px; top: 92% }
+    & .tn-return { height: 42px }
+    & .tn-return strong { font-size: 12px }
+    & .tn-object { width: min(25vw,18vh) }
+    & .tn-quick .tn-object { width: 40vw }
+    & .tn-filepick button { font-size: 12px }
+    & .tn-fmain .tn-desc { min-height: 54px }
+    & .tn-stamp { font-size: 11px }
+  }
+  @media (max-height:520px) {
+    & .tn-portal { top: 21%; height: 63% }
+    & .tn-object { width: 16vh }
+    & .tn-return { bottom: 1%; height: 31px }
+    & .tn-fmain .tn-desc { min-height: 0; margin-top: 4px; padding-top: 3px }
+    & .tn-quick[open] { height: 92%; max-height: 96% }
+  }
+  @media (max-height:440px) {
+    & .tn-portal { top: 17%; height: 68% }
+    & .tn-object { width: 14vh }
+    & .tn-footline { display: none }
+    & .tn-years { top: 4%; bottom: 13% }
+    & .tn-list .tn-object { width: 18px }
+    & .tn-quick .tn-object { width: 26vh }
+    & .tn-filepick button { gap: 1px }
+    & .tn-fmain { justify-content: safe center }
+  }
+  @media (max-width:520px) and (max-height:520px) {
+    & .tn-portal { top: 9%; height: 66% }
+    & .tn-years { top: 75%; bottom: 11% }
+    & .tn-return { height: 29px }
+  }
+ }

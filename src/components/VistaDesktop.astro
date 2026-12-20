@@ -11,6 +11,7 @@ import aurora from '../assets/desktop/aurora.webp';
 import VistaIcon from './VistaIcon.astro';
 import TopNav from './TopNav.astro';
 import MacMenu from './MacMenu.astro';
+import TimeMachine from './TimeMachine.astro';
 import MacDock from './MacDock.astro';
 import FinderTools from './FinderTools.astro';
 import '../styles/desktop-browser.css';
@@ -57,6 +58,7 @@ const destinations = [
     } catch {}
   </script>
   <MacMenu />
+  <TimeMachine {posts} />
   <div class="desktop-shortcuts" aria-label="桌面图标">
     {shortcuts.map(item => <>
       <button class="desktop-shortcut" data-open={item.action} aria-haspopup={item.action==='computer' ? 'menu' : undefined}>

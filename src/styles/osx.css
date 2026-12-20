@@ -18,6 +18,9 @@
   --finder-blue: #dbe3ef;
   --dock-size: min(5vw,64px);
   --dock-gap: min(.17vw,2px);
+  /* A magnified Dock icon's reflection extends below the desktop. Restoring
+     focus to it after a modal closes must not scroll the menu bar offscreen. */
+  overflow: clip;
   --mac-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23666' stroke-width='2'%3E%3Ccircle cx='6' cy='6' r='4'/%3E%3Cpath d='m9 9 5 5'/%3E%3C/svg%3E");
   background: #241935 url('../assets/desktop/leopard.webp') center / cover;
   color: #141414;

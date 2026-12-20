@@ -18,7 +18,7 @@ export function setupDesktop(root: HTMLElement) {
   const panels = new Map(Array.from(center.querySelectorAll<HTMLElement>('[data-view]'), panel => [panel.dataset.view!, panel]));
   const views: Place[] = ['welcome'];
   let position = 0;
-  let macReady = false;
+  let mac: ReturnType<typeof setupMac> | undefined;
   const updateFolder = setupFolders(root);
   const windows = setupWindowManager(root, () => menus.dismiss(), () => void navigate(root.dataset.home!));
 
@@ -155,7 +155,7 @@ export function setupDesktop(root: HTMLElement) {
     root.querySelectorAll('[data-group-label]').forEach(el => el.textContent = readLocal('museum-group-' + skin) || 'WORKGROUP');
     root.classList.toggle('motion-off', readLocal('museum-motion-' + skin) === 'off');
     updateTitle();
-    if (skin === 'osx' && !macReady) { setupMac(root); macReady = true; }
+    if (skin === 'osx') mac ??= setupMac(root);
     const saved = !save || writeLocal('museum-desktop-skin', skin);
     if (save && saved) {
       const url = new URL(location.href);
@@ -163,6 +163,7 @@ export function setupDesktop(root: HTMLElement) {
         // A deliberate choice ends the shared preview, including on reload.
         url.searchParams.delete('skin');
         url.searchParams.delete('view');
+        if (url.searchParams.get('app') === 'time-machine') url.searchParams.delete('year');
         url.searchParams.delete('app');
         history.replaceState(history.state, '', url);
         const address = root.querySelector<HTMLInputElement>('#browser-address')!;
@@ -185,6 +186,10 @@ export function setupDesktop(root: HTMLElement) {
   if (windows.active() === 'center') {
     const params = new URLSearchParams(location.search);
     const view = isSkin(params.get('skin')) ? params.get('view') : null;
+    if (mac && params.get('app') === 'time-machine') {
+      void mac.timeMachine(params.get('year'));
+      return;
+    }
     if (previewApp(params.get('app'))) return;
     if (view === 'computer') open('computer');
     else if (view === 'desktop' || view === 'start' || view === 'system') {

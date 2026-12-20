@@ -13,6 +13,7 @@ import { getAboutPath, getArchivePath, getTagIndexPath } from '../lib/routes';
       <a href={getAboutPath()}>关于本站</a>
       <hr />
       <button data-open="appearance">系统偏好设置…</button>
+      <a href={getArchivePath()} data-open-time-machine aria-haspopup="dialog">进入 Time Machine</a>
       <button data-show-desktop>显示桌面</button>
     </div>
   </details>
@@ -97,7 +98,7 @@ import { getAboutPath, getArchivePath, getTagIndexPath } from '../lib/routes';
     </div>
   </details>
   <span class="mac-extras">
-    <a class="mac-extra" href={getArchivePath()} aria-label="Time Machine · 文章归档" title="Time Machine">
+    <a class="mac-extra" data-open-time-machine aria-haspopup="dialog" href={getArchivePath()} aria-label="Time Machine · 年代归档" title="Time Machine">
       <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M2 8a6 6 0 1 1 1 3M0 6l2 3 2-3M8 4v4l3 1"/></svg>
     </a>
     <button data-open="network" title="网络" aria-label="网络">

@@ -10,7 +10,7 @@ import { getAboutPath, getArchivePath, getPostPath, getTagIndexPath } from '../l
 <a data-mac-only data-dock="iPhoto" href={getArchivePath('怀旧物件')} aria-label="iPhoto · 怀旧物件"><i class="dock-image"></i></a>
 <a data-mac-only data-dock="iTunes" href={getArchivePath('怀旧音乐')} aria-label="iTunes · 怀旧音乐"><i class="dock-image"></i></a>
 <button data-mac-only data-dock="Spaces" data-show-desktop aria-label="Spaces · 显示桌面"><i class="dock-image spaces-icon"></i></button>
-<a data-mac-only data-dock="Time Machine" href={getArchivePath()} aria-label="Time Machine · 按年代查看归档"><i class="dock-image" data-leopard="clock"></i></a>
+<a data-mac-only data-dock="Time Machine" data-open-time-machine aria-haspopup="dialog" href={getArchivePath()} aria-label="Time Machine · 按年代查看归档"><i class="dock-image" data-leopard="clock"></i></a>
 <button data-mac-only data-dock="系统偏好设置" data-open="appearance" aria-label="系统偏好设置"><i class="dock-image" data-leopard="prefs"></i></button>
 <span data-mac-only class="dock-divider" aria-hidden="true"></span>
 <a data-mac-only data-dock="标签索引" href={getTagIndexPath()} aria-label="标签索引"><i class="dock-image" data-leopard="site"></i></a>
