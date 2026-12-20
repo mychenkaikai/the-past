@@ -68,7 +68,8 @@ const fullTitle = `${title} | 怀旧数字博物馆`;
       }
       try {
         if (localStorage.getItem('crt_enabled') === 'true') document.documentElement.dataset.crt = 'on';
-        if (localStorage.getItem('museum-desktop-skin') === 'osx') {
+        const preview = new URLSearchParams(location.search).get('skin');
+        if ((preview || localStorage.getItem('museum-desktop-skin')) === 'osx') {
           loadMacImages();
         } else if (!navigator.connection?.saveData) {
           document.addEventListener('DOMContentLoaded', () => {

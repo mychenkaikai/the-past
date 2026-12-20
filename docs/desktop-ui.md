@@ -1,6 +1,6 @@
 # 桌面、资源管理器和系统属性
 
-桌面仍以 Vista 为初始外观，沿用本地保存的主题。点击计算机打开磁盘和文件夹，右键或长按计算机选择「属性」。键盘焦点在计算机上时也可以按 Alt + Enter，或按 Shift + F10 展开菜单。文章区保留浏览器原生右键菜单。
+桌面仍以 Vista 为初始外观，沿用本地保存的主题。Windows 98 桌面上用鼠标单击选中、双击打开，触屏和其余主题单击即可打开。进入计算机可查看磁盘和文件夹，右键或长按计算机选择「属性」。键盘焦点在计算机上时也可以按 Alt + Enter，或按 Shift + F10 展开菜单。文章区保留浏览器原生右键菜单。
 
 | 桌面 | 查看配置 | 界面字体 |
 | --- | --- | --- |
@@ -11,6 +11,15 @@
 | Mac OS X 10.5.8 | 苹果菜单 → 关于本机 → 更多信息，右键 Macintosh HD → 显示简介 | Lucida Grande 和系统可用的中文字体 |
 
 Windows 版还能从「开始」打开系统属性和控制面板。「运行」只识别站内列出的命令，例如 `sysdm.cpl`、`desk.cpl` 和 `devmgmt.msc`，不执行输入的脚本或系统命令。桌面背景、模拟计算机名、工作组和动画偏好保存在当前浏览器。设备、磁盘和性能评分是为主题选配的示例数据。更新、还原和远程连接仅展示状态。模拟关机只覆盖当前页面，点「启动桌面」即可返回。
+
+## Windows 98 第二版的对照与取舍
+
+- [原版桌面](https://guidebookgallery.org/pics/gui/desktop/empty/win98se.png)在 640 × 480 下按 75 像素网格纵向排列。左上角是「我的电脑」，快速启动栏单独使用 16 像素图标。屏幕高度决定每列能放几个图标。
+- [开始菜单](https://guidebookgallery.org/pics/gui/system/managers/applicationmanager/win98se-1-1.png)保留 Windows Update、程序、收藏夹、文档、设置、查找、帮助、运行、注销、关闭系统。桌面设置可从「设置」子菜单或桌面右键的「属性」进入。程序和收藏夹指向站内功能。
+- [我的电脑](https://guidebookgallery.org/pics/gui/system/managers/filemanager/win98se.png)按参考图排布菜单、工具栏、地址栏、左侧说明、八个图标和底部状态栏。[简体中文系统属性](https://forum.winworldpc.com/uploads/editor/f8/xhv338hf3mid.png)用于核对常规页、显示器和按钮。不同语言和安装选项的图标总数、文字和菜单有差异。
+- 欢迎窗口采用[Windows 98 的目录和介绍双栏布局](https://tecnoblog.net/comunidade/t/quem-se-lembra-do-windows-98/92223)。选读和文章列表、模拟磁盘、Outlook Express 中的站内链接属于本站内容。保留 IE6 阅读器。桌面不提供真实系统服务、收发邮件或写磁盘。文件工具栏的破坏性和不可用操作保持禁用。
+- 访问首页时可使用 `?skin=win98&view=desktop`、`?skin=win98&view=start`、`?skin=win98&view=computer`、`?skin=win98&view=system` 直接对照。链接只指定本次打开时的外观，不改动保存的桌面。
+- [图标来源及位深](../public/icons/desktop/SOURCES.md)列出用于核对的档案。桌面与文件夹取 32 像素原图，菜单使用独立的调色板版本，均按整数像素放置。
 
 ## 维护入口
 

@@ -38,8 +38,14 @@ function tabs(skin: Skin, current: Page) {
 }
 
 function general(skin: Skin, pc: Machine) {
+  if (skin === 'win98') return `<div class="classic-general">
+    <div>${logo(skin)}</div>
+    <div><p>系统:</p><p>Microsoft Windows 98<br>第二版<br>4.10.2222 A</p>
+      <p>注册为:</p><p>时光访客<br>怀旧数字博物馆（模拟配置）</p>
+      <p>计算机:</p><p>GenuineIntel<br>${pc.cpu}<br>${pc.ram} RAM</p></div>
+  </div>`;
   const version = skin === 'xp' ? 'Professional<br>版本 2002<br>Service Pack 3'
-    : skin === 'win2000' ? 'Professional<br>版本 5.00.2195<br>Service Pack 4' : '第二版<br>4.10.2222 A';
+    : 'Professional<br>版本 5.00.2195<br>Service Pack 4';
   return `<div class="classic-general">
     <div>${logo(skin)}</div>
     <div><p>系统：</p><p class="indent">Microsoft ${pc.os}<br>${version}</p>
@@ -118,7 +124,7 @@ function sheet(page: Page, skin: Skin, pc: Machine): string {
       <fieldset><legend>启动和故障恢复</legend><p>默认操作系统　${pc.os} ${pc.edition}</p></fieldset>`;
     case 'users': return `<p>存储在这台计算机上的配置文件</p><div class="system-list"><b>时光访客</b>　本地配置文件</div>
       <p>桌面　${pc.os}</p><p>计算机名　<span data-pc-name></span></p>${link('name','计算机标识…')}`;
-    case 'updates': return `<h3>${skin==='osx' ? '软件更新' : '自动更新'}</h3>
+    case 'updates': return `<h3>${skin==='osx' ? '软件更新' : skin==='win98' ? 'Windows Update' : '自动更新'}</h3>
       <p>当前展示的是 ${pc.os} ${pc.edition} ${pc.version}。</p><p>此桌面是网页模拟，系统更新服务未连接。</p>`;
     case 'remote': return `<fieldset><legend>远程协助</legend><p>远程协助已关闭。</p></fieldset>
       <fieldset><legend>远程桌面</legend><p>计算机名　<span data-pc-name></span></p>
@@ -151,15 +157,19 @@ export function setupProperties(root: HTMLElement, windows: WindowManager, openP
   let draft = {name:'',group:'',motion:true};
   let dirty = false;
   const close = () => windows.close('system');
-  const message = (text: string) => { body.querySelector('[data-sys-status]')!.textContent = text; };
+  const message = (text: string) => {
+    const status = body.querySelector<HTMLElement>('[data-sys-status]')!;
+    status.textContent = text;
+    status.classList.add('has-message');
+  };
   function display(next: Page) {
     const overview = next==='general' && (skin==='vista' || skin==='osx');
     const tabbed = sheets[skin].includes(next);
     const pc = machines[skin];
     page = next;
     const title = overview ? skin === 'osx' ? '关于本机' : '系统' :
-      tabbed ? '系统属性' : next==='disk' ? skin==='osx' ? 'Macintosh HD 简介' : '本地磁盘 (C:) 属性' :
-      next==='updates' && skin==='osx' ? '软件更新' : tabNames[next];
+      tabbed ? (skin==='win98'?'系统 属性':'系统属性') : next==='disk' ? skin==='osx' ? 'Macintosh HD 简介' : '本地磁盘 (C:) 属性' :
+      next==='updates' && skin==='osx' ? '软件更新' : next==='updates' && skin==='win98' ? 'Windows Update' : tabNames[next];
     root.querySelectorAll('[data-system-title],[data-system-task-title]').forEach(el => el.textContent = title);
     root.querySelector('[data-system-task]')!.setAttribute('aria-label',title);
     frame.dataset.page = next;
@@ -173,7 +183,7 @@ export function setupProperties(root: HTMLElement, windows: WindowManager, openP
       <div class="sys-actions">
         ${trail.length ? '<button type="button" data-return>返回</button>':''}
         <button type="submit">确定</button><button type="button" data-cancel>取消</button>
-        ${tabbed || next==='name' ? '<button type="button" data-apply>应用(A)</button>':''}
+        ${(tabbed && skin!=='win98') || next==='name' ? '<button type="button" data-apply>应用(A)</button>':''}
       </div></form>`;
     body.querySelectorAll('[data-pc-name]').forEach(el => el.textContent = draft.name);
     body.querySelectorAll('[data-pc-group]').forEach(el => el.textContent = draft.group);

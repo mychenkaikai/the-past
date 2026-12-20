@@ -1,0 +1,403 @@
+/* Simplified Chinese Windows 98 SE shell, 96 dpi. 640x480 is a desktop mode. */
+#desktop-shell:not([data-desktop-skin=win98]) :is([data-win98-only],[data-icon98]) { display:none !important }
+#desktop-shell[data-desktop-skin=win98][data-ie6] {
+  --bar-height:28px;
+  --desktop-window-top:clamp(2px, 8vh,90px);
+  --shell98:url('../assets/desktop/win98-shell.png');
+  --sky98:radial-gradient(ellipse at 39% 25%,#fff9,transparent 38%),linear-gradient(140deg,#79b0e4,#ddeeff 45%,#fff 72%);
+  font:12px/1.2 var(--ui-font);
+  & [data-icon98] {
+    display:inline-block;flex:none;vertical-align:middle;position:relative;
+    width:32px;height:32px;background:var(--shell98) var(--icon-x) 0 no-repeat;
+    image-rendering:pixelated;pointer-events:none;
+  }
+  & .shortcut98::after {
+    content:'';position:absolute;inset:0;background:var(--shell98) -320px 0 no-repeat;
+  }
+  & :is(.vista-taskbar,.window-caption,.fly98,.location98,.status98,.outlook98,.explorer-logo98) [data-icon98] {
+    width:16px;height:16px;background-position:var(--icon-x) -32px;
+  }
+  & .desktop-shortcuts {
+    position:absolute;inset:0 auto var(--bar-height) 0;display:grid;
+    grid-auto-flow:column;grid-auto-columns:75px;
+    grid-template-rows:repeat(auto-fill,75px);align-content:start;align-items:start;gap:0;
+    pointer-events:none;
+  }
+  & .desktop-shortcuts .desktop-shortcut {
+    margin:0;padding:2px 0 0;width:74px;min-height:0;height:auto;border:0;
+    pointer-events:auto;justify-content:flex-start;gap:0;align-items:center;outline:0;
+    color:white;text-decoration:none;text-align:center;text-shadow:none;background:transparent;box-shadow:none;
+    font:12px/14px var(--ui-font);cursor:default;user-select:none;-webkit-touch-callout:none;
+    & > :not([data-icon98],span) {display:none}
+    & span {color:inherit;max-width:74px;white-space:normal;padding:0 2px;margin-top:4px;background:none;outline:none;text-shadow:none}
+    &:is([data-picked],[data-context-active],:focus-visible) span {background:navy;outline:1px dotted #fff}
+    &:is([data-picked],[data-context-active]) [data-icon98] {filter:brightness(.7) sepia(.24) hue-rotate(192deg)}
+    &[data-open=appearance] {display:none}
+  }
+
+  /* Start button, two separator grips and a recessed notification area. */
+  & .vista-taskbar {
+    height:var(--bar-height);background:var(--ie-face);border:0;box-shadow:inset 0 1px #ddd,inset 0 2px white;
+    padding:2px 2px 0;gap:0;backdrop-filter:none;align-items:center;color:black
+  }
+  & .vista-taskbar .start-button {
+    width:54px;height:22px;padding:0 5px 0 2px;gap:3px;border:0;box-shadow:var(--ie-button);
+    color:black;background:var(--ie-face);border-radius:0;
+    &[aria-expanded=true] {box-shadow:var(--ie-sunken);padding:1px 3px 0 4px;}
+    & .start-label {font:bold 12px/14px var(--ui-font);white-space:nowrap;}
+    & .start-orb {display:none}
+  }
+  & .vista-taskbar .quick-launch {display:none}
+  & .quick98 {
+    display:flex;align-items:center;padding-left:6px;gap:0;margin-left:4px;
+    height:22px;position:relative;border-left:2px groove white;
+    &::before {content:'';width:3px;height:20px;box-shadow:var(--ie-raised);position:absolute;left:1px;}
+    &::after {content:'';width:5px;height:20px;margin:0 4px;box-shadow:var(--ie-raised),-2px 0 white,-3px 0 gray}
+    & :is(a,button) {display:grid;place-items:center;width:23px;height:22px;border:0;padding:0;border-radius:0}
+    & :is(a,button):hover {box-shadow:var(--ie-raised);background:none}
+    & :is(a,button):active {box-shadow:var(--ie-sunken)}
+  }
+  & .vista-taskbar .taskbar-window {
+    flex:0 1 155px;min-width:0;border:0;height:22px;margin-right:3px;gap:3px;
+    padding:1px 4px;box-shadow:var(--ie-button);border-radius:0;cursor:default;
+    &.active {box-shadow:var(--ie-sunken);padding:2px 3px 0 5px;color:black}
+    & > :is(.pc-caption-icon,.windows-era-icon,.browser-icon) {display:none}
+  }
+  & .vista-taskbar .system-tray {
+    display:flex;align-items:center;min-width:101px;height:22px;border:0;box-shadow:var(--ie-sunken);padding:0 4px;gap:2px;
+    & .tray-language {display:none}
+    & button {display:grid;place-items:center;padding:0;border:0;height:20px;min-width:16px;width:auto;}
+    & .network-tray, & .volume-tray svg {display:none}
+    & [data-tray=calendar] {flex:1}
+  }
+
+  /* Start menu. The 24px drawings sit inside 32px ICO canvases. */
+  & .start-menu {
+    bottom:calc(var(--bar-height) - 2px);width:194px;max-width:100%;padding:3px;
+    display:block;overflow:visible;height:auto;max-height:none;box-shadow:var(--ie-button);
+    &::before,& > :not(.start98) {display:none}
+    & :is(button,a) {
+      color:#000;border:0;border-radius:0;padding:0;box-shadow:none;cursor:default;
+      display:flex;align-items:center;gap:9px;min-height:0;width:100%;text-align:left;
+      white-space:nowrap;line-height:1.15;
+    }
+    & :is(button,a):is(:hover,:focus-visible,[aria-expanded=true]) {background:navy;color:white;outline:0}
+    & hr {border:0;border-top:2px groove white;margin:3px 1px;box-shadow:none}
+  }
+  & .start98 {display:grid;grid-template-columns:21px minmax(0,1fr);gap:2px}
+  & .stripe98 {
+    overflow:hidden;display:flex;align-items:end;justify-content:center;
+    background:linear-gradient(#000080 45%,#0000ef 96%);color:white;
+    & b {font:bold 18px/21px Arial,sans-serif;letter-spacing:-1px;writing-mode:vertical-rl;transform:rotate(180deg);padding-top:5px}
+    & b span {font-weight:400;letter-spacing:-1px}
+  }
+  & .root98 {
+    max-height:calc(100dvh - var(--bar-height) - 5px);overflow:auto;scrollbar-width:thin;
+    & > button {height:32px}
+    & [data-icon98=recent] {top:1px}
+    & [data-branch]::after {content:'';border:4px solid transparent;border-left:5px solid currentColor;margin-left:auto}
+  }
+  & .fly98 {
+    position:absolute;left:calc(100% - 6px);padding:3px;box-shadow:var(--ie-button);
+    background:var(--ie-face);min-width:160px;z-index:1;max-height:calc(100dvh - 42px);overflow:auto;
+    & :is(a,button) {gap:0;height:20px;padding:0 18px 0 2px;}
+    & [data-icon98] {margin-right:5px}
+  }
+
+  /* Common window chrome. */
+  & [data-window=center] {
+    padding:4px;border:0;box-shadow:inset 1px 1px #c0c0c0,inset -1px -1px black,inset 2px 2px white,inset -2px -2px gray;
+    & .aero-titlebar {height:18px;margin-bottom:1px}
+    & .window-caption {gap:2px; & > :is(.pc-caption-icon,.windows-era-icon) {display:none}}
+    & .caption-buttons {gap:0;margin:0}
+    & .caption-buttons button {width:16px;height:14px;box-shadow:var(--ie-button)}
+    & .caption-buttons .close-button {margin-left:2px;font:bold 16px/12px Arial}
+    & .caption-buttons button:active {box-shadow:var(--ie-sunken)}
+    & .caption-buttons .minimize-mark {width:6px;height:2px;margin:5px 3px 0 0}
+    & .caption-buttons .maximize-mark {width:9px;height:9px;border-top-width:2px}
+  }
+  & [data-window=center] .window-caption i {top:1px}
+  & [data-window=center][data-inactive] .window-caption {color:#c0c0c0}
+  & .desk-popup {min-width:140px}
+  & .desk-popup button {padding:3px 18px;cursor:default}
+  & .desk-popup button:hover {background:navy;color:white}
+
+  & [data-exit-dialog98] {
+    width:min(324px,98vw);margin:auto;padding:3px;background:#c0c0c0;box-shadow:var(--ie-button);
+    color:black;border:0;font:12px var(--ui-font);
+    &::backdrop {background:#0002}
+    & header {display:flex;align-items:center;justify-content:space-between;padding:0 2px;height:18px;background:linear-gradient(90deg,navy,#1084d0);color:#fff;font-weight:bold}
+    & header button {width:16px;height:14px;font:bold 14px/12px Arial}
+    & form > div {display:flex;gap:15px;padding:16px 12px 4px}
+    & label {display:block;line-height:22px}
+    & p {margin:0 0 8px}
+    & form > p {margin-left:59px;color:#333}
+    & footer {display:flex;gap:6px;justify-content:end;padding:5px 8px}
+    & button {color:black;box-shadow:var(--ie-button);border:0;border-radius:0;background:silver}
+    & footer button {width:75px;height:23px}
+    & footer button:active {box-shadow:var(--ie-sunken)}
+  }
+}
+@media(max-width: 480px) {
+  #desktop-shell[data-desktop-skin=win98][data-ie6] {
+    & .fly98 {left:min(97%,100vw - 184px);width:min(182px,96vw)}
+    & .root98 button {height:35px}
+    & .fly98 :is(a,button) {height:30px}
+    & .quick98 {display:none}
+    & .vista-taskbar .system-tray {min-width:0}
+    & .vista-taskbar .system-tray .schedule98 {display:none}
+  }
+}
+
+
+/* The 98 welcome application is a compact launch window. Use the same
+   reading links (and the same prerendered articles) as the other desktops. */
+#desktop-shell[data-desktop-skin=win98][data-ie6] {
+  & [data-panel=welcome]:not(.maximized) {
+    --intro-width:min(482px,100% - 12px);
+    --intro-height:min(346px,100% - var(--bar-height) - 12px);
+    width:var(--intro-width);height:var(--intro-height);max-height:none;
+    left:round(down,calc((100% - var(--intro-width)) / 2),1px);
+    top:round(down,calc((100% - var(--intro-height) - var(--bar-height)) / 2),1px);
+    & :is([data-minimize],[data-maximize]) {display:none}
+  }
+  & [data-panel=welcome] {
+    & > :is(.navigation-bar,.window-status) {display:none}
+    & .window-interior {border:0;background:white;box-shadow:none;min-height:0}
+    & [data-view=welcome] {
+      min-height:100%;display:grid;grid-template-columns:37.5% minmax(0,1fr);
+      grid-template-rows:80px auto 1fr auto;text-align:left;color:#111;
+      background:radial-gradient(ellipse at 80% 75%,#f4f8ff,transparent 48%),
+        url('../assets/desktop/sky98.svg') top left/100% 100% no-repeat,white;
+    }
+    & .welcome98-art {
+      grid-column:1/-1;position:relative;
+      &::before {content:'';position:absolute;top:44px;left:0;right:0;height:1px;
+        background:linear-gradient(to right,#ff290b 20%,#ffbf00 35%,#71b227 51%,#0081de 68%,#0e7ec600)}
+      & div {position:absolute;left:35px;top:33px;color:#000;font:bold 24px/1 Arial,sans-serif;letter-spacing:-1.65px}
+      & small {display:block;font:14px/12px Arial,sans-serif;letter-spacing:-.9px}
+      & span {font-weight:normal;letter-spacing:-1px}
+      & i {position:absolute;left:56px;top:-20px}
+    }
+    & .welcome-banner {position:static;grid-column:2;grid-row:2;min-height:0;background:none;border:none;padding:3px 13px 0 15px}
+    & .welcome-landscape,& .desktop-search {display:none}
+    & .welcome-copy .museum-title {font:bold 18px/1.3 var(--reading-font);color:black;letter-spacing:0;margin:0 0 6px}
+    & .welcome-copy p {font:12px/1.55 var(--ui-font);color:#141414;max-width:none}
+    & .welcome-links {
+      grid-column:1;grid-row:2/4;display:flex;flex-direction:column;align-self:start;gap:0;
+      padding:0;margin:0;border:0;
+      & > strong {color:white;background:black;line-height:16px;font-size:12px;height:16px;font-weight:400;letter-spacing:2px;padding-left:12px}
+      & :is(button,a) {
+        display:flex;flex-direction:row;align-items:center;justify-content:start;width:100%;margin:0;padding:0 7px;
+        border:0;border-radius:0;border-bottom:1px solid #aaa;border-left:4px solid #2686d4;
+        height:26px;color:#111;text-decoration:none;background:none;box-shadow:0 1px #fffa;
+        font:bold 13px var(--reading-font);
+        &:hover,&:focus-visible {background:#000080;color:white}
+      }
+      & :nth-child(3) {border-left-color:#ed3a18}
+      & :nth-child(4) {border-left-color:#71ae34}
+      & :nth-child(5) {border-left-color:#efb500}
+      & .welcome-link strong {font:inherit}
+      & small,& .windows-era-icon {display:none}
+    }
+    & .reading-list {
+      grid-column:2;grid-row:3;min-width:0;padding:6px 13px 1px 15px;
+      & .list-heading {display:flex;justify-content:space-between;height:22px}
+      & .list-heading::after,& svg,& em,& small {display:none}
+      & h2 {font:bold 12px var(--ui-font);color:#111}
+      & .list-heading button {font:12px var(--ui-font);color:navy;text-decoration:underline;padding:2px 0}
+      & li {border:0}
+      & li a {display:block;min-height:0;padding:5px 0;font:13px/1.35 var(--reading-font);color:#0000b0;text-decoration:underline;border:0;border-radius:0}
+      & li a:hover {background:none;color:#b10000}
+    }
+    & .welcome-bottom {
+      grid-column:1/-1;grid-row:4;justify-content:space-between;
+      background:none;min-height:0;border:none;padding:7px 10px 8px 12px;font:12px var(--ui-font);color:#000;
+      & > :not([data-win98-only]) {display:none}
+      & label {display:flex;align-items:center;white-space:nowrap}
+      & input {appearance:none;width:13px;height:13px;border-radius:0;margin-right:5px;box-shadow:var(--ie-field);background:white;}
+      & input:checked::before {display:block;content:'';width:7px;height:4px;border:2px solid black;border-right:0;border-top:0;transform:translate(3px,3px) rotate(-45deg)}
+      & button {width:82px;height:24px;box-shadow:var(--ie-button);background:silver;border-radius:0;border:0}
+      & button:active {box-shadow:var(--ie-sunken)}
+    }
+  }
+}
+@media (max-width:639px) {
+  #desktop-shell[data-desktop-skin=win98][data-ie6] [data-panel=welcome]:not(.maximized) {
+    --intro-height:min(380px,100% - 113px);
+    top:max(78px, calc((100% - var(--intro-height) - var(--bar-height)) / 2));
+    & .welcome98-art div {left:18px}
+    & .welcome-copy .museum-title {font-size:16px}
+    & .reading-list {padding-left:10px;padding-right:6px}
+    & .welcome-links :is(a,button) {height:32px}
+    & .reading-list li a {padding:8px 0}
+    & .welcome-bottom {padding:7px}
+  }
+}
+@media (max-height:435px) {
+  #desktop-shell[data-desktop-skin=win98][data-ie6] [data-panel=welcome]:not(.maximized) {
+    --intro-height:calc(100% - var(--bar-height) - 10px);top:5px;
+    & [data-view=welcome] {grid-template-rows:58px auto 1fr auto}
+    & .welcome98-art div {top:15px}
+    & .welcome98-art::before {top:26px}
+    & .welcome-copy p {display:none}
+    & .welcome-links :is(a,button) {height:24px}
+    & .reading-list li a {padding:4px 0}
+  }
+}
+
+
+/* 552 × 392, including the four-pixel frame. Each band has its own grip. */
+#desktop-shell[data-desktop-skin=win98][data-ie6] {
+  & [data-folder-shell] {
+    & > :is(.navigation-bar,.explorer-menu,.window-interior,.window-status) {display:none}
+    &:not(.maximized) {
+      --folder-w:min(552px,100% - 10px);
+      --folder-h:min(392px,100% - var(--bar-height) - 10px);
+      width:var(--folder-w);height:var(--folder-h);max-height:none;
+      top:round(down,calc((100% - var(--folder-h) - var(--bar-height)) / 2),1px);
+      left:round(down,calc((100% - var(--folder-w)) / 2),1px);
+    }
+  }
+  & .explorer98 {
+    flex:1;min-height:0;display:flex;flex-direction:column;color:black;background:silver;
+    & :is(a,button,summary) {font:12px/1.2 var(--ui-font);cursor:default;border:0;border-radius:0;color:black;text-decoration:none;padding:0;box-shadow:none;background:none}
+    & :is(button,a,summary):focus-visible {outline:1px dotted currentColor;outline-offset:-2px}
+    & .bar98 {flex:none;display:flex;align-items:center;border:1px solid;border-color:white gray gray white;height:24px;user-select:none}
+    & .bar98::before {flex:none;content:'';margin:2px 5px 2px 2px;width:3px;height:calc(100% - 4px);box-shadow:var(--ie-raised)}
+    & .bar98 > button:hover:enabled,& .menu98 summary:hover {box-shadow:var(--ie-raised)}
+    & .bar98 > button:active:enabled,& .menu98 details[open] summary {box-shadow:var(--ie-sunken)}
+    & .menu98 {position:relative;z-index:3}
+    & .menu98 summary {list-style:none;line-height:21px;padding:0 7px}
+    & .menu98 summary::-webkit-details-marker {display:none}
+    & .menu98 details {position:relative}
+    & .menu98 details div {
+      position:absolute;left:0;top:100%;padding:3px;width:146px;box-shadow:var(--ie-button);background:silver;
+      & :is(a,button) {display:block;padding:4px 6px 4px 20px;width:100%;text-align:left}
+      & :is(a,button):hover {background:navy;color:white}
+      & [aria-pressed=true]::before {content:'✓';position:absolute;left:9px}
+      & hr {border:0;border-top:2px groove white;margin:3px}
+    }
+    & .explorer-logo98 {width:40px;height:22px;background:black;display:grid;place-items:center;margin-left:auto;border-left:2px groove white}
+    & .tools98 {height:42px;margin-block:1px}
+    & .tools98 > :is(button,i) {flex:none}
+    & .tools98 button:not(.arrow98,[data-op98=more]) {
+      height:38px;width:54px;display:grid;justify-items:center;align-items:center;
+      &::before {content:'';width:24px;height:20px;display:block;background:url('../assets/desktop/bar98.svg') var(--tool-x,0) 0/192px 20px no-repeat;image-rendering:pixelated}
+      &:disabled {color:#808080;text-shadow:1px 1px white}
+      &:disabled::before {opacity:.52;filter:drop-shadow(1px 1px white)}
+    }
+    & .tools98 [data-op98=forward] {--tool-x:-24px}
+    & .tools98 [data-op98=up] {--tool-x:-48px}
+    & .tools98 [data-op98=cut] {--tool-x:-72px}
+    & .tools98 [data-op98=copy] {--tool-x:-96px}
+    & .tools98 [data-op98=paste] {--tool-x:-120px}
+    & .tools98 [data-op98=undo] {--tool-x:-144px}
+    & .tools98 [data-op98=delete] {--tool-x:-168px}
+    & .tools98 i {width:2px;height:36px;background:gray;border-right:1px solid white;margin:0 3px}
+    & .tools98 .arrow98 {width:12px;height:38px}
+    & .tools98 [data-op98=more] {font:bold 14px Arial;align-self:start;width:17px;height:38px;display:flex;justify-content:center;margin-left:auto}
+    & .arrow98::after {content:'';display:block;width:0;height:0;border:4px solid transparent;border-bottom:0;border-top:4px solid black;margin:auto}
+    & .location98 {height:24px;margin-bottom:2px}
+    & .location98 > button {
+      flex:1;display:flex;align-items:center;gap:4px;background:white;margin:0 3px 0 5px;padding:2px 2px 2px 3px;
+      box-shadow:var(--ie-field);height:21px;text-align:left;
+      & .arrow98 {display:flex;width:16px;height:17px;margin-left:auto;background:silver;box-shadow:var(--ie-button)}
+    }
+    & .pane98 {
+      display:flex;flex:1;min-height:0;background:white;box-shadow:var(--ie-field);
+      padding:2px;margin-top:2px;
+    }
+    & aside {
+      flex:none;width:146px;padding:15px 0 0;
+      background:linear-gradient(135deg,transparent 28%,white 68%),url('../assets/desktop/sky98.svg') left top/220px 140px no-repeat;
+      overflow:hidden;
+      & i {display:block;margin:0 0 3px 15px}
+      & h2 {font:bold 21px/1.21 var(--reading-font);margin:0;padding:3px 2px 7px 15px;color:black;
+        background:linear-gradient(90deg,#f00,#ffc700,#65bd33,#0874e7) left bottom/100% 1px no-repeat;overflow-wrap:anywhere}
+      & p {margin:21px 8px 4px 15px;line-height:1.3}
+    }
+    & .files98 {flex:1;min-width:0;overflow:auto;padding:2px 8px 0 15px;overscroll-behavior:contain}
+    & .shell98-folder {display:grid;grid-template-columns:repeat(auto-fill,75px);grid-auto-rows:minmax(75px,max-content);align-items:start}
+    & .shell98-folder > :is(button,a) {
+      width:75px;display:flex;flex-direction:column;align-items:center;gap:4px;user-select:none;
+      & > span {text-align:center;padding:0 2px;max-width:100%;overflow-wrap:anywhere}
+      &:focus-visible {outline:0}
+      &:is(:focus-visible,[data-context-active]) > span {outline:1px dotted #000}
+      &[data-picked] > span {background:navy;color:white;outline:1px dotted white}
+      &[data-picked] [data-icon98] {filter:brightness(.7) sepia(.26) hue-rotate(190deg)}
+    }
+    & .status98 {display:grid;grid-template-columns:44% 29% 1fr;gap:1px;flex:none;height:18px;margin-top:3px;overflow:hidden}
+    & .status98 span {display:flex;gap:4px;align-items:center;min-width:0;overflow:hidden;white-space:nowrap;padding:0 3px;box-shadow:var(--ie-sunken)}
+    &[data-hide-toolbar] .tools98,&[data-hide-status] .status98 {display:none}
+    &[data-list] .shell98-folder {
+      display:flex;flex-direction:column;gap:3px;
+      & > :is(button,a) {width:100%;min-height:18px;flex-direction:row;align-items:center}
+      & [data-icon98] {height:16px;width:16px;background-position:var(--icon-x) -32px}
+    }
+    & .outlook98 {
+      & strong {display:block;background:gray;color:white;padding:6px;font:bold 16px var(--reading-font)}
+      & div,& a {display:grid;grid-template-columns:22px 34% auto;padding:4px}
+      & div {background:silver;box-shadow:var(--ie-button)}
+      & div b:first-child {grid-column:2}
+      & a:hover {background:navy;color:white}
+    }
+  }
+}
+@media(max-width:620px) {
+  #desktop-shell[data-desktop-skin=win98][data-ie6] .explorer98 {
+    & .tools98 button:not(.arrow98,[data-op98=more]) {width:42px}
+    & .menu98 summary {padding-inline:4px}
+    & .menu98 details:nth-last-of-type(-n+2) div {left:auto;right:0}
+  }
+}
+@media(max-width:490px) {
+  #desktop-shell[data-desktop-skin=win98][data-ie6] .explorer98 {
+    & .tools98 :is([data-op98=cut],[data-op98=paste],[data-op98=undo],[data-op98=delete]),
+    & .tools98 i:not(:first-of-type),& .explorer-logo98,& aside {display:none!important}
+    & .menu98 summary {padding-inline:2px}
+    & .menu98::before {display:none}
+    & .files98 {padding-left:3px}
+    & .status98 {grid-template-columns:1fr 1fr}
+    & .status98 [data-info98] {display:none}
+    & .shell98-folder {justify-content:space-evenly}
+  }
+}
+
+
+/* General page of the simplified Chinese 98 SE property sheet. */
+#desktop-shell[data-desktop-skin=win98] .property-window:not([data-page=run]) {
+  --sheet-width:431px;
+  --h:min(454px,var(--space) - 6px);
+  padding:3px;
+  & > header {height:18px}
+  & > header .property-buttons button {width:16px;height:14px;min-width:16px;min-height:14px}
+  & form {padding:9px 6px 6px}
+  & .tab-strip button {
+    height:17px;min-width:48px;padding:0 5px;line-height:16px;
+    &[data-sheet=devices] {width:70px}
+    &[data-sheet=profiles] {width:84px}
+    &[aria-selected=true] {height:20px;outline:1px dotted black;outline-offset:-4px}
+  }
+  & [data-sys-status] {margin:0;min-height:0;}
+  &[data-page=general] [data-sys-status]:not(.has-message) {display:none}
+  & .sys-actions {padding-top:6px;gap:6px}
+  & .sys-actions button {width:75px;height:21px;padding:0}
+  & .sys-page {box-shadow:inset 1px 1px white,inset -1px -1px black,inset -2px -2px gray}
+  &[data-page=general] .sys-page {padding:0}
+  & .classic-general {
+    grid-template-columns:50% minmax(0,1fr);padding-top:17px;
+    font:12px/17px SimSun,"宋体",var(--ui-font);
+    & .computer-art {display:block;width:114px;height:109px;max-width:92%;margin-top:21px}
+    & p {margin:0;line-height:17px}
+    & p:nth-child(even) {margin-left:2px}
+    & p:nth-child(5) {margin:28px 0 3px}
+    & p:last-child {line-height:20px}
+  }
+}
+@media(max-width:409px) {
+  #desktop-shell[data-desktop-skin=win98] .property-window:not([data-page=run]) .classic-general {
+    grid-template-columns:40% minmax(0,1fr);
+    & .computer-art {height:auto;aspect-ratio:114/109}
+  }
+}

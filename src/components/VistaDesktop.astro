@@ -1,5 +1,6 @@
 ---
 import DisplayOptions from './DisplayOptions.astro';
+import Win98Explorer from './Win98Explorer.astro';
 import ExplorerMenu from './ExplorerMenu.astro';
 import ComputerPanel from './ComputerPanel.astro';
 import DesktopStart from './DesktopStart.astro';
@@ -16,17 +17,19 @@ import '../styles/ie6.css';
 import '../styles/osx.css';
 import '../styles/desktop-ui.css';
 import '../styles/system.css';
+import '../styles/win98-icons.css';
+import '../styles/win98.css';
 import DesktopReadingList from './DesktopReadingList.astro';
 import { getPublishedPosts, getTags } from '../lib/posts';
-import { getAboutPath, getArchivePath, getHomePath, getTagIndexPath, withBase } from '../lib/routes';
+import { getAboutPath, getArchivePath, getHomePath, getPostPath, getTagIndexPath, withBase } from '../lib/routes';
 interface Props { title: string; home: boolean }
 const { title, home } = Astro.props;
 const Heading = home ? 'h1' : 'h2';
 const shortcuts = [
-  { icon: 'computer', label: '计算机', action: 'computer' },
-  { icon: 'folder', label: '个人文件夹', action: 'files' },
-  { icon: 'network', label: '网络', action: 'network' },
-  { icon: 'recycle', label: '回收站', action: 'recycle' },
+  { icon: 'computer', w98:'pc', label: '计算机', action: 'computer' },
+  { icon: 'folder', w98:'docs', label: '个人文件夹', action: 'files' },
+  { icon: 'network', w98:'network', label: '网络', action: 'network' },
+  { icon: 'recycle', w98:'bin', label: '回收站', action: 'recycle' },
 ];
 const posts = await getPublishedPosts();
 const destinations = [
@@ -38,20 +41,33 @@ const destinations = [
 <div id="desktop-shell" class="vista-desktop" data-vista-desktop data-desktop-skin="vista" data-active-window={home ? "center" : "browser"} data-home={getHomePath()} style={`--ie-icons: url('${withBase('/icons/desktop/ie6-tools.svg')}'); --wallpaper: url('${withBase('/images/vista/aurora.svg')}'); --xp-wallpaper: url('${withBase('/images/desktop/xp.svg')}')`}>
   <script is:inline define:vars={{ skinIds: skins.map(s => s.id) }}>
     try {
-      const saved = localStorage.getItem('museum-desktop-skin');
+      const preview = new URLSearchParams(location.search).get('skin');
+      const saved = skinIds.includes(preview) ? preview : localStorage.getItem('museum-desktop-skin');
       if (skinIds.includes(saved)) document.getElementById('desktop-shell').dataset.desktopSkin = saved;
       document.getElementById('desktop-shell').toggleAttribute('data-ie6', saved === 'win98' || saved === 'win2000');
     } catch {}
   </script>
   <MacMenu />
   <div class="desktop-shortcuts" aria-label="桌面图标">
-    {shortcuts.map(item => <button class="desktop-shortcut" data-open={item.action} title={`打开${item.label}`} aria-haspopup={item.action === "computer" ? "menu" : undefined}><VistaIcon name={item.icon}/><span data-place={item.action}>{item.label}</span></button>)}
+    {shortcuts.map(item => <>
+      <button class="desktop-shortcut" data-open={item.action} aria-haspopup={item.action==='computer' ? 'menu' : undefined}>
+        <VistaIcon name={item.icon}/><i data-icon98={item.w98}></i><span data-place={item.action}>{item.label}</span>
+      </button>
+      {item.action==='files' && <a data-win98-only class="desktop-shortcut" href={getArchivePath()} title="浏览文章归档">
+        <i data-icon98="ie"></i><span>Internet Explorer</span>
+      </a>}
+    </>)}
+    <a data-win98-only class="desktop-shortcut" href={getPostPath('msn-signature-status')} title="阅读 MSN 的故事"><i data-icon98="msn"></i><span>设置 MSN Internet 访问</span></a>
+    <button data-win98-only class="desktop-shortcut" data-open="briefcase"><i data-icon98="case"></i><span>我的公文包</span></button>
+    <button data-win98-only class="desktop-shortcut" data-open="services"><i data-icon98="folder"></i><span>联机服务</span></button>
+    <button data-win98-only class="desktop-shortcut" data-open="outlook"><i data-icon98="mail" class="shortcut98"></i><span>Outlook Express</span></button>
+    <button data-win98-only class="desktop-shortcut" data-open="network"><i data-icon98="connect" class="shortcut98"></i><span>连接到 Internet</span></button>
     <button class="desktop-shortcut" data-open="appearance" title="打开个性化"><VistaIcon name="paint"/><span data-place="appearance">个性化</span></button>
   </div>
 
   <section class="aero-window" data-aero-window data-window="center" data-finder-view="flow" data-panel="welcome" aria-label="欢迎中心" tabindex="-1">
     <header class="aero-titlebar" data-drag-handle>
-      <div class="window-caption"><span class="pc-caption-icon"><VistaIcon name="computer" size={18}/></span><VistaIcon name="documents" size={18}/><span data-caption>欢迎中心</span></div>
+      <div class="window-caption"><i data-title98 data-icon98="tour"></i><span class="pc-caption-icon"><VistaIcon name="computer" size={18}/></span><VistaIcon name="documents" size={18}/><span data-caption>欢迎中心</span></div>
       <button data-mac-only data-toolbar aria-label="切换工具栏" title="切换工具栏" aria-expanded="true"></button>
       <div class="caption-buttons">
         <button data-minimize title="最小化" aria-label="最小化"><span class="minimize-mark"></span></button>
@@ -59,6 +75,7 @@ const destinations = [
         <button class="close-button" data-close title="关闭" aria-label="关闭">×</button>
       </div>
     </header>
+    <Win98Explorer />
     <ExplorerMenu />
     <div class="navigation-bar">
       <button class="back-button" data-back aria-label="后退" title="后退" disabled>←</button>
@@ -70,6 +87,7 @@ const destinations = [
     </div>
     <div class="window-interior">
       <section data-view="welcome">
+        <div data-win98-only class="welcome98-art" aria-hidden="true"><div><small>Microsoft</small><i data-icon98="tour"></i>Windows<span>98</span></div></div>
         <div class="welcome-banner">
           <div class="welcome-landscape" aria-hidden="true"></div>
           <div class="welcome-copy">
@@ -85,14 +103,19 @@ const destinations = [
         </div>
         <DesktopReadingList {posts} />
         <nav class="welcome-links" aria-label="浏览本站">
+          <strong data-win98-only>目　录</strong>
           {destinations.map(item =>
             <a class="welcome-link" href={item.href}>
               <VistaIcon name={item.icon} size={40}/>
               <span><strong>{item.title}</strong><small>{item.description}</small></span>
             </a>
           )}
+          <button data-win98-only data-open="appearance">更换桌面</button>
+          <button data-win98-only data-site-search-trigger>搜索文章</button>
         </nav>
         <div class="welcome-bottom">
+          <label data-win98-only><input type="checkbox" data-startup98 checked/>每次启动时显示此屏幕(<u>S</u>)</label>
+          <button data-win98-only data-read98>开始阅读(<u>B</u>)</button>
           <svg class="start-flag" aria-hidden="true"><use href={withBase('/icons/desktop/system.svg#flag')}/></svg><svg class="start-luna" aria-hidden="true"><use href={withBase('/icons/desktop/system.svg#luna')}/></svg>
           <span data-skin-brand>Windows Vista</span>
           <div class="personalize-links">
@@ -119,7 +142,7 @@ const destinations = [
         </div>
         <div class="appearance-panel" data-vista-options><h2>Vista 窗口颜色和外观</h2><p>为这张桌面选择一种颜色。</p><div class="color-options" role="group" aria-label="窗口颜色"><button data-color="blue" class="selected" aria-pressed="true" title="冰蓝" aria-label="冰蓝" style="--swatch:#72b4d7"></button><button data-color="teal" aria-pressed="false" title="青绿" aria-label="青绿" style="--swatch:#6fbaa6"></button><button data-color="graphite" aria-pressed="false" title="石墨" aria-label="石墨" style="--swatch:#77838b"></button><button data-color="rose" aria-pressed="false" title="玫瑰" aria-label="玫瑰" style="--swatch:#c79eae"></button></div><label class="transparency-option"><input type="checkbox" data-transparency checked/> 启用透明效果</label><h2>桌面背景</h2><button class="wallpaper-choice" data-wallpaper aria-pressed="false"><img src={withBase('/images/vista/aurora.svg')} alt="蓝绿极光桌面背景" width="144" height="90"/><span>Windows Aurora</span><small>点击切换蓝色 / 绿色极光</small></button></div>
       </section>
-      <section data-view="help" hidden><div class="simple-panel help-panel"><h2 class="panel-title">桌面使用帮助</h2><p>点文章会在桌面上打开浏览器。按 / 键可以搜索文章。</p><ul><li>点击桌面图标打开窗口。<span data-win-label>右键点击计算机或按 Alt + Enter 查看属性。也可从开始菜单打开“系统属性”。</span><span data-mac-only>苹果菜单里的“关于本机”可以查看这台模拟电脑的配置。</span></li><li>拖动标题栏，调整窗口位置。</li><li>标题栏可以最小化、最大化和关闭窗口。</li><li><span data-win-label>点击任务栏切换窗口。</span><span data-mac-only>点 Dock 里的 Finder 或 Safari 切换窗口。</span>最小化浏览器会保留阅读位置，关闭它可回到桌面。</li><li><span data-win-label>点击“更换桌面”，切换 Windows 和 Mac 外观。</span><span data-mac-only>从苹果菜单或 Dock 打开“系统偏好设置”，就能切换桌面。</span></li></ul></div></section>
+      <section data-view="help" hidden><div class="simple-panel help-panel"><h2 class="panel-title">桌面使用帮助</h2><p>点文章会在桌面上打开浏览器。按 / 键可以搜索文章。</p><ul><li><span data-win98-only>双击桌面图标打开窗口，触摸屏上轻点一次即可。</span><span class="other-desktops">点击桌面图标打开窗口。</span><span data-win-label>右键点击计算机或按 Alt + Enter 查看属性。也可从开始菜单的“设置”或“控制面板”进入系统。</span><span data-mac-only>苹果菜单里的“关于本机”可以查看这台模拟电脑的配置。</span></li><li>拖动标题栏，调整窗口位置。</li><li>标题栏可以最小化、最大化和关闭窗口。</li><li><span data-win-label>点击任务栏切换窗口。</span><span data-mac-only>点 Dock 里的 Finder 或 Safari 切换窗口。</span>最小化浏览器会保留阅读位置，关闭它可回到桌面。</li><li><span data-win-label>点击“更换桌面”，切换 Windows 和 Mac 外观。</span><span data-mac-only>从苹果菜单或 Dock 打开“系统偏好设置”，就能切换桌面。</span></li></ul></div></section>
     </div>
     <div class="window-status"><span data-status>怀旧数字博物馆</span><span class="resize-grip" aria-hidden="true">◢</span></div>
   </section>
@@ -194,24 +217,41 @@ const destinations = [
   <SystemWindow />
 
   <footer class="vista-taskbar">
-    <button class="start-button" data-start-toggle aria-label="开始" title="开始" aria-expanded="false"><span class="start-orb"><svg class="start-flag" aria-hidden="true"><use href={withBase('/icons/desktop/system.svg#flag')}/></svg><svg class="start-luna" aria-hidden="true"><use href={withBase('/icons/desktop/system.svg#luna')}/></svg></span><span class="start-label">开始</span></button>
+    <button class="start-button" data-start-toggle aria-label="开始" title="开始" aria-expanded="false"><i data-icon98="flag"></i><span class="start-orb"><svg class="start-flag" aria-hidden="true"><use href={withBase('/icons/desktop/system.svg#flag')}/></svg><svg class="start-luna" aria-hidden="true"><use href={withBase('/icons/desktop/system.svg#luna')}/></svg></span><span class="start-label">开始</span></button>
+    <div data-win98-only class="quick98">
+      <button data-show-desktop aria-label="显示桌面" title="显示桌面"><i data-icon98="desk"></i></button>
+      <a href={getArchivePath()} title="启动 Internet Explorer" aria-label="启动 Internet Explorer"><i data-icon98="ieQuick"></i></a>
+      <button data-open="outlook" aria-label="启动 Outlook Express" title="启动 Outlook Express"><i data-icon98="mail"></i></button>
+    </div>
     <div class="quick-launch"><button data-show-desktop aria-label="显示桌面" title="显示桌面"><svg width="21" height="21" viewBox="0 0 22 22" aria-hidden="true">
       <path fill="#387ba4" stroke="#21445a" d="M1 2h17v16H1z"/><path fill="#faf4d6" stroke="#315674" d="M5 6h16v14H5z"/>
       <path fill="#0b4d98" d="M6 7h14v3H6z"/><path d="M8 13h10M8 16h7" stroke="#7a9db0"/>
     </svg></button><button data-open="files" aria-label="个人文件夹" title="个人文件夹"><VistaIcon name="folder" size={23}/></button><span class="quick-divider"></span></div>
-    <button class:list={["taskbar-window", { active: home }]} data-taskbar-window data-task="center" aria-label="欢迎中心" data-dock="Finder"><i data-mac-only class="dock-image"></i><span class="pc-caption-icon"><VistaIcon name="computer" size={21}/></span><VistaIcon name="documents" size={21}/><span data-taskbar-title>欢迎中心</span></button>
+    <button class:list={["taskbar-window", { active: home }]} data-taskbar-window data-task="center" aria-label="欢迎中心" data-dock="Finder"><i data-title98 data-icon98="tour"></i><i data-mac-only class="dock-image"></i><span class="pc-caption-icon"><VistaIcon name="computer" size={21}/></span><VistaIcon name="documents" size={21}/><span data-taskbar-title>欢迎中心</span></button>
     <button class:list={["taskbar-window", "browser-task", { active: !home }]} hidden={home} data-browser-task data-task="browser" aria-label="网页浏览器" data-dock="Safari">
+      <i data-icon98="ieQuick"></i>
       <i data-mac-only class="dock-image"></i>
       <span class="browser-icon" aria-hidden="true"></span><span data-browser-task-title>{title}</span>
     </button>
-    <button class="taskbar-window system-task" hidden data-system-task data-task="system" aria-label="系统属性">
+    <button class="taskbar-window system-task" hidden data-system-task data-task="system" aria-label="系统属性"><i data-icon98="pc"></i>
       <VistaIcon name="computer" size={20}/><span data-system-task-title>系统属性</span>
     </button>
     <MacDock />
     <div class="system-tray">
+      <button data-win98-only class="schedule98" data-open="tasks" aria-label="计划任务" title="计划任务">
+        <svg width="16" height="16" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <path d="M1 1h14v13H1z" fill="black"/><path d="M1 1h13v12H1z" fill="gray"/>
+          <path d="M2 2h11v10H2z" fill="white"/><path d="M2 2h11v2H2z" fill="navy"/>
+          <path d="M0 0h8v7H0z" fill="gray"/><path d="M1 1h6v5H1z" fill="white"/>
+          <path d="M3 1h1v6H3zM0 6h8v1H0zM7 1h1v6H7z" fill="black"/>
+          <path d="M1 2h1v1H1zM5 2h1v1H5zM1 4h1v1H1zM5 4h1v1H5z" fill="blue"/>
+          <circle cx="11" cy="11" r="4" stroke="maroon" fill="red"/><circle cx="11" cy="11" r="3" fill="white"/>
+          <path fill="navy" d="M10 9h1v2h2v1h-3z"/>
+        </svg>
+      </button>
       <button data-open="network" class="network-tray" aria-label="网络" title="网络连接"><i></i><i></i></button>
       <button class="volume-tray" data-tray="volume" aria-label="站内音乐音量" title="站内音乐音量" aria-expanded="false">
-        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 6h3l4-4v12l-4-4H1z"/><path stroke="currentColor" fill="none" d="M10 5q3 3 0 6m2-8q5 5 0 10"/></svg>
+        <i data-icon98="volume"></i><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M1 6h3l4-4v12l-4-4H1z"/><path stroke="currentColor" fill="none" d="M10 5q3 3 0 6m2-8q5 5 0 10"/></svg>
       </button>
       <span class="tray-language">中</span>
       <button data-tray="calendar" aria-label="日期和时间" aria-expanded="false"><time data-time title="当前时间">--:--</time></button>

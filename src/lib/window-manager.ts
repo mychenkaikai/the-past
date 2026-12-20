@@ -135,7 +135,7 @@ function resizeWindow(root: HTMLElement, win: HTMLElement) {
   const grip = win.querySelector<HTMLElement>('.resize-grip')!;
   let start: { x: number; y: number; rect: DOMRect } | undefined;
   grip.addEventListener('pointerdown', event => {
-    if (finder && root.dataset.desktopSkin !== 'osx') return;
+    if (finder && root.dataset.desktopSkin !== 'osx' && !win.hasAttribute('data-folder-shell')) return;
     if (event.button !== 0 || win.classList.contains('maximized') || window.innerWidth <= 760) return;
     const rect = win.getBoundingClientRect();
     win.style.left = rect.left + 'px';
@@ -160,7 +160,7 @@ function dragWindow(root: HTMLElement, win: HTMLElement, handle: HTMLElement) {
   let grab: { x: number; y: number } | undefined;
   handle.addEventListener('pointerdown', event => {
     if (event.button !== 0 || (event.target as Element).closest('button') ||
-        win.classList.contains('maximized') || (window.innerWidth <= 700 && win.dataset.window !== 'system')) return;
+        win.classList.contains('maximized') || (window.innerWidth <= (root.dataset.desktopSkin==='win98' ? 560 : 700) && win.dataset.window !== 'system')) return;
     const rect = win.getBoundingClientRect();
     grab = { x: event.clientX - rect.left, y: event.clientY - rect.top };
     handle.setPointerCapture(event.pointerId);

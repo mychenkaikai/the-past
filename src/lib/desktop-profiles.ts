@@ -18,7 +18,12 @@ export const machines = {
 } satisfies Record<Skin, object>;
 export type Machine = typeof machines[Skin];
 
+export const folderNames98 = {
+  floppy:'3½ 软盘 (A:)', disc:'光盘 (D:)', printers:'打印机', tasks:'计划任务', web:'Web 文件夹',
+  briefcase:'我的公文包', services:'联机服务', outlook:'Outlook Express',
+};
 const vista = {
+  ...folderNames98,
   welcome:'欢迎中心', computer:'计算机', files:'个人文件夹', network:'网络', recycle:'回收站',
   appearance:'个性化', help:'帮助和支持', control:'控制面板', drive:'本地磁盘 (C:)', system:'系统',
 };
@@ -27,7 +32,7 @@ export const labels = {
   vista,
   xp: { ...classic, help:'帮助和支持' },
   win2000: { ...classic, help:'帮助' },
-  win98: { ...classic, help:'帮助' },
+  win98: { ...classic, welcome:'欢迎使用 Windows 98', drive:'(C:)', help:'帮助' },
   osx: { ...vista, welcome:'怀旧数字博物馆', computer:'Macintosh HD', drive:'Macintosh HD', files:'文稿', recycle:'废纸篓', appearance:'系统偏好设置', help:'桌面使用帮助', system:'关于本机' },
 };
 export type Place = keyof typeof vista;

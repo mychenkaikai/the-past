@@ -1,0 +1,53 @@
+---
+import { getAboutPath, getArchivePath, getTagIndexPath, getPostPath } from '../lib/routes';
+
+const groups = [
+  ['programs', '程序', 'P'], ['favorites', '收藏夹', 'A'], ['recent', '文档', 'D'],
+  ['settings', '设置', 'S'], ['find', '查找', 'F'],
+];
+---
+<div class="start98" data-win98-only>
+  <div class="stripe98" aria-hidden="true"><b>Windows<span>98</span></b></div>
+  <div class="root98">
+    <button data-system="updates"><i data-icon98="update"></i>Windows Update</button>
+    <hr/>
+    {groups.map(([id,name,key])=>
+      <button data-branch={id} aria-expanded="false" aria-haspopup="true" aria-controls={'menu98-'+id}>
+        <i data-icon98={id}></i><span>{name}(<u>{key}</u>)</span>
+      </button>)}
+    <button data-open="help"><i data-icon98="help"></i><span>帮助(<u>H</u>)</span></button>
+    <button data-system="run"><i data-icon98="run"></i><span>运行(<u>R</u>)…</span></button>
+    <hr/>
+    <button data-exit98="logout"><i data-icon98="logout"></i><span>注销 时光访客(<u>L</u>)…</span></button>
+    <button data-exit98="off"><i data-icon98="power"></i><span>关闭系统(<u>U</u>)…</span></button>
+  </div>
+  <div id="menu98-programs" class="fly98" hidden>
+    <button data-open="welcome"><i data-icon98="tour"></i>欢迎使用 Windows 98</button>
+    <button data-open="services"><i data-icon98="folder"></i>联机服务</button>
+    <a href={getArchivePath()}><i data-icon98="ieQuick"></i>Internet Explorer</a>
+    <button data-open="outlook"><i data-icon98="mail"></i>Outlook Express</button>
+    <button data-open="computer"><i data-icon98="explorer"></i>Windows 资源管理器</button>
+  </div>
+  <div id="menu98-favorites" class="fly98" hidden>
+    <a href={getArchivePath()}><i data-icon98="folder"></i>文章归档</a>
+    <a href={getTagIndexPath()}><i data-icon98="favorites"></i>标签索引</a>
+    <a href={getAboutPath()}><i data-icon98="page"></i>关于本站</a>
+  </div>
+  <div id="menu98-recent" class="fly98" hidden>
+    <button data-open="files"><i data-icon98="docs"></i>我的文档</button>
+    <hr/>
+    <a href={getPostPath('lamb-skewers-gloves')}><i data-icon98="note"></i>手套上的羊肉串味</a>
+    <a href={getPostPath('school-computer-room')}><i data-icon98="note"></i>学校里的微机室</a>
+  </div>
+  <div id="menu98-settings" class="fly98" hidden>
+    <button data-open="control"><i data-icon98="control"></i>控制面板(<u>C</u>)</button>
+    <button data-open="printers"><i data-icon98="printers"></i>打印机(<u>P</u>)</button>
+    <button data-open="appearance"><i data-icon98="display"></i>显示属性</button>
+    <button data-system="general"><i data-icon98="pc"></i>系统属性</button>
+  </div>
+  <div id="menu98-find" class="fly98" hidden>
+    <button data-site-search-trigger><i data-icon98="find"></i>文件或文件夹(<u>F</u>)…</button>
+    <button data-open="network"><i data-icon98="network"></i>计算机(<u>C</u>)…</button>
+    <a href={getTagIndexPath()}><i data-icon98="search"></i>按标签查找</a>
+  </div>
+</div>

@@ -56,7 +56,8 @@ export function setupMenus(root: HTMLElement, windows: WindowManager, open: (pla
     trigger = toggle;
     start.hidden = false;
     toggle.setAttribute('aria-expanded', 'true');
-    if (search.offsetWidth) search.focus();
+    if (skinOf(root)==='win98') start.querySelector<HTMLButtonElement>('.root98 > button')!.focus({preventScroll:true});
+    else if (search.offsetWidth) search.focus();
     else start.querySelector<HTMLElement>('[data-program]')!.focus();
   });
   all.addEventListener('click', () => programs(!start.hasAttribute('data-expanded')));
@@ -65,16 +66,36 @@ export function setupMenus(root: HTMLElement, windows: WindowManager, open: (pla
     if (event.key === 'Enter' && !event.isComposing) start.querySelector<HTMLElement>('[data-program]:not([hidden])')?.click();
   });
   start.addEventListener('click', event => {
+    const exit = (event.target as Element).closest<HTMLElement>('[data-exit98]');
+    if (exit) {
+      dismiss();
+      if (exit.dataset.exit98==='logout') suspend('登录 时光访客');
+      else root.querySelector<HTMLDialogElement>('[data-exit-dialog98]')!.showModal();
+    }
     if ((event.target as Element).closest('[data-power]')) { dismiss(); power.showModal(); }
     if ((event.target as Element).closest('a,[data-site-search-trigger],[data-toggle-gadgets]')) dismiss();
   });
   power.addEventListener('close', () => {
     if (power.returnValue !== 'off') return;
     power.returnValue = '';
+    suspend('启动桌面');
+  });
+  const shutdown = root.querySelector<HTMLDialogElement>('[data-exit-dialog98]')!;
+  shutdown.addEventListener('close', () => {
+    const result = shutdown.returnValue;
+    shutdown.returnValue = '';
+    if (result === 'help') open('help');
+    if (result !== 'ok') return;
+    const action = shutdown.querySelector<HTMLInputElement>(':checked')?.value;
+    if (action === 'restart') location.reload();
+    else suspend(action === 'sleep' ? '唤醒桌面' : '启动桌面');
+  });
+  function suspend(label:string) {
+    off.querySelector('button')!.textContent = label;
     off.hidden = false;
     for (const sibling of root.children) if (sibling !== off) (sibling as HTMLElement).inert = true;
     off.querySelector('button')!.focus();
-  });
+  }
   off.querySelector('button')!.addEventListener('click', () => {
     for (const sibling of root.children) (sibling as HTMLElement).inert = false;
     off.hidden = true;
@@ -130,7 +151,8 @@ export function setupMenus(root: HTMLElement, windows: WindowManager, open: (pla
     }
   });
   history.addEventListener('click', () => {
-    const rect = history.getBoundingClientRect();
+    const location = root.querySelector<HTMLElement>('.location98 button')!;
+    const rect = (location.offsetWidth ? location : history).getBoundingClientRect();
     menu(historyItems(), history, rect.left, rect.bottom, true);
   });
   function context(el: Element, x: number, y: number, keyboard = false) {
@@ -139,7 +161,7 @@ export function setupMenus(root: HTMLElement, windows: WindowManager, open: (pla
     const classic = skin !== 'vista' && !mac;
     const info = { name: mac ? '关于本机' : '系统属性', run: () => system('general') };
     const appearance = { name: mac ? '更改桌面背景…' : classic ? '属性(R)' : '个性化(R)', run: () => open('appearance') };
-    const target = el.closest<HTMLElement>('.desktop-shortcut,[data-open="computer"],[data-open="drive"],[data-task]');
+    const target = el.closest<HTMLElement>('.desktop-shortcut,.shell98-folder > :is(button,a),[data-open="computer"],[data-open="drive"],[data-task]');
     if (target) {
       const id = target.dataset.task as WindowId | undefined;
       const place = target.dataset.open!;
@@ -151,8 +173,12 @@ export function setupMenus(root: HTMLElement, windows: WindowManager, open: (pla
           {name:'关闭',run:() => windows.close(id),divider:true}
         ];
       } else {
-        entries = [{name:mac ? '打开' : '打开(O)',run:() => open(place)}];
-        if (place === 'computer' && !mac) {
+        entries = [{name:mac ? '打开' : '打开(O)',run:() => target.click()}];
+        if (place === 'computer' && skin === 'win98') {
+          entries.push({name:'资源管理器(X)',run:() => open('computer')},
+            {name:'查找(F)…',run:() => root.querySelector<HTMLButtonElement>('.desktop-search')!.click()},
+            {name:'属性(R)',run:info.run,divider:true});
+        } else if (place === 'computer' && !mac) {
           entries.push({name:'资源管理器',run:() => open('files')},
             {name:'管理(G)',run:() => system('devices')},
             {name:'控制面板',run:() => open('control')},
@@ -172,7 +198,7 @@ export function setupMenus(root: HTMLElement, windows: WindowManager, open: (pla
       { name:mac ? '显示桌面图标' : '显示桌面图标(D)', checked:!shortcuts.hidden, run:() => {shortcuts.hidden = !shortcuts.hidden;} },
       { name:'刷新',run:() => {shortcuts.getAnimations().forEach(a=>a.cancel());shortcuts.animate([{opacity:.25},{opacity:1}],120);} },
       { name:'显示桌面',run:windows.showDesktop,divider:true },
-      { ...info,divider:true }, appearance
+      ...(skin==='win98' ? [] : [{ ...info,divider:true }]), {...appearance,divider:skin==='win98'}
     ],root,x,y,keyboard);
     return true;
   }
@@ -221,6 +247,10 @@ export function setupMenus(root: HTMLElement, windows: WindowManager, open: (pla
     const el = event.target as HTMLElement;
     if (event.ctrlKey && event.key === 'Escape' && skinOf(root) !== 'osx') { event.preventDefault(); toggle.click(); return; }
     if (!popup.hidden && event.key === 'Tab') dismiss();
+    if (!popup.hidden && event.key.toLowerCase()==='r') {
+      const properties = commands.find(item => item.name==='属性(R)');
+      if (properties) { dismiss(); properties.run(); event.preventDefault(); return; }
+    }
     if (event.key === 'Escape') {
       if (trigger) {
         const previous = trigger;

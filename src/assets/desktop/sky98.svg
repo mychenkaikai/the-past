@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="320" viewBox="0 0 480 320" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="sky" x2=".5" y2=".65">
+      <stop stop-color="#79acdb"/><stop offset=".22" stop-color="#b1cee9"/><stop offset=".58" stop-color="#deedfa"/><stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <filter id="cloud" x="-10%" y="-50%" width="120%" height="200%">
+      <feTurbulence type="fractalNoise" baseFrequency=".018 .027" numOctaves="4" seed="125" result="texture"/>
+      <feDisplacementMap in="SourceGraphic" in2="texture" scale="77" xChannelSelector="R" yChannelSelector="B"/>
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+  </defs>
+  <path d="M0 0H480V320H0z" fill="url(#sky)"/>
+  <g fill="#fff" filter="url(#cloud)" opacity=".68">
+    <path d="M-10 80Q90 -20 216 8Q92 5 -20 120M8 -40L160 80 35 -9M76 -13Q182 73 403 93Q206 66 76 -13M80 119Q135 92 226 87T450 -30L473 130Z"/>
+    <path d="M127 57Q300 16 390 82Q273 8 144 35M-30 33L95 24 10 46M-40 203Q30 162 175 103T520 113L535 189Q208 79 -40 220Z"/>
+  </g>
+</svg>

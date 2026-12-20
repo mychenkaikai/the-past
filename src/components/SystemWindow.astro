@@ -29,4 +29,19 @@
     <button value="cancel" autofocus>取消</button><button value="off">关闭</button>
   </form>
 </dialog>
+<dialog data-exit-dialog98 aria-label="关闭 Windows">
+  <form method="dialog">
+    <header><span>关闭 Windows</span><button aria-label="关闭" value="cancel">×</button></header>
+    <div>
+      <i data-icon98="power"></i>
+      <div><p>您希望计算机做什么？</p>
+        <label><input name="choice98" type="radio" value="sleep"/> 等待(<u>S</u>)</label>
+        <label><input name="choice98" type="radio" value="off" checked/> 关闭计算机(<u>U</u>)</label>
+        <label><input name="choice98" type="radio" value="restart"/> 重新启动计算机(<u>R</u>)</label>
+      </div>
+    </div>
+    <p>只对博物馆的模拟桌面生效。</p>
+    <footer><button value="ok" autofocus>确定</button><button value="cancel">取消</button><button value="help">帮助</button></footer>
+  </form>
+</dialog>
 <div class="desk-off" hidden><button type="button">启动桌面</button></div>

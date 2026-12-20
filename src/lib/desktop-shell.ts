@@ -4,8 +4,9 @@ import { setupClock } from './desktop-clock';
 import { setupBrowser } from './desktop-windows';
 import { setupWindowManager } from './window-manager';
 import { setupMenus } from './desktop-menus';
+import { setupWin98 } from './win98';
 import { setupMac } from './osx';
-import { isSkin, labels, machines, readLocal, skinOf, writeLocal, type Place } from './desktop-profiles';
+import { folderNames98, isSkin, labels, machines, readLocal, skinOf, writeLocal, type Place } from './desktop-profiles';
 
 export function setupDesktop(root: HTMLElement) {
   const center = root.querySelector<HTMLElement>('[data-window="center"]')!;
@@ -46,7 +47,7 @@ export function setupDesktop(root: HTMLElement) {
   }
   function open(place: string) {
     if (place === 'computer' && skinOf(root) === 'osx') place = 'welcome';
-    if (!panels.has(place)) return;
+    if (!panels.has(place) && !(skinOf(root) === 'win98' && Object.hasOwn(folderNames98,place))) return;
     if (place !== views[position]) {
       views.splice(position + 1, views.length, place as Place);
       position++;
@@ -93,6 +94,7 @@ export function setupDesktop(root: HTMLElement) {
     name: labels[skinOf(root)][id], run: () => showView(i), checked: position === i
   })));
   setupBrowser(root, windows, menus.dismiss);
+  setupWin98(root,windows,open,system,menus.dismiss);
   setupClock(root);
   setupDisplay(root);
   root.addEventListener('click', event => {
@@ -105,6 +107,16 @@ export function setupDesktop(root: HTMLElement) {
 
   function applySkin(value: unknown, save = true) {
     const skin = isSkin(value) ? value : 'vista';
+    if (skin !== 'win98' && views.some(view => Object.hasOwn(folderNames98,view))) {
+      const current = views[position];
+      views.splice(0,views.length,'welcome');
+      if (current !== 'welcome' && panels.has(current)) views.push(current);
+      position = views.length-1;
+      center.dataset.panel = views[position];
+      panels.forEach((panel,key) => panel.hidden = key !== views[position]);
+      back.disabled = !position;
+      forward.disabled = true;
+    }
     const names = labels[skin];
     const pc = machines[skin];
     const brand = skin === 'osx' ? pc.os + ' ' + pc.edition : pc.os;
@@ -113,7 +125,7 @@ export function setupDesktop(root: HTMLElement) {
     root.querySelectorAll<HTMLElement>('[data-place]').forEach(el => {
       el.textContent = names[el.dataset.place as Place];
     });
-    root.querySelectorAll<HTMLElement>('.desktop-shortcut, .quick-launch [data-open]').forEach(el => {
+    root.querySelectorAll<HTMLElement>('.desktop-shortcut[data-open]:not([data-win98-only]), .quick-launch [data-open]').forEach(el => {
       const label = names[el.dataset.open as Place];
       el.title = '打开' + label;
       el.setAttribute('aria-label', label);

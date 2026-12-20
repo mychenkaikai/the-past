@@ -1,0 +1,86 @@
+---
+import Win98Folders from './Win98Folders.astro';
+import { getAboutPath, getArchivePath, getTagIndexPath } from '../lib/routes';
+---
+<div data-win98-only class="explorer98" hidden>
+  <nav class="bar98 menu98" aria-label="资源管理器菜单">
+    <details>
+      <summary>文件(<u>F</u>)</summary>
+      <div>
+        <button data-op98="open">打开(O)</button>
+        <button data-op98="properties">属性(R)</button>
+        <hr/>
+        <button data-op98="close">关闭(C)</button>
+      </div>
+    </details>
+    <details>
+      <summary>编辑(<u>E</u>)</summary>
+      <div>
+        <button data-op98="copy">复制(C)</button>
+        <button data-op98="all">全部选定(A)</button>
+      </div>
+    </details>
+    <details data-view-menu>
+      <summary>查看(<u>V</u>)</summary>
+      <div>
+        <button data-op98="toolbar" aria-pressed="true">工具栏(T)</button>
+        <button data-op98="status" aria-pressed="true">状态栏(S)</button>
+        <hr/>
+        <button data-op98="icons" aria-pressed="true">大图标(G)</button>
+        <button data-op98="list" aria-pressed="false">列表(L)</button>
+        <button data-op98="refresh">刷新(R)</button>
+      </div>
+    </details>
+    <details>
+      <summary>转到(<u>G</u>)</summary>
+      <div>
+        <button data-op98="back">后退(B)</button><button data-op98="forward">前进(F)</button>
+        <button data-open="welcome">欢迎使用 Windows 98</button>
+        <button data-open="computer">我的电脑</button>
+      </div>
+    </details>
+    <details>
+      <summary>收藏(<u>A</u>)</summary>
+      <div>
+        <a href={getArchivePath()}>文章归档</a>
+        <a href={getTagIndexPath()}>标签索引</a>
+        <a href={getAboutPath()}>关于本站</a>
+      </div>
+    </details>
+    <details>
+      <summary>帮助(<u>H</u>)</summary>
+      <div><button data-open="help">帮助主题</button><button data-system="general">关于 Windows</button></div>
+    </details>
+    <span class="explorer-logo98"><i data-icon98="tour"></i></span>
+  </nav>
+  <div class="bar98 tools98" role="toolbar" aria-label="标准按钮">
+    <button data-op98="back">后退</button><button data-op98="history" aria-label="后退列表" class="arrow98"></button>
+    <button data-op98="forward">前进</button><button data-op98="history" aria-label="前进列表" class="arrow98"></button>
+    <button data-op98="up">向上</button>
+    <i></i>
+    <button data-op98="cut" disabled>剪切</button>
+    <button data-op98="copy">复制</button>
+    <button data-op98="paste" disabled>粘贴</button>
+    <i></i><button data-op98="undo" disabled>撤消</button>
+    <i></i><button data-op98="delete" disabled>删除</button>
+    <button data-op98="more" aria-label="更多工具" title="更多工具">»</button>
+  </div>
+  <div class="bar98 location98">
+    <span>地址(<u>D</u>)</span>
+    <button data-op98="history" aria-haspopup="menu">
+      <i data-folder-icon data-icon98="pc"></i><span data-address></span><i class="arrow98"></i>
+    </button>
+  </div>
+  <div class="pane98">
+    <aside>
+      <i data-folder-icon data-icon98="pc"></i>
+      <h2 data-address>我的电脑</h2>
+      <p data-hint98></p>
+    </aside>
+    <div class="files98"><Win98Folders /></div>
+  </div>
+  <div class="status98">
+    <span data-count98></span><span data-info98></span>
+    <span><i data-icon98="pc"></i>我的电脑</span>
+  </div>
+</div>

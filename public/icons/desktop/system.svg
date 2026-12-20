@@ -42,7 +42,42 @@
       <rect x="94" y="87" width="9" height="5" stroke="#777" fill="#dbd6cb"/><circle cx="91" cy="90" r="1.4" fill="#4a0"/>
     </g>
   </defs>
-  <symbol id="win98" viewBox="0 0 135 118"><use xlink:href="#crt"/><use xlink:href="#fly" transform="translate(18 19) scale(.86)"/></symbol>
+  <symbol id="win98" viewBox="0 0 114 109">
+    <g shape-rendering="crispEdges">
+      <path fill="#808080" d="M13 88h88v8H13zm26 7h35v9H39z"/>
+      <path fill="#000" d="M13 95h88v1H13zm87-6h1v7h-1zM33 89h2v6h-2zm45 0h2v6h-2z"/>
+      <path fill="silver" d="M14 92h20v2H14zm22 0h42v2H36zm44 0h20v2H80zM42 98h30v6H42z"/>
+      <path fill="white" d="M13 92h1v2h-1zm22 0h1v2h-1zm44 0h1v2h-1zm-38 5h1v7h-1z"/>
+      <path d="M34 96h46l-7 3-10 3H51l-10-3Z" fill="gray" stroke="black"/>
+      <path d="M19 108v-3l2-2h72l2 2v3Z" fill="black"/>
+      <path fill="silver" d="M20 104h73v3H20z"/>
+      <path d="M19 107v-3h2v-1h72" fill="none" stroke="white"/>
+      <rect width="114" height="89" fill="black"/>
+      <path fill="white" d="M0 0h113v88H0Z"/>
+      <rect x="1" y="1" width="112" height="87" fill="#808080"/>
+      <rect x="1" y="1" width="111" height="86" fill="#c0c0c0"/>
+      <rect x="8" y="8" width="97" height="71" fill="white"/>
+      <rect x="8" y="8" width="96" height="70" fill="gray"/>
+      <rect x="9" y="9" width="95" height="69" fill="black"/>
+      <rect x="10" y="10" width="94" height="68" fill="#008080"/>
+      <path d="M100 82h4v2h-4Z" fill="#008000"/><path d="M100 83h4v1h-4Z" fill="#0f0"/>
+      <defs>
+        <path id="trail98" d="M28 24h2v4h-2zm4 2h2v4h-2zm4 0h3v5h-3zm5-1h4v5h-4zm5-1h5v5h-5zm6-2 5-2v5l-5 2Z"/>
+      </defs>
+      <use xlink:href="#trail98" y="0" fill="black"/>
+      <use xlink:href="#trail98" y="6" fill="red"/>
+      <use xlink:href="#trail98" y="12" fill="red"/>
+      <use xlink:href="#trail98" y="18" fill="black"/>
+      <use xlink:href="#trail98" y="24" fill="blue"/>
+      <use xlink:href="#trail98" y="30" fill="blue"/>
+      <use xlink:href="#trail98" y="36" fill="black"/>
+      <path fill="#000" d="M58 20q13-7 27 1v41q-14-8-27-1Z"/>
+      <path fill="red" d="M58 26q5-2 10-3v14l-10 3Z"/>
+      <path fill="#0f0" d="M71 23q5 0 10 3v13l-10-3Z"/>
+      <path fill="blue" d="M58 43q5-2 10-3v14l-10 3Z"/>
+      <path fill="yellow" d="M71 40q5 0 10 3v13l-10-3Z"/>
+    </g>
+  </symbol>
   <symbol id="win2000" viewBox="0 0 135 118"><use xlink:href="#crt"/><g transform="translate(24 22) rotate(-9 33 25)">
     <path fill="#f57900" d="M21 0h43v46H21z"/><path fill="#318ccd" d="M10 11h46v43H10z"/><path fill="#9dc43c" d="M27 21h46v30H27z"/>
     <path fill="white" d="M27 11h29v35H27z"/><use xlink:href="#fly" transform="translate(0 5) scale(.59)"/>

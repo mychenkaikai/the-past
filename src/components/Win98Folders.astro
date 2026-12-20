@@ -1,0 +1,67 @@
+---
+import { getAboutPath, getArchivePath, getPostPath, getTagIndexPath, withBase } from '../lib/routes';
+---
+<section class="shell98-folder" data-win98-only data-folder98="computer" hidden>
+  <button data-open="floppy" title="查看软盘中的文档"><i data-icon98="floppy"></i><span>3½ 软盘 (A:)</span></button>
+  <button data-open="drive" title="显示计算机中的文件和文件夹"><i data-icon98="disk"></i><span>(C:)</span></button>
+  <button data-open="disc" title="查看光盘中的音乐"><i data-icon98="cd"></i><span>光盘 (D:)</span></button>
+  <button data-open="printers" title="显示已安装的打印机"><i data-icon98="printers"></i><span>打印机</span></button>
+  <button data-open="control" title="更改系统设置"><i data-icon98="control"></i><span>控制面板</span></button>
+  <button data-open="network" title="查看拨号连接"><i data-icon98="dial"></i><span>拨号网络</span></button>
+  <button data-open="tasks" title="查看计划任务"><i data-icon98="schedule"></i><span>计划任务</span></button>
+  <button data-open="web" title="查看 Web 文件夹"><i data-icon98="web"></i><span>Web 文件夹</span></button>
+</section>
+<section class="shell98-folder" data-win98-only data-folder98="control" hidden>
+  <button data-open="appearance"><i data-icon98="display"></i><span>显示</span></button>
+  <button data-system="general"><i data-icon98="pc"></i><span>系统</span></button>
+  <button data-open="network"><i data-icon98="network"></i><span>网络</span></button>
+  <button data-open="printers"><i data-icon98="printers"></i><span>打印机</span></button>
+  <button data-open="tasks"><i data-icon98="schedule"></i><span>计划任务</span></button>
+  <button data-clock98><i data-icon98="date"></i><span>日期/时间</span></button>
+</section>
+<section class="shell98-folder" data-win98-only data-folder98="drive" hidden>
+  <button data-open="files"><i data-icon98="docs"></i><span>My Documents</span></button>
+  <button data-open="services"><i data-icon98="folder"></i><span>Program Files</span></button>
+  <button data-open="control"><i data-icon98="folder"></i><span>WINDOWS</span></button>
+</section>
+<section class="shell98-folder" data-win98-only data-folder98="files" hidden>
+  <a href={getArchivePath()}><i data-icon98="folder"></i><span>文章归档</span></a>
+  <a href={getTagIndexPath()}><i data-icon98="folder"></i><span>标签索引</span></a>
+  <a href={getAboutPath()}><i data-icon98="note"></i><span>关于本站</span></a>
+</section>
+<section class="shell98-folder" data-win98-only data-folder98="floppy" hidden>
+  <a href={getPostPath('floppy-discs-burned-cds')}><i data-icon98="note"></i><span>软盘、光盘和刻录盘</span></a>
+</section>
+<section class="shell98-folder" data-win98-only data-folder98="disc" hidden>
+  <a href={getArchivePath('怀旧音乐')}><i data-icon98="cd"></i><span>怀旧音乐</span></a>
+  <a href={getPostPath('qianqian-listen-mp3')}><i data-icon98="note"></i><span>track03</span></a>
+</section>
+<section class="shell98-folder" data-win98-only data-folder98="printers" hidden>
+  <button data-print98 title="打开浏览器的打印窗口"><i data-icon98="printer"></i><span>打印当前页面</span></button>
+</section>
+<section class="shell98-folder" data-win98-only data-folder98="tasks" hidden>
+  <button data-clock98><i data-icon98="clock"></i><span>查看日历</span></button>
+</section>
+<section class="shell98-folder" data-win98-only data-folder98="web" hidden>
+  <a href={getArchivePath('技术怀旧')}><i data-icon98="web"></i><span>技术怀旧</span></a>
+  <a href={getPostPath('90s-web-design')}><i data-icon98="page"></i><span>个人主页</span></a>
+</section>
+<section class="shell98-folder" data-win98-only data-folder98="briefcase" hidden>
+  <a href={getPostPath('after-school-store')}><i data-icon98="note"></i><span>一块钱的零食</span></a>
+  <a href={getPostPath('power-outage-night')}><i data-icon98="note"></i><span>停电的夜晚</span></a>
+  <a href={getPostPath('lamb-skewers-gloves')}><i data-icon98="note"></i><span>手套上的羊肉串味</span></a>
+</section>
+<section class="shell98-folder" data-win98-only data-folder98="services" hidden>
+  <a href={getArchivePath()}><i data-icon98="ie"></i><span>Internet Explorer</span></a>
+  <a href={getPostPath('msn-signature-status')}><i data-icon98="msn"></i><span>MSN</span></a>
+  <button data-open="outlook"><i data-icon98="mail"></i><span>Outlook Express</span></button>
+  <button data-open="network"><i data-icon98="dial"></i><span>拨号网络</span></button>
+</section>
+<section data-win98-only data-folder98="outlook" class="outlook98" hidden>
+  <strong>收件箱</strong>
+  <div><b>发件人</b><b>主题</b></div>
+  <a href={getAboutPath()}><i data-icon98="mail"></i><span>怀旧数字博物馆</span><span>欢迎来到博物馆</span></a>
+  <a href={getPostPath('email-attachments-first-files')}><i data-icon98="mail"></i><span>时光访客</span><span>收件箱里的回形针</span></a>
+  <a href={withBase('/rss.xml')} data-astro-reload><i data-icon98="mail"></i><span>怀旧数字博物馆</span><span>订阅本站 RSS</span></a>
+</section>
+<section data-win98-only data-folder98="recycle" class="shell98-folder" hidden></section>

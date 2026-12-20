@@ -1,4 +1,5 @@
 ---
+import Win98Start from './Win98Start.astro';
 import VistaIcon from './VistaIcon.astro';
 import { getAboutPath, getArchivePath, getTagIndexPath } from '../lib/routes';
 
@@ -13,6 +14,7 @@ const programs = [
 ];
 ---
 <section class="start-menu" data-start-menu hidden aria-label="开始菜单">
+  <Win98Start />
   <div class="start-user"><VistaIcon name="person" size={40}/><strong>时光访客</strong></div>
   <div class="start-programs">
     <div class="start-program-list">
