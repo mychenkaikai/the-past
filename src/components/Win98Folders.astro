@@ -7,7 +7,7 @@ import { getAboutPath, getArchivePath, getPostPath, getTagIndexPath, withBase } 
   <button data-open="disc" title="查看光盘中的音乐"><i data-icon98="cd"></i><span>光盘 (D:)</span></button>
   <button data-win98-only data-open="printers" title="显示已安装的打印机"><i data-icon98="printers"></i><span>打印机</span></button>
   <button data-open="control" title="更改系统设置"><i data-icon98="control"></i><span>控制面板</span></button>
-  <button data-win98-only data-open="network" title="查看拨号连接"><i data-icon98="dial"></i><span>拨号网络</span></button>
+  <button data-win98-only data-open="dial" title="查看拨号连接"><i data-icon98="dial"></i><span>拨号网络</span></button>
   <button data-win98-only data-open="tasks" title="查看计划任务"><i data-icon98="schedule"></i><span>计划任务</span></button>
   <button data-win98-only data-open="web" title="查看 Web 文件夹"><i data-icon98="web"></i><span>Web 文件夹</span></button>
 </section>
@@ -28,6 +28,23 @@ import { getAboutPath, getArchivePath, getPostPath, getTagIndexPath, withBase } 
   <a href={getArchivePath()}><i data-icon98="folder"></i><span>文章归档</span></a>
   <a href={getTagIndexPath()}><i data-icon98="folder"></i><span>标签索引</span></a>
   <a href={getAboutPath()}><i data-icon98="note"></i><span>关于本站</span></a>
+</section>
+<section class="shell98-folder" data-folder98="network" hidden>
+  <button data-2000 data-open="web" title="浏览博物馆中的 Web 文件夹"><i data-icon98="share"></i><span>Web 文件夹</span></button>
+  <button data-2000 data-open="entire"><i data-icon98="entire"></i><span>整个网络</span></button>
+  <button data-2000 data-open="nearby"><i data-icon98="nearby"></i><span>邻近的计算机</span></button>
+  <button data-win98-only data-open="entire"><i data-icon98="network"></i><span>整个网络</span></button>
+  <button data-win98-only data-open="computer"><i data-icon98="pc"></i><span data-machine-label></span></button>
+</section>
+<section class="shell98-folder" data-folder98="entire" hidden>
+  <button data-open="nearby" title="查看这个工作组中的计算机"><i data-2000 data-icon98="nearby"></i><i data-win98-only data-icon98="network"></i><span data-group-label></span></button>
+</section>
+<section class="shell98-folder" data-folder98="nearby" hidden>
+  <button data-open="computer"><i data-2000 data-icon98="host"></i><i data-win98-only data-icon98="pc"></i><span data-machine-label></span></button>
+</section>
+<section class="shell98-folder" data-folder98="dial" hidden>
+  <a href={getPostPath('broadband-days')} title="阅读从拨号到宽带的故事"><i data-icon98="connect"></i><span>连接到 Internet</span></a>
+  <button data-system="name" title="查看计算机名和工作组"><i data-icon98="network"></i><span>本地连接</span></button>
 </section>
 <section class="shell98-folder" data-folder98="floppy" hidden>
   <a href={getPostPath('floppy-discs-burned-cds')}><i data-icon98="note"></i><span>软盘、光盘和刻录盘</span></a>
@@ -55,7 +72,7 @@ import { getAboutPath, getArchivePath, getPostPath, getTagIndexPath, withBase } 
   <a href={getArchivePath()}><i data-icon98="ie"></i><span>Internet Explorer</span></a>
   <a href={getPostPath('msn-signature-status')}><i data-icon98="msn"></i><span>MSN</span></a>
   <button data-open="outlook"><i data-icon98="mail"></i><span>Outlook Express</span></button>
-  <button data-open="network"><i data-icon98="dial"></i><span>拨号网络</span></button>
+  <button data-open="dial"><i data-icon98="dial"></i><span data-place="dial">拨号网络</span></button>
 </section>
 <section data-folder98="outlook" class="outlook98" hidden>
   <strong>收件箱</strong>

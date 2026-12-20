@@ -161,7 +161,7 @@
   }
   & .finder-tools { display: flex; align-items: center; flex: 1; gap: 9px; min-width: 0; margin-left: 11%; }
   & .finder-views { display: flex; margin-right: 18px; }
-  & [data-window="center"]:not([data-panel="welcome"],[data-panel=computer]) .navigation-bar .finder-views,
+  & [data-window="center"]:not([data-panel="welcome"],[data-file-manager]) .navigation-bar .finder-views,
   & [data-window="center"]:not([data-panel=welcome]) .navigation-bar .finder-open,
   & [data-window="center"]:not([data-panel=computer]) .navigation-bar .volume-info {display:none}
   & .navigation-bar > :is(.help-button,.navigation-caret) {display:none}
@@ -286,7 +286,7 @@
     }
   }
   & [data-finder-view]:not([data-finder-view="flow"]) {
-    & .cover-flow { display: none; }
+    &:not([data-finder-view="columns"]) .cover-flow { display: none; }
     & .reading-rows { grid-row: 1 / -1; }
   }
   & [data-finder-view="icons"] .reading-rows {
@@ -536,7 +536,7 @@
     & .mac-menubar summary, & .mac-menubar .mac-extras button { padding-inline: 6px; }
     & .mac-extras { gap: 2px; font-size: 12px; }
     & .mac-menubar details > div :is(a,button) { padding-block: 7px; }
-    & .mac-menubar :is(.mac-help,.mac-windows,.edit-menu) > div { left: auto; right: 0; }
+    & .mac-menubar :is(.mac-help,.mac-windows) > div { left: auto; right: 0; }
     & .aero-window .aero-titlebar { height: 29px; min-height: 0; }
     & .caption-buttons { top: 6px; gap: 9px; }
     & .caption-buttons button { width: 16px; height: 16px; min-width: 16px; min-height: 16px; }
@@ -615,14 +615,19 @@
   }
   & .desktop-shortcut [data-leopard] {width:48px;height:48px}
   & .desktop-shortcut[data-open=computer] {min-height:0}
-  & [data-panel=computer] .window-caption .mac-desktop-icon,
-  & [data-panel]:not([data-panel=computer]) .window-caption [data-leopard] {display:none}
+  & [data-file-manager] .window-caption .mac-desktop-icon,
+  & [data-panel]:not([data-file-manager]) .window-caption [data-leopard] {display:none}
   & .window-caption [data-leopard],& .finder-sidebar [data-leopard] {width:16px;height:16px}
   & .mac-extras :is(button,a) {display:flex;align-items:center;padding:0 3px;color:#111;text-decoration:none}
   & .mac-menubar .mac-extras button {padding-inline:4px}
   &[data-active-window=browser] [data-mac-copy] {display:none}
   & .tray-popover {top:22px;right:85px;bottom:auto;border-radius:0 0 5px 5px;background:#fffffff2}
-  & :is([data-view=computer],.mac-volume) {height:100%}
+  & :is(.file-manager,.mac-volume) {height:100%}
+  & [data-mac-folder] {display:contents}
+  & [data-panel=recycle][data-finder-view] .volume-contents .volume-preview {display:none}
+  & :is([data-finder-view=columns],[data-finder-view=flow]) .volume-contents [data-selected] {color:white;background:var(--selection)}
+  & [data-panel=recycle] .empty-message {grid-column:1/-1;color:#777;text-align:center;margin-top:24px}
+  & [data-panel=recycle] .navigation-bar .finder-views {display:none}
   & .mac-volume {display:grid;grid-template-columns:164px minmax(0,1fr);background:white}
   & .volume-contents {
     display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));align-content:start;overflow:auto;
@@ -639,22 +644,34 @@
     gap:15px;color:white;background:radial-gradient(#333,#000);height:min(29vh,235px);
     & [data-leopard] {width:min(20vh,128px);height:min(20vh,128px)}
   }
-  & [data-finder-view]:not([data-finder-view=icons]) .volume-contents {
+  & [data-finder-view]:where(:not([data-finder-view=icons])) .volume-contents {
     grid-template-columns:1fr;background:repeating-linear-gradient(#fff 0 24px,#eff4fc 24px 48px);
     & :is(button,a) {padding:2px 10px;flex-direction:row;justify-content:start;height:24px}
     & :is(button,a) i {height:18px;width:18px}
   }
   & [data-finder-view=columns] {
-    & .volume-contents {width:min(100%,210px);border-right:1px solid #aaa;background:white}
+    & .volume-contents {
+      grid-template-columns:minmax(120px,38%) minmax(0,1fr);
+      grid-template-rows:repeat(4,24px) 1fr;
+      background:linear-gradient(90deg,white calc(38% - 1px),#aaa calc(38% - 1px) 38%,white 38%);
+      & :is(a,button) {grid-column:1}
+      & .volume-preview {
+        grid-column:2;grid-row:1/-1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+        & [data-leopard] {width:min(16vw,110px);height:min(16vw,110px)}
+      }
+    }
     & .volume-contents :is(button,a)::after {content:'▸';margin-left:auto;color:#777}
     & .reading-list {grid-template-columns:164px minmax(0,1.3fr) minmax(0,1fr)}
     & .reading-rows {border-right:1px solid #999;background:white}
     & .reading-rows :is(time,em,.finder-columns) {display:none}
-    & .reading-rows li a {grid-template-columns:1fr}
+    & .reading-rows li a {grid-template-columns:minmax(0,1fr);padding-right:18px}
     & .reading-rows li a::after {content:'▸';position:absolute;right:6px}
     & .cover-flow {display:flex;grid-column:3;grid-row:1/-1;background:white;color:#222;--size:min(28cqw,38cqh)}
     & .cover-flow a:not([data-front]) {visibility:hidden}
-    & .cover-label {color:#111;text-shadow:none}
+    & .cover-label {color:#111;text-shadow:none;padding-inline:8px}
+    & .cover-label span {color:#555;white-space:normal;margin-top:10px}
+    & .cover-flow {justify-content:center;border:0}
+    & .cover-stage i::after {display:none}
     & .cover-stage {max-height:55%}
   }
   & .vista-taskbar {

@@ -35,7 +35,9 @@ export function setupWindowManager(root: HTMLElement, closeStart: () => void, cl
       entry(id).task.hidden = false;
       sync();
     }
-    if (focus) entry(id).frame.focus({preventScroll:true});
+    const frame = entry(id).frame;
+    if (id === 'center') fitDraggedWindow(root,frame);
+    if (focus) frame.focus({preventScroll:true});
   }
   function hide(id: WindowId, close = false) {
     const {frame, task} = entry(id);
@@ -63,6 +65,7 @@ export function setupWindowManager(root: HTMLElement, closeStart: () => void, cl
     const full = frame.classList.toggle('maximized');
     button.title = full ? '还原' : '最大化';
     button.setAttribute('aria-label', button.title);
+    if (!full) fitDraggedWindow(root,frame);
   }
   function restore(frame: HTMLElement) {
     if (frame.classList.contains('maximized')) toggleSize(frame);
@@ -156,6 +159,20 @@ function resizeWindow(root: HTMLElement, win: HTMLElement) {
   grip.addEventListener('lostpointercapture', () => start = undefined);
 }
 
+// One frame can change from a small welcome screen to a larger folder.
+function fitDraggedWindow(root: HTMLElement, win: HTMLElement) {
+  if (win.hidden || !win.style.left || win.classList.contains('maximized')) return;
+  positionWindow(root, win, win.offsetLeft, win.offsetTop);
+}
+
+function positionWindow(root: HTMLElement, win: HTMLElement, x: number, y: number) {
+  const menuHeight = root.querySelector<HTMLElement>('.mac-menubar')!.offsetHeight;
+  const taskbar = root.querySelector<HTMLElement>('.vista-taskbar')!;
+  win.style.left = Math.max(0, Math.min(root.clientWidth - win.offsetWidth,x)) + 'px';
+  win.style.top = Math.max(menuHeight, Math.min(taskbar.offsetTop - win.offsetHeight,y)) + 'px';
+  if (!menuHeight && win.hasAttribute('data-aero-window')) win.style.setProperty('--desktop-window-top', win.style.top);
+}
+
 function dragWindow(root: HTMLElement, win: HTMLElement, handle: HTMLElement) {
   let grab: { x: number; y: number } | undefined;
   handle.addEventListener('pointerdown', event => {
@@ -168,12 +185,7 @@ function dragWindow(root: HTMLElement, win: HTMLElement, handle: HTMLElement) {
   });
   handle.addEventListener('pointermove', event => {
     if (!grab || !handle.hasPointerCapture(event.pointerId)) return;
-    const mac = root.dataset.desktopSkin === 'osx';
-    const bottom = root.querySelector('.vista-taskbar')!.getBoundingClientRect().top;
-    const maxTop = bottom - win.offsetHeight;
-    win.style.left = Math.max(0, Math.min(root.clientWidth - win.offsetWidth, event.clientX - grab.x)) + 'px';
-    win.style.top = Math.max(mac ? root.querySelector<HTMLElement>('.mac-menubar')!.offsetHeight : 0, Math.min(maxTop, event.clientY - grab.y)) + 'px';
-    if (!mac && win.hasAttribute('data-aero-window')) win.style.setProperty('--desktop-window-top', win.style.top);
+    positionWindow(root,win,event.clientX - grab.x,event.clientY - grab.y);
   });
   handle.addEventListener('lostpointercapture', () => grab = undefined);
   window.addEventListener('resize', () => resetPosition(win));

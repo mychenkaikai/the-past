@@ -1,12 +1,13 @@
 import { navigate } from 'astro:transitions/client';
 import { setupDisplay } from './display-options';
+import { setupFolders } from './desktop-folders';
 import { setupClock, setupHeadlines } from './desktop-clock';
 import { setupBrowser } from './desktop-windows';
 import { setupWindowManager } from './window-manager';
 import { setupMenus } from './desktop-menus';
 import { setupWin98 } from './win98';
 import { setupMac } from './osx';
-import { folderNames98, isSkin, labels, machines, readLocal, skinOf, writeLocal, type Place } from './desktop-profiles';
+import { folderNames98, isSkin, labels, machines, readLocal, skinOf, writeLocal, type Place, type Skin } from './desktop-profiles';
 
 export function setupDesktop(root: HTMLElement) {
   const center = root.querySelector<HTMLElement>('[data-window="center"]')!;
@@ -17,18 +18,14 @@ export function setupDesktop(root: HTMLElement) {
   const views: Place[] = ['welcome'];
   let position = 0;
   let macReady = false;
+  const updateFolder = setupFolders(root);
   const windows = setupWindowManager(root, () => menus.dismiss(), () => void navigate(root.dataset.home!));
 
   function updateTitle() {
     const skin = skinOf(root);
     const view = views[position];
     const name = labels[skin][view];
-    const parent = center.querySelector<HTMLButtonElement>('.address-bar [data-open]')!;
-    parent.dataset.open = skin === 'vista' && view === 'welcome' ? 'control' : 'welcome';
-    parent.querySelector('.vista-only')!.textContent = view === 'welcome' ? '系统和维护' : '桌面';
-    const addressIcon = center.querySelector<HTMLElement>('.address-bar [data-ui-icon]')!;
-    addressIcon.dataset.uiIcon = view === 'computer' ? 'computer' : view === 'drive' ? 'disk' : 'control';
-    root.toggleAttribute('data-exploring', view === 'computer');
+    updateFolder(skin,view);
     center.querySelectorAll('[data-caption],[data-address]').forEach(el => el.textContent = name);
     task.querySelector('[data-taskbar-title]')!.textContent = name;
     let status = view === 'welcome' ? '怀旧数字博物馆' : name;
@@ -88,16 +85,6 @@ export function setupDesktop(root: HTMLElement) {
     }
     if (skin === skinOf(root) && pending === requested) properties.open(page);
   }
-  const hint = root.querySelector<HTMLElement>('.pc-description p')!;
-  const pane = root.querySelector<HTMLElement>('.computer-list')!;
-  const describe = (event: Event) => {
-    const item = (event.target as Element).closest<HTMLElement>('a,button');
-    hint.textContent = item?.title || (item?.dataset.open === 'drive'
-      ? root.querySelector('[data-free]')!.textContent!
-      : item?.textContent?.trim() || '选择一个项目查看说明。');
-  };
-  pane.addEventListener('pointerover', describe);
-  pane.addEventListener('focusin', describe);
   center.querySelector('.xp-location [data-open-history]')!.addEventListener('click', () => center.querySelector<HTMLButtonElement>('[data-panel-history]')!.click());
   const menus = setupMenus(root, windows, open, system, () => views.map((id, i) => ({
     name: labels[skinOf(root)][id], run: () => showView(i), checked: position === i
@@ -115,18 +102,31 @@ export function setupDesktop(root: HTMLElement) {
     else { menus.dismiss(); windows.showDesktop(); }
   });
 
+  function reconcileHistory(skin: Skin) {
+    // A theme can change while a folder is open, including in another tab.
+    // Translate the full trail so Back and Forward have a valid destination.
+    const next: Place[] = [];
+    let current = 0;
+    views.forEach((view, index) => {
+      if (!panels.has(view) && skin !== 'win98' && skin !== 'win2000') return;
+      if (skin === 'osx') {
+        if (view === 'drive') view = 'computer';
+        if (view === 'control' || view === 'printers') view = 'appearance';
+      }
+      if (next.at(-1) !== view) next.push(view);
+      if (index <= position) current = next.length - 1;
+    });
+    views.splice(0,views.length,...next);
+    position = current;
+    center.dataset.panel = views[position];
+    panels.forEach((panel,key) => panel.hidden = key !== views[position]);
+    back.disabled = position === 0;
+    forward.disabled = position === views.length - 1;
+  }
+
   function applySkin(value: unknown, save = true) {
     const skin = isSkin(value) ? value : 'vista';
-    if (skin !== 'win98' && skin !== 'win2000' && views.some(view => Object.hasOwn(folderNames98,view))) {
-      const current = views[position];
-      views.splice(0,views.length,'welcome');
-      if (current !== 'welcome' && panels.has(current)) views.push(current);
-      position = views.length-1;
-      center.dataset.panel = views[position];
-      panels.forEach((panel,key) => panel.hidden = key !== views[position]);
-      back.disabled = !position;
-      forward.disabled = true;
-    }
+    if (skin !== root.dataset.desktopSkin) reconcileHistory(skin);
     const names = labels[skin];
     const pc = machines[skin];
     const brand = skin === 'osx' ? pc.os + ' ' + pc.edition : pc.os;
@@ -136,7 +136,7 @@ export function setupDesktop(root: HTMLElement) {
       el.textContent = names[el.dataset.place as Place];
     });
     root.querySelectorAll<HTMLElement>('.desktop-shortcut[data-open]:not([data-win98-only]), .quick-launch [data-open]').forEach(el => {
-      const label = names[el.dataset.open as Place];
+      const label = el.dataset.open === 'dial' ? '连接到 Internet' : names[el.dataset.open as Place];
       el.title = '打开' + label;
       el.setAttribute('aria-label', label);
     });
@@ -148,11 +148,23 @@ export function setupDesktop(root: HTMLElement) {
     root.querySelector('[data-free]')!.textContent = pc.free + ' GB 可用，共 ' + pc.disk + ' GB';
     root.style.setProperty('--used', (100 - pc.free / pc.disk * 100) + '%');
     root.querySelectorAll('[data-machine-label],[data-summary-name]').forEach(el => el.textContent = readLocal('museum-name-' + skin) || pc.name);
-    root.querySelector('[data-group-label]')!.textContent = readLocal('museum-group-' + skin) || 'WORKGROUP';
+    root.querySelectorAll('[data-group-label]').forEach(el => el.textContent = readLocal('museum-group-' + skin) || 'WORKGROUP');
     root.classList.toggle('motion-off', readLocal('museum-motion-' + skin) === 'off');
-    if (skin === 'osx' && !macReady) { setupMac(root); macReady = true; }
     updateTitle();
+    if (skin === 'osx' && !macReady) { setupMac(root); macReady = true; }
     const saved = !save || writeLocal('museum-desktop-skin', skin);
+    if (save && saved) {
+      const url = new URL(location.href);
+      if (isSkin(url.searchParams.get('skin'))) {
+        // A deliberate choice ends the shared preview, including on reload.
+        url.searchParams.delete('skin');
+        url.searchParams.delete('view');
+        history.replaceState(history.state, '', url);
+        const address = root.querySelector<HTMLInputElement>('#browser-address')!;
+        address.value = url.href;
+        root.querySelector<HTMLAnchorElement>('[data-new-tab]')!.href = url.href;
+      }
+    }
     root.querySelector('[data-skin-status]')!.textContent = '当前主题：' + brand +
       (save ? saved ? ' · 已保存' : ' · 仅本次有效' : '');
   }

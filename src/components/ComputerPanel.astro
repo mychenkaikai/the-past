@@ -1,8 +1,13 @@
 ---
-import VistaIcon from './VistaIcon.astro';
-import { getArchivePath, getTagIndexPath, getPostPath } from '../lib/routes';
+import { getArchivePath, getTagIndexPath, getPostPath, getAboutPath } from '../lib/routes';
+
+const documents = [
+  ['folder', 'documents', '文章归档', getArchivePath()],
+  ['pictures', 'photos', '标签索引', getTagIndexPath()],
+  ['person', 'contacts', '关于本站', getAboutPath()],
+];
 ---
-<section data-view="computer" hidden>
+<div class="file-manager" hidden>
   <div class="pc-actions vista-only">
     <button data-command-pc="organize" aria-haspopup="menu"><i data-ui-icon="documents"></i>组织 ▾</button>
     <button data-command-pc="views" aria-pressed="false"><i data-ui-icon="views"></i>查看 ▾</button>
@@ -16,7 +21,9 @@ import { getArchivePath, getTagIndexPath, getPostPath } from '../lib/routes';
     <aside>
       <div class="xp-only xp-tasks">
         <details open>
-          <summary>系统任务</summary>
+          <summary data-task-group>系统任务</summary>
+          <button data-open="computer"><i data-ui-icon="computer"></i>返回我的电脑</button>
+          <button data-system="disk"><i data-ui-icon="disk"></i>查看磁盘属性</button>
           <button data-system="general"><i data-ui-icon="check"></i>查看系统信息</button>
           <button data-system="devices"><i data-ui-icon="system"></i>设备管理器</button>
           <button data-open="control"><i data-ui-icon="control"></i>更改一个设置</button>
@@ -40,75 +47,107 @@ import { getArchivePath, getTagIndexPath, getPostPath } from '../lib/routes';
         <summary>文件夹</summary>
         <button data-open="welcome"><i data-ui-icon="desktop"></i>桌面</button>
         <button data-open="files"><i data-ui-icon="person"></i>时光访客</button>
-        <button data-open="computer" aria-current="true"><i data-ui-icon="computer"></i><span data-place="computer">计算机</span></button>
+        <button data-open="computer"><i data-ui-icon="computer"></i><span data-place="computer">计算机</span></button>
         <button data-open="drive"><i data-ui-icon="disk"></i>本地磁盘 (C:)</button>
         <a href={getArchivePath('怀旧音乐')}><i data-ui-icon="optical"></i>DVD 驱动器 (D:)</a>
         <button data-open="network"><i data-ui-icon="network"></i><span data-place="network">网络</span></button>
         <button data-open="control"><i data-ui-icon="control"></i>控制面板</button>
+        <button data-open="recycle"><i data-ui-icon="recycle"></i>回收站</button>
       </details>
     </aside>
     <div class="computer-list">
       <div class="drive-headings vista-only"><span>名称</span><span>类型</span><span>总大小</span><span>可用空间</span></div>
-      <h3 class="xp-only">存储在这台计算机上的文件</h3>
-      <div class="volumes xp-only">
-        <a href={getArchivePath()} title="文章归档"><i data-ui-icon="shared"></i>共享文档</a>
-        <button data-open="files"><i data-ui-icon="folder"></i>时光访客的文档</button>
-      </div>
-      <h3 class="xp-only">硬盘</h3>
-      <div class="volumes">
-        <button data-open="drive"><i data-ui-icon="disk"></i><span>本地磁盘 (C:)</span></button>
-      </div>
-      <h3 class="xp-only">有可移动存储的设备</h3>
-      <div class="volumes">
-        <a class="xp-only" href={getPostPath('floppy-discs-burned-cds')} title="阅读《软盘、光盘和刻录盘》"><i data-ui-icon="floppy"></i>3½ 软盘 (A:)</a>
-        <a href={getArchivePath('怀旧音乐')} title="浏览怀旧音乐"><i data-ui-icon="optical"></i><span><span data-optical>DVD 驱动器</span> (D:)</span></a>
-      </div>
+      <section data-view="computer" hidden>
+        <h3 class="xp-only">存储在这台计算机上的文件</h3>
+        <div class="volumes xp-only">
+          <a href={getArchivePath()} title="文章归档"><i data-ui-icon="shared"></i>共享文档</a>
+          <button data-open="files"><i data-ui-icon="folder"></i>时光访客的文档</button>
+        </div>
+        <h3 class="xp-only">硬盘</h3>
+        <div class="volumes">
+          <button data-open="drive"><i data-ui-icon="disk"></i><span>本地磁盘 (C:)</span></button>
+        </div>
+        <h3 class="xp-only">有可移动存储的设备</h3>
+        <div class="volumes">
+          <a class="xp-only" href={getPostPath('floppy-discs-burned-cds')} title="阅读《软盘、光盘和刻录盘》"><i data-ui-icon="floppy"></i>3½ 软盘 (A:)</a>
+          <a href={getArchivePath('怀旧音乐')} title="浏览怀旧音乐"><i data-ui-icon="optical"></i><span><span data-optical>DVD 驱动器</span> (D:)</span></a>
+        </div>
+      </section>
+      <section data-view="drive" hidden>
+        <div class="volumes">
+          <button data-open="files"><i data-ui-icon="folder"></i><span class="xp-only">Documents and Settings</span><span class="vista-only">用户</span></button>
+          <a href={getArchivePath('技术怀旧')} title="浏览技术怀旧"><i data-ui-icon="folder"></i>Program Files</a>
+          <button data-open="control" title="打开控制面板"><i data-ui-icon="folder"></i>Windows</button>
+        </div>
+      </section>
+      <section data-view="files" hidden>
+        <div class="volumes">
+          {documents.map(([icon,,name,href]) => <a href={href}><i data-ui-icon={icon}></i>{name}</a>)}
+        </div>
+      </section>
+      <section data-view="control" hidden>
+        <div class="volumes">
+          <button data-system="general"><i data-ui-icon="system"></i>系统</button>
+          <button data-open="appearance"><i data-ui-icon="paint"></i><span data-place="appearance"></span></button>
+          <button data-open="network"><i data-ui-icon="network"></i><span data-place="network"></span></button>
+          <button data-system="devices"><i data-ui-icon="computer"></i>设备管理器</button>
+          <button data-system="name"><i data-ui-icon="person"></i>计算机名</button>
+          <button data-system="disk"><i data-ui-icon="disk"></i>磁盘属性</button>
+        </div>
+      </section>
+      <section data-view="network" hidden>
+        <h3 class="xp-only">本地网络</h3>
+        <div class="volumes">
+          <button data-open="computer"><i data-ui-icon="computer"></i><span data-machine-label></span></button>
+          <button data-system="name" title="查看计算机名与工作组"><i data-ui-icon="network"></i><span data-group-label></span></button>
+        </div>
+      </section>
+      <section data-view="printers" hidden>
+        <h3 class="xp-only">打印机和传真</h3>
+        <div class="volumes">
+          <button data-desktop-print title="选择打印机或另存为 PDF"><i data-ui-icon="print"></i>打印当前页面…</button>
+        </div>
+        <p class="empty-message">点击“打印当前页面”后，在浏览器中选择打印机或另存为 PDF。</p>
+      </section>
+      <section data-view="recycle" hidden><p class="empty-message">回收站是空的。</p></section>
     </div>
   </div>
   <button class="drive-details vista-only" data-system="disk">
     <i data-ui-icon="disk"></i><span>本地磁盘 (C:)<br/>本地磁盘</span>
     <span>已用空间 <i class="disk-meter"></i><span data-free></span></span><span>文件系统　NTFS</span>
   </button>
+  <div class="folder-details vista-only"><i data-current-icon data-ui-icon="documents"></i><span data-address></span></div>
   <div data-mac-only class="mac-volume">
     <aside class="finder-sidebar">
       <strong>设备</strong>
-      <button data-open="computer" aria-current="true"><i data-leopard="disk"></i>Macintosh HD</button>
+      <button data-open="computer"><i data-leopard="disk"></i>Macintosh HD</button>
       <button data-open="network"><i data-leopard="network"></i>网络</button>
       <strong>位置</strong>
       <button data-open="welcome"><i data-leopard="desktop"></i>桌面</button>
       <button data-open="files"><i data-leopard="documents"></i>文稿</button>
       <a href={getArchivePath()}><i data-leopard="folder"></i>文章归档</a>
       <a href={getArchivePath('怀旧音乐')}><i data-leopard="media"></i>音乐</a>
+      <button data-open="recycle"><i data-leopard="trash"></i>废纸篓</button>
       <strong>搜索</strong>
       <button data-site-search-trigger><i data-leopard="search"></i>搜索随笔</button>
     </aside>
     <div class="volume-contents">
-      <div class="volume-preview"><i data-leopard="disk"></i><strong>Macintosh HD</strong></div>
-      <button data-open="welcome"><i data-leopard="applications"></i>应用程序</button>
-      <a href={getArchivePath()}><i data-leopard="library"></i>资源库</a>
-      <button data-system="general"><i data-leopard="system"></i>系统</button>
-      <button data-open="files"><i data-leopard="users"></i>用户</button>
+      <div class="volume-preview">
+        <i data-leopard="applications"></i><strong>应用程序</strong>
+      </div>
+      <section data-mac-folder="computer" hidden>
+        <button data-open="welcome"><i data-leopard="applications"></i>应用程序</button>
+        <a href={getArchivePath()}><i data-leopard="library"></i>资源库</a>
+        <button data-system="general"><i data-leopard="system"></i>系统</button>
+        <button data-open="files"><i data-leopard="users"></i>用户</button>
+      </section>
+      <section data-mac-folder="files" hidden>
+        {documents.map(([,icon,name,href]) => <a href={href}><i data-leopard={icon}></i>{name}</a>)}
+      </section>
+      <section data-mac-folder="network" hidden>
+        <button data-system="profiler" title="查看这台 Mac 的硬件信息"><i data-leopard="network"></i><span data-machine-label></span></button>
+      </section>
+      <section data-mac-folder="recycle" hidden><p class="empty-message">废纸篓为空。</p></section>
     </div>
   </div>
-</section>
-<section data-view="drive" hidden>
-  <div class="pc-actions">
-    <button data-open="computer">上一级</button>
-    <button data-system="disk">磁盘属性</button>
-  </div>
-  <div class="pc-items">
-    <button data-open="files"><VistaIcon name="folder"/><span data-place="files">文档</span></button>
-    <a href={getArchivePath()}><VistaIcon name="documents"/>文章归档</a>
-    <a href={getTagIndexPath()}><VistaIcon name="pictures"/>标签索引</a>
-  </div>
-</section>
-<section data-view="control" hidden>
-  <div class="pc-items">
-    <button data-system="general"><VistaIcon name="computer"/>系统</button>
-    <button data-open="appearance"><VistaIcon name="paint"/><span data-place="appearance">个性化</span></button>
-    <button data-open="network"><VistaIcon name="network"/><span data-place="network">网络</span></button>
-    <button data-system="devices"><VistaIcon name="documents"/>设备管理器</button>
-    <button data-system="name"><VistaIcon name="person"/>计算机名</button>
-    <button data-system="disk"><i class="disk-icon" aria-hidden="true"></i>磁盘属性</button>
-  </div>
-</section>
+</div>

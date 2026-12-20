@@ -23,7 +23,7 @@ Windows 版还能从「开始」打开系统属性和控制面板。「运行」
 
 ## Windows 2000、XP、Vista 和 Mac OS X 的对照
 
-首页保留可操作的文章入口。每套主题另提供四种一次性预览。首页地址加上 `?skin=win2000&view=desktop` 可以单看桌面。将 `skin` 换成 `xp`、`vista`、`osx` 或 `win98` 切换系统。将 `view` 换成 `start`、`computer` 或 `system`，分别查看开始菜单或苹果菜单、磁盘窗口、系统信息。预览不改动浏览器里保存的主题。
+首页保留可操作的文章入口。每套主题另提供四种一次性预览。首页地址加上 `?skin=win2000&view=desktop` 可以单看桌面。将 `skin` 换成 `xp`、`vista`、`osx` 或 `win98` 切换系统。将 `view` 换成 `start`、`computer` 或 `system`，分别查看开始菜单或苹果菜单、磁盘窗口、系统信息。预览不改动浏览器里保存的主题。手动选择主题并保存后，地址中只移除预览参数，刷新页面沿用所选主题。
 
 | 系统 | 桌面和菜单 | 文件窗口 | 系统信息 |
 | --- | --- | --- | --- |
@@ -34,10 +34,16 @@ Windows 版还能从「开始」打开系统属性和控制面板。「运行」
 
 参考截图来自不同语言和安装环境。保留各主题的中文菜单、虚拟配置和网站内容。XP 漫游、Vista 欢迎中心与 Finder 中的文章列表为本站改编。应用图标通往相关随笔或站内工具，部分图标和系统图案采用近似素材。没有挂载参考图中的外置硬盘，也不显示真实的序列号。窄屏下收起部分工具栏、侧栏和 Dock 项目。图标、壁纸及来源见[素材说明](../public/icons/desktop/SOURCES.md)。
 
+### 子文件夹与窗口操作
+
+- Windows 2000 的[网上邻居](https://emoc.org/materiel/modem_routeur_wifi_netgear_DG834T/PCnetworking.pdf#page=53)可展开工作组和邻近的计算机。「连接到 Internet」打开独立的拨号连接目录，里面的链接通往宽带往事和本机配置。
+- XP 与 Vista 的「最近」子菜单列出当前标签页内最近读过的六篇文章，重复阅读会把文章提到最前面。这份记录只放在内存里，刷新即清空。XP 的「打印机和传真」先打开文件夹，点「打印当前页面」才会调出浏览器的打印窗口。
+- OS X 的磁盘、文稿、网络和废纸篓共用 Finder 侧栏。点 Dashboard 的订阅标题，在 Safari 中打开文章。按 Esc 优先关闭前台菜单或 Dashboard，保留后面的窗口。
+
 ## 维护入口
 
 - [主题配置](../src/lib/desktop-profiles.ts)统一维护主题 ID、名称、虚拟硬件与本地存储访问。首屏恢复和主题选择器共用同一份 ID。
-- [桌面入口](../src/lib/desktop-shell.ts)管理桌面内的访问历史、外观和命令分派。[窗口管理](../src/lib/window-manager.ts)按窗口和任务按钮的配对维护叠放顺序，处理焦点、移动、缩放、最小化、关闭和显示桌面。
+- [桌面入口](../src/lib/desktop-shell.ts)管理桌面内的访问历史、外观和命令分派。[文件夹](../src/lib/desktop-folders.ts)同步各视图的图标、侧栏和地址栏。[窗口管理](../src/lib/window-manager.ts)按窗口和任务按钮的配对维护叠放顺序，处理焦点、移动、缩放、最小化、关闭和显示桌面。
 - [阅读窗口](../src/lib/desktop-windows.ts)负责 URL、阅读缓存和文章滚动位置。导航只替换文档内容，系统属性与资源管理器保留各自的状态。
 - [开始和快捷菜单](../src/lib/desktop-menus.ts)、[显示设置](../src/lib/display-options.ts)和[时钟](../src/lib/desktop-clock.ts)各自处理交互。[系统属性](../src/lib/system-properties.ts)在用户打开时加载。表单输入通过文本节点和控件值写入。
 - [界面字形与桌面外观](../src/styles/desktop-ui.css)将小字号的界面字体与文章排版分开。访客电脑有宋体和微软雅黑时直接调用本地字体。旧版 Windows 的中文界面缺字时使用[文泉驿点阵宋体](https://github.com/AmusementClub/WenQuanYi-Bitmap-Song-TTF)子集，98 西文另备 lou 绘制的像素字体。详见[字体说明](../public/fonts/NOTICE.txt)。更换标题或菜单后可用 FontTools 和 Brotli 运行 `python scripts/subset-desktop-font.py "WenQuanYi Bitmap Song 12px.ttf"` 更新子集。原字体文件与网页中引用的微软字体无须放入站点目录。
@@ -56,4 +62,4 @@ Windows 版还能从「开始」打开系统属性和控制面板。「运行」
 DESKTOP_TEST_URL=http://127.0.0.1:4379/ CHROMIUM_PATH=/path/to/chromium node --test tests/desktop-ui.test.mjs
 ```
 
-用例覆盖五套主题的属性入口、选项卡、阅读位置与返回流程，也检查预览隔离、默认图标排列、开始菜单或 Dock、磁盘视图与属性窗口尺寸。人工检查时可在 Chromium 的 Rendered Fonts 面板分别查看「我的电脑」、系统版本文字和文章标题，确认中文字形以及西文的实际字体。
+用例覆盖五套主题的属性入口、选项卡、阅读位置与返回流程，也检查预览隔离、默认图标排列、开始菜单或 Dock、磁盘视图与属性窗口尺寸。新增的连续操作用例覆盖拖动后切换目录、主题切换及后退、最近文档、保存或放弃改名、菜单边界和 Dashboard 文章链接。人工检查时可在 Chromium 的 Rendered Fonts 面板分别查看「我的电脑」、系统版本文字和文章标题，确认中文字形以及西文的实际字体。

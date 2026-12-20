@@ -297,11 +297,27 @@
   }
 }
 @media(max-width:670px) {
-  #desktop-shell[data-desktop-skin=vista] [data-panel=computer] .pc-actions {
+  #desktop-shell[data-desktop-skin=vista] [data-file-manager] .pc-actions {
     & [data-open=network],& [data-open=control] {display:none}
     & button {padding-inline:2px}
   }
 }
 @media(max-width:410px) {
-  #desktop-shell[data-desktop-skin=vista] [data-panel=computer] .pc-actions button i {display:none}
+  #desktop-shell[data-desktop-skin=vista] [data-file-manager] .pc-actions button i {display:none}
+}
+
+#desktop-shell:is([data-desktop-skin=xp],[data-desktop-skin=vista]) .start-menu {
+  &[data-expanded]:not([data-filter]) .start-program-list > :is(a,button,hr):not(:first-child) {display:none}
+  &:is([data-expanded],[data-filter]) .start-program-list :is(a,button) {
+    min-height:22px;height:auto;padding-block:1px;
+  }
+  &:is([data-expanded],[data-filter]) .start-program-list [data-ui-icon] {width:18px;height:18px}
+  & [data-recent-toggle]::after {content:'';margin-left:auto;border:4px solid transparent;border-left-color:currentColor}
+  & [data-recent-menu] {
+    position:absolute;z-index:2;width:min(206px,100% - 4px);max-height:100%;overflow:auto;
+    background:white;box-shadow:2px 3px 6px #0005;border:1px solid #4e6e9d;color:#222;padding:3px;
+    & :is(a,[data-recent-links]:not(:has(a))) {display:flex;padding:5px 8px;min-height:25px;align-items:center}
+    & [data-recent-links]:not(:has(a)) {color:#777}
+    & a:hover {color:white;background:#316ac5}
+  }
 }

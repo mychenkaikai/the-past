@@ -6,7 +6,7 @@
   & .desktop-shortcuts {
     & [data-open=files] {order:-1}
     & a {order:1}
-    & [data-classic][data-open=network] {order:2}
+    & [data-open=dial] {order:2}
     & .desktop-shortcut span {margin-top:4px}
     & .desktop-shortcut:is([data-picked],[data-context-active],:focus-visible) span {background:var(--ie-active)}
   }

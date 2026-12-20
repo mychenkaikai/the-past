@@ -107,6 +107,10 @@
   }
 
   /* Common window chrome. */
+  & [data-window=center]:not([data-panel=welcome],[data-folder-shell],.maximized) {
+    top:var(--desktop-window-top);
+    max-height:calc(100% - var(--desktop-window-top) - var(--bar-height) - 5px);
+  }
   & [data-window=center] {
     padding:4px;border:0;box-shadow:inset 1px 1px #c0c0c0,inset -1px -1px black,inset 2px 2px white,inset -2px -2px gray;
     & .aero-titlebar {height:18px;margin-bottom:1px}

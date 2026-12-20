@@ -8,6 +8,7 @@ export function setupMenus(root: HTMLElement, windows: WindowManager, open: (pla
   const start = root.querySelector<HTMLElement>('[data-start-menu]')!;
   const toggle = root.querySelector<HTMLButtonElement>('[data-start-toggle]')!;
   const all = start.querySelector<HTMLButtonElement>('[data-all-programs]')!;
+  const recent = setupRecent(start,root);
   const search = start.querySelector<HTMLInputElement>('[data-start-search]')!;
   const popup = root.querySelector<HTMLElement>('[data-context-menu]')!;
   const tray = root.querySelector<HTMLElement>('[data-tray-popup]')!;
@@ -23,6 +24,7 @@ export function setupMenus(root: HTMLElement, windows: WindowManager, open: (pla
   let trigger: HTMLElement | undefined;
   let commands: Entry[] = [];
   function dismiss() {
+    recent.close();
     start.hidden = popup.hidden = tray.hidden = true;
     closeExplorerMenus();
     toggle.setAttribute('aria-expanded', 'false');
@@ -33,12 +35,17 @@ export function setupMenus(root: HTMLElement, windows: WindowManager, open: (pla
 
   function filter() {
     let hits = 0;
+    recent.close();
+    start.querySelector('.start-program-list')!.scrollTop = 0;
     const query = search.value.trim().toLowerCase();
     start.toggleAttribute('data-filter', !!query);
+    const matches = new Set<string>();
     start.querySelectorAll<HTMLElement>('[data-program]').forEach(el => {
       const hiddenForSkin = el.classList.contains(skinOf(root) === 'xp' ? 'vista-only' : 'xp-only');
       el.hidden = hiddenForSkin || !(el.dataset.program + el.textContent).toLowerCase().includes(query);
-      if (!el.hidden) hits++;
+      const key = el.dataset.open || el.dataset.system || el.dataset.program!;
+      if (query && matches.has(key)) el.hidden = true;
+      if (!el.hidden) { hits++; matches.add(key); }
     });
     start.querySelector<HTMLElement>('[data-start-empty]')!.hidden = hits !== 0;
   }
@@ -68,7 +75,7 @@ export function setupMenus(root: HTMLElement, windows: WindowManager, open: (pla
   });
   start.addEventListener('click', event => {
     const target = event.target as Element;
-    if (target.closest('[data-desktop-print]')) { dismiss(); window.print(); return; }
+    if (!target.closest('[data-recent-toggle],[data-recent-menu]')) recent.close();
     if (target.closest('[data-session-choices]')) {
       const rect = target.closest('[data-session-choices]')!.getBoundingClientRect();
       menu([
@@ -173,7 +180,6 @@ export function setupMenus(root: HTMLElement, windows: WindowManager, open: (pla
       root.dataset.pcView = button.dataset.pcView;
       root.querySelectorAll('[data-command-pc=views]').forEach(item =>
         item.setAttribute('aria-pressed',String(button.dataset.pcView === 'list')));
-      open('computer');
     } else if (button.hasAttribute('data-close-explorer')) windows.close('center');
     else if (button.hasAttribute('data-open-history')) history.click();
   });
@@ -287,6 +293,7 @@ export function setupMenus(root: HTMLElement, windows: WindowManager, open: (pla
       if (properties) { dismiss(); properties.run(); event.preventDefault(); return; }
     }
     if (event.key === 'Escape') {
+      if (recent.close(true)) return;
       if (trigger) {
         const previous = trigger;
         dismiss();
@@ -375,4 +382,65 @@ function setupTray(root: HTMLElement, tray: HTMLElement, toggle: (button: HTMLEl
     slider.valueAsNumber = Number(readLocal('bgm_volume') ?? .5) * 100;
     level();
   });
+}
+
+// Keep only articles actually opened in this tab. Desktop previews never
+// read or persist the browser's own history.
+function setupRecent(start: HTMLElement, root: HTMLElement) {
+  const menu = start.querySelector<HTMLElement>('[data-recent-menu]')!;
+  const links = menu.querySelector<HTMLElement>('[data-recent-links]')!;
+  const toggles = start.querySelectorAll<HTMLButtonElement>('[data-recent-toggle]');
+  const articles = new Map<string,string>();
+  let current: HTMLButtonElement | undefined;
+  function remember() {
+    const title = root.querySelector<HTMLElement>('[data-browser-page]')?.dataset.pageTitle;
+    if (!title || !location.pathname.includes('/posts/')) return;
+    const href = location.pathname;
+    articles.delete(href);
+    articles.set(href, title);
+    if (articles.size > 6) articles.delete(articles.keys().next().value!);
+  }
+  remember();
+  document.addEventListener('astro:after-swap',remember);
+
+  function close(focus = false) {
+    if (!current) return false;
+    menu.hidden = true;
+    current.setAttribute('aria-expanded','false');
+    if (focus) current.focus({preventScroll:true});
+    current = undefined;
+    return true;
+  }
+  function show(button: HTMLButtonElement) {
+    current = button;
+    button.setAttribute('aria-expanded','true');
+    links.replaceChildren();
+    if (!articles.size) links.textContent = '还没有阅读记录';
+    for (const [href,title] of Array.from(articles).reverse()) {
+      const a = document.createElement('a');
+      a.href = href;
+      a.textContent = title;
+      links.append(a);
+    }
+    menu.hidden = false;
+    const rect = start.getBoundingClientRect();
+    const row = button.getBoundingClientRect();
+    const left = row.right + menu.offsetWidth < innerWidth ? row.right - 3 : row.left - menu.offsetWidth + 3;
+    menu.style.left = Math.max(0,left-rect.left)+'px';
+    menu.style.top = Math.max(0,Math.min(row.top-rect.top,rect.height-menu.offsetHeight-4))+'px';
+  }
+  toggles.forEach(button => {
+    button.addEventListener('click',() => { if (!close()) show(button); });
+    button.addEventListener('keydown',event => {
+      if (event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      show(button);
+      menu.querySelector('a')?.focus();
+    });
+  });
+  menu.addEventListener('keydown',event => {
+    if (event.key === 'ArrowLeft') close(true);
+  });
+  window.addEventListener('resize',() => close());
+  return {close};
 }

@@ -1,13 +1,15 @@
 /* The Explorer frame keeps a single back/forward history for all desktops. */
 #desktop-shell .xp-location,#desktop-shell .xp-tools {display:none}
-#desktop-shell:is([data-desktop-skin=xp],[data-desktop-skin=vista]) [data-panel=computer] {
+#desktop-shell:is([data-desktop-skin=xp],[data-desktop-skin=vista]) [data-file-manager] {
   &:not(.maximized) {
     width:var(--pc-width);height:var(--pc-height);max-height:none;
     top:round(down,calc((100% - var(--bar-height) - var(--pc-height))/2),1px);
     left:round(down,calc((100% - var(--pc-width))/2),1px);
   }
   & .window-interior {min-height:0}
-  & [data-view=computer] {height:100%;display:flex;flex-direction:column}
+  & .file-manager {display:flex;flex-direction:column;height:100%;min-height:0}
+  & .empty-message {margin:24px auto;text-align:center;color:#555;font:12px var(--ui-font)}
+  & .computer-list > section {min-width:0}
   & .computer-pane {display:flex;min-height:0;flex:1}
   & .computer-pane aside {display:block;flex:none;overflow:auto;scrollbar-width:thin}
   & .computer-pane aside :is(button,a) {display:flex;align-items:center;gap:5px;border:0;cursor:default}
@@ -22,7 +24,7 @@
     & [aria-current],& :is(button,a):hover {background:#e2e7eb}
   }
 }
-#desktop-shell[data-desktop-skin=xp] [data-panel=computer] {
+#desktop-shell[data-desktop-skin=xp] [data-file-manager] {
   --pc-width:min(786px,100% - 12px);--pc-height:min(556px,100% - 42px);
   & .explorer-menu {height:23px;min-height:0;border:none;background:#f3f1e7}
   & .explorer-menu > span {border-left:1px solid #d5d0bb}
@@ -49,6 +51,9 @@
     & b {margin-left:auto;background:linear-gradient(120deg,#e2ebfe,#b6cafa);color:#36529e;width:16px;height:17px}
   }
   & .computer-pane aside {width:211px;padding:12px;background:linear-gradient(#7ba1e6,#6375d6)}
+  &[data-panel=computer] .xp-tasks details:first-child :is([data-open=computer],[data-system=disk]),
+  &:not([data-panel=drive]) .xp-tasks [data-system=disk] {display:none}
+  &:not([data-panel=computer]) .xp-tasks details:first-child [data-system=devices] {display:none}
   & .xp-tasks details {
     border:1px solid #fff;background:#d6dff7;border-radius:5px 5px 0 0;padding-bottom:7px;
     & summary {height:24px;padding:3px 10px;margin-bottom:6px}
@@ -65,7 +70,7 @@
   & .window-status {display:none}
 }
 #desktop-shell[data-desktop-skin=xp]:not([data-folder-tree]) .folder-tree {display:none}
-#desktop-shell[data-desktop-skin=xp][data-folder-tree] [data-panel=computer] {
+#desktop-shell[data-desktop-skin=xp][data-folder-tree] [data-file-manager] {
   & .xp-tasks {display:none}
   & aside {padding:0;background:white;border-right:3px groove #fff}
 }
@@ -85,9 +90,13 @@
     box-shadow:0 0 0 1px #fff8,inset 0 1px 2px #9cbdc680;border-radius:0;
     &::after {content:'';background:var(--sprites) 57.14286% 20%/800% 600%;width:16px;height:16px}
   }
-  & [data-panel=computer] {
+  & [data-file-manager] {
     --pc-width:min(885px,100% - 16px);--pc-height:min(520px,100% - 46px);
-    & .navigation-bar .address-bar :is(button,.crumb-arrow) {display:none}
+    &[data-panel=computer] .navigation-bar .address-bar :is(button,.crumb-arrow) {display:none}
+    & .computer-list > section {display:contents}
+    &:not([data-panel=computer],[data-panel=drive]) :is(.drive-details,[data-system=disk]) {display:none}
+    &:is([data-panel=computer],[data-panel=drive]) .folder-details {display:none}
+    & .folder-details {--glyph:40px;display:flex;align-items:center;gap:10px;padding:8px 18px;background:linear-gradient(110deg,white,#d6edfa);border-top:1px solid #adc8e1;color:#21517b}
     & .pc-actions {
       flex:none;min-height:30px;gap:3px;padding:1px 4px;color:white;flex-wrap:nowrap;overflow:auto;
       background:linear-gradient(#6a9ca9,#327481 42%,#11515e 48%,#24788c);border-color:#12434d;
@@ -106,29 +115,29 @@
     & .drive-headings span {padding:2px 10px;width:min(20%,114px);border-right:1px solid #ddd;white-space:nowrap}
     & .drive-headings span:first-child {background:#daf0fa;width:119px}
     & .volumes {display:contents}
-    & .volumes :is(button,a) {width:119px;flex-direction:column;gap:2px;text-align:center;padding:5px 3px}
-    & .volumes [data-open=drive],& .volumes :is(button,a):hover {background:linear-gradient(#eff9ff,#d7efff);border-color:#b8dbf4}
+    & .volumes :is(button,a) {width:119px;overflow-wrap:anywhere;flex-direction:column;gap:2px;text-align:center;padding:5px 3px}
+    &[data-panel=computer] .volumes [data-open=drive],& .volumes :is(button,a):hover {background:linear-gradient(#eff9ff,#d7efff);border-color:#b8dbf4}
     & .drive-details {display:flex;align-items:center;gap:25px;text-align:left;flex:none;--glyph:48px;
       padding:7px 16px;background:linear-gradient(110deg,white,#d6edfaf7 70%,#bddff2dc),var(--wallpaper) bottom/cover;border-top:1px solid #adc8e1;color:#21517b}
     & .disk-meter {margin:0 0 0 8px;display:inline-block;vertical-align:middle}
   }
 }
-#desktop-shell:is([data-desktop-skin=xp],[data-desktop-skin=vista])[data-pc-view=list] [data-panel=computer] {
+#desktop-shell:is([data-desktop-skin=xp],[data-desktop-skin=vista])[data-pc-view=list] [data-file-manager] {
   & .computer-list {--glyph:16px;display:flex;flex-direction:column;align-content:stretch;flex-wrap:nowrap}
   & .volumes {display:contents}
   & .volumes :is(button,a) {flex-direction:row;gap:6px;text-align:left;width:100%;min-height:25px}
 }
 @media(max-width:585px) {
-  #desktop-shell:is([data-desktop-skin=xp],[data-desktop-skin=vista]) [data-panel=computer] .computer-pane aside {display:none}
+  #desktop-shell:is([data-desktop-skin=xp],[data-desktop-skin=vista]) [data-file-manager] .computer-pane aside {display:none}
 }
 @media(max-width:650px) {
-  #desktop-shell[data-desktop-skin=vista] [data-panel=computer] {
+  #desktop-shell[data-desktop-skin=vista] [data-file-manager] {
     & .drive-details {gap:7px;padding-inline:6px}
     & .drive-details > span:last-child,& .drive-headings span:last-child {display:none}
     & .drive-headings span {width:33.33%}
     & .volumes :is(button,a) {width:102px}
   }
-  #desktop-shell[data-desktop-skin=xp] [data-panel=computer] {
+  #desktop-shell[data-desktop-skin=xp] [data-file-manager] {
     & .xp-tools button {padding:2px}
     & .xp-tools button:nth-child(3),& .explorer-menu details:nth-child(4) {display:none}
     & .xp-location button {min-width:0}

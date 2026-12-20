@@ -232,3 +232,122 @@ test('desktop previews use the appropriate icons, menus, volumes and system wind
     assert.deepEqual(errors,[]);
   } finally { await browser.close(); }
 });
+
+test('window bounds, folder navigation, menus and saved settings survive everyday use', {skip:!base}, async () => {
+  const { chromium } = createRequire(import.meta.url)('playwright-core');
+  const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
+  try {
+    const page = await browser.newPage({locale:'zh-CN',viewport:{width:1280,height:800}});
+    const errors = [];
+    page.on('pageerror',error => errors.push(error.message));
+    const center = page.locator('[data-window=center]');
+    const system = page.locator('[data-window=system]');
+    const start = page.locator('[data-start-toggle]');
+    const open = async (skin,view='home') => {
+      await page.goto(new URL('?skin='+skin+'&view='+view,base).href);
+      await page.locator('[data-task=browser][aria-pressed]').waitFor({state:'attached'});
+    };
+    const click = selector => page.locator(selector+':visible').click();
+    const checkBounds = async () => {
+      const bounds = await center.boundingBox();
+      const bar = await page.locator('.vista-taskbar').boundingBox();
+      assert.ok(bounds.x >= 0 && bounds.y >= 0 && bounds.x + bounds.width <= page.viewportSize().width && bounds.y+ bounds.height <= bar.y+1,
+        JSON.stringify({bounds,bar}));
+    };
+
+    await open('xp');
+    const title = await center.locator('[data-drag-handle]').boundingBox();
+    await page.mouse.move(title.x+80,title.y+10);
+    await page.mouse.down();
+    await page.mouse.move(1270,710,{steps:6});
+    await page.mouse.up();
+    await start.click();
+    await click('.start-places [data-open=computer]');
+    await checkBounds();
+    const pc = await center.boundingBox();
+    for (const target of ['drive','files']) {
+      await click('.volumes [data-open='+target+']');
+      assert.equal(await center.getAttribute('data-panel'),target);
+      assert.equal(await center.locator('.explorer-menu').isVisible(),true);
+      assert.deepEqual(await center.boundingBox(),pc);
+    }
+    await start.click();
+    await click('.start-places [data-open=printers]');
+    await center.locator('[data-desktop-print]').waitFor();
+    for (const skin of ['xp','vista']) {
+      await open(skin);
+      const post = page.locator('.reading-rows a').first();
+      const href = await post.getAttribute('href');
+      await post.click();
+      await page.locator('.reader .prose').waitFor();
+      await start.click();
+      await click('[data-recent-toggle]');
+      assert.equal(await page.locator('[data-recent-links] a').first().getAttribute('href'),href);
+      await page.keyboard.press('Escape');
+      assert.equal(await page.locator('[data-start-menu]').isVisible(),true);
+      await click('[data-all-programs]');
+      const list = page.locator('.start-program-list');
+      assert.ok(await list.evaluate(node=>node.scrollHeight <= node.clientHeight+1));
+      if (skin === 'vista') {
+        await page.locator('[data-start-search]').fill('欢迎中心');
+        assert.equal(await list.locator('[data-program]:visible').count(),1);
+      }
+    }
+
+    for (const skin of ['win2000','xp','vista']) {
+      await open(skin,'system');
+      await click('.property-window [data-sheet=name]');
+      const name = system.locator('[data-setting=name]');
+      await name.fill('NEWHOST');
+      await click('[data-apply]');
+      if (skin === 'vista') {
+        await name.fill('NOTSAVED');
+        await click('[data-return]');
+      } else await click('.property-window [data-sheet=general]');
+      assert.equal(await system.locator('[data-pc-name]').first().textContent(),'NEWHOST');
+    }
+    await page.setViewportSize({width:640,height:480});
+    await open('win2000');
+    await click('.welcome-links [data-open=appearance]');
+    await checkBounds();
+    await center.locator('[data-close]').click();
+    await page.locator('.desktop-shortcut[data-open=network]').dblclick();
+    await page.locator('[data-folder98=network]').waitFor();
+    await center.locator('[data-close]').click();
+    await page.locator('.desktop-shortcut[data-open=dial]').dblclick();
+    await page.locator('[data-folder98=dial]').waitFor();
+
+    await open('osx','system');
+    await page.locator('.mac-about').waitFor();
+    await click('[data-dashboard-toggle]');
+    await page.keyboard.press('Escape');
+    assert.equal(await system.isVisible(),true);
+    await click('.edit-menu summary');
+    assert.ok((await page.locator('.edit-menu > div').boundingBox()).x >= 0);
+    await page.keyboard.press('Escape');
+    assert.equal(await system.isVisible(),true);
+    await system.locator('[data-close]').click();
+    await click('[data-dashboard-toggle]');
+    await page.locator('[data-headline]:visible').first().click();
+    await page.locator('[data-browser-window] .reader .prose').waitFor();
+    assert.equal(await page.locator('.windows-sidebar').isVisible(),false);
+
+    await page.setViewportSize({width:1280,height:800});
+    await open('xp','start');
+    await click('.start-places [data-open=control]');
+    await click('[data-view=control] [data-open=appearance]');
+    await click('[data-skin-choice=osx]');
+    await click('[data-back]');
+    await page.locator('[data-panel=welcome]').waitFor();
+    await click('[data-finder-mode=columns]');
+    await page.locator('.cover-stage [data-front]').waitFor();
+    await click('[data-dock=文稿]');
+    await page.locator('.mac-volume [data-mac-folder=files] a').first().waitFor();
+    await click('[data-finder-mode=columns]');
+    const preview = await page.locator('.volume-preview:visible').boundingBox();
+    assert.ok(preview.width > (await page.locator('.volume-contents').boundingBox()).width / 2);
+    await page.reload();
+    assert.equal(await page.locator('#desktop-shell').getAttribute('data-desktop-skin'),'osx');
+    assert.deepEqual(errors,[]);
+  } finally { await browser.close(); }
+});

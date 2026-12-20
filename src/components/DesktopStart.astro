@@ -7,7 +7,7 @@ const programs = [
   ['control','control','控制面板'], ['network','network','网络'], ['paint','appearance','个性化'],
   ['recycle','recycle','回收站'], ['help','help','帮助'],
 ];
-const recent = [
+const featured = [
   ['msn','MSN Explorer',getPostPath('msn-signature-status'),'xp'],
   ['center','Windows Media Center',getArchivePath('怀旧影视'),'vista'],
   ['games','Windows Ultimate Extras',getArchivePath('怀旧游戏'),'vista'],
@@ -29,7 +29,7 @@ const recent = [
       </a>
       <hr/>
       <button class="vista-only" data-open="welcome" data-program="欢迎中心"><i data-ui-icon="welcome"></i>欢迎中心</button>
-      {recent.map(([icon,name,href,skin]) =>
+      {featured.map(([icon,name,href,skin]) =>
         <a href={href} class:list={[skin!=='both' && skin+'-only']} data-program={name} title={name+' · 阅读相关随笔'}>
           <i data-ui-icon={icon}></i>{name}
         </a>
@@ -58,24 +58,29 @@ const recent = [
   <div class="start-places">
     <button class="vista-only" data-open="files">时光访客</button>
     <button data-open="files"><i data-ui-icon="documents"></i><span class="xp-only">我的文档</span><span class="vista-only">文档</span></button>
-    <a class="xp-only" href={getArchivePath()}><i data-ui-icon="recent"></i>我最近的文档</a>
+    <button class="xp-only" data-recent-toggle aria-expanded="false" aria-controls="recent-posts"><i data-ui-icon="recent"></i>我最近的文档</button>
     <a href={getArchivePath('怀旧物件')}><i data-ui-icon="pictures"></i><span class="xp-only">图片收藏</span><span class="vista-only">图片</span></a>
     <a href={getArchivePath('怀旧音乐')}><i data-ui-icon="music"></i><span class="xp-only">我的音乐</span><span class="vista-only">音乐</span></a>
     <a class="vista-only" href={getArchivePath('怀旧游戏')}>游戏</a>
     <hr class="vista-only"/>
-    <a class="vista-only" href={getArchivePath()}>最近的项目</a>
+    <button class="vista-only" data-recent-toggle aria-expanded="false" aria-controls="recent-posts">最近的项目</button>
     <button data-open="computer"><i data-ui-icon="computer"></i><span data-place="computer">计算机</span></button>
     <button class="vista-only" data-open="network">网络</button>
     <button class="vista-only" data-open="network">连接到</button>
     <hr/>
     <button data-open="control"><i data-ui-icon="control"></i>控制面板</button>
-    <button class="xp-only" data-desktop-print><i data-ui-icon="print"></i>打印机和传真</button>
+    <button class="xp-only" data-open="printers"><i data-ui-icon="print"></i>打印机和传真</button>
     <button class="vista-only" data-open="appearance">个性化</button>
     <hr class="xp-only"/>
     <button data-open="help"><i data-ui-icon="help"></i>帮助和支持</button>
     <button class="xp-only" data-site-search-trigger><i data-ui-icon="search"></i>搜索</button>
     <button class="xp-only" data-system="run"><i data-ui-icon="run"></i>运行…</button>
   </div>
+  <nav id="recent-posts" data-recent-menu aria-label="最近阅读" hidden>
+    <div data-recent-links></div>
+    <hr/>
+    <a href={getArchivePath()}><i data-ui-icon="documents"></i>文章归档</a>
+  </nav>
   <div class="start-bottom">
     <button data-exit98="logout" aria-label="注销或锁定模拟桌面"><i class="xp-only" data-ui-icon="logout"></i><i class="vista-only" data-ui-icon="lock"></i><span class="xp-only">注销</span></button>
     <button data-power title="关闭模拟桌面" aria-label="关闭计算机"><i data-ui-icon="power"></i><span class="vista-only" aria-hidden="true"></span><b class="xp-only">关闭计算机</b></button>

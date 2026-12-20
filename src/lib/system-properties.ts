@@ -48,7 +48,7 @@ function general(skin: Skin, pc: Machine) {
   return `<div class="classic-general">
     <div>${logo(xp ? 'xp' : 'win98')}</div>
     <div><p>系统：</p><p class="indent">Microsoft ${pc.os}<br>${xp ? 'Professional<br>版本 2002<br>Service Pack 3' : pc.version+'<br>Service Pack 4'}</p>
-    <p>注册给：</p><p class="indent">时光访客<br>怀旧数字博物馆<br><span class="model-id">模拟配置 · ${pc.name}</span></p>
+    <p>注册给：</p><p class="indent">时光访客<br>怀旧数字博物馆<br><span class="model-id">模拟配置 · <span data-pc-name></span></span></p>
     <p>计算机：</p><p class="indent">${pc.cpu}<br>${xp ? pc.speed + '<br>' + pc.ram + ' 的内存' : 'GenuineIntel<br>AT/AT COMPATIBLE<br>' + pc.ram + ' RAM'}</p></div>
   </div>`;
 }
@@ -221,17 +221,20 @@ export function setupProperties(root: HTMLElement, windows: WindowManager, openP
     const saved = writeLocal('museum-name-'+skin,draft.name) && writeLocal('museum-group-'+skin,draft.group)
       && writeLocal('museum-motion-'+skin,draft.motion?'on':'off');
     root.querySelectorAll('[data-machine-label],[data-summary-name]').forEach(el => el.textContent = draft.name);
-    root.querySelector('[data-group-label]')!.textContent = draft.group;
+    root.querySelectorAll('[data-group-label]').forEach(el => el.textContent = draft.group);
     root.classList.toggle('motion-off',!draft.motion);
     dirty = false;
     display(page);
     message(saved?'已应用到模拟桌面。':'更改仅在当前桌面生效。');
     return true;
   }
+  function savedSettings() {
+    return {name:root.querySelector('[data-machine-label]')!.textContent!,
+      group:root.querySelector('[data-group-label]')!.textContent!, motion:!root.classList.contains('motion-off')};
+  }
   function open(value: string) {
     skin = skinOf(root);
-    draft = {name:root.querySelector('[data-machine-label]')!.textContent!,
-      group:root.querySelector('[data-group-label]')!.textContent!, motion:!root.classList.contains('motion-off')};
+    draft = savedSettings();
     dirty = false;
     trail = [];
     frame.style.removeProperty('top');
@@ -277,7 +280,15 @@ export function setupProperties(root: HTMLElement, windows: WindowManager, openP
       if (isTab) body.querySelector<HTMLButtonElement>('[aria-selected="true"]')?.focus();
       else frame.focus({preventScroll:true});
     } else if (button.dataset.placeLink) { close(); openPlace(button.dataset.placeLink); }
-    else if (button.hasAttribute('data-return')) display(trail.pop() ?? 'general');
+    else if (button.hasAttribute('data-return')) {
+      const previous = trail.pop() ?? 'general';
+      if (previous === 'general' && skin === 'vista') {
+        // Back leaves the property sheet without applying its pending edits.
+        draft = savedSettings();
+        dirty = false;
+      }
+      display(previous);
+    }
     else if (button.hasAttribute('data-cancel')) close();
     else if (button.hasAttribute('data-apply')) applySettings();
   });

@@ -17,9 +17,10 @@ export function setupMac(root: HTMLElement) {
     return active().querySelector<HTMLButtonElement>(`[data-${prefix}${action}]`);
   }
 
+  const dashboard = root.querySelector<HTMLButtonElement>('[data-dashboard-toggle]')!;
   const updateMenu = () => {
     close();
-    if (root.dataset.desktopSkin !== 'osx') return;
+    if (root.dataset.desktopSkin !== 'osx') { toggleDashboard(false); return; }
     const systemMenu = menu.querySelector<HTMLButtonElement>('[data-mac-window="system"]')!;
     systemMenu.hidden = root.querySelector<HTMLButtonElement>('[data-system-task]')!.hidden;
     systemMenu.textContent = properties.querySelector('[data-system-title]')!.textContent;
@@ -54,12 +55,6 @@ export function setupMac(root: HTMLElement) {
   document.addEventListener('pointerdown', event => {
     if (root.dataset.desktopSkin === 'osx' && !menu.contains(event.target as Node)) close();
   });
-  menu.addEventListener('keydown', event => {
-    if (event.key === 'Escape') {
-      menu.querySelector<HTMLElement>('details[open] summary')?.focus();
-      close();
-    }
-  });
   menu.addEventListener('click', event => {
     const el = (event.target as Element).closest<HTMLElement>('a,button');
     if (!el) return;
@@ -81,21 +76,61 @@ export function setupMac(root: HTMLElement) {
       toggle.setAttribute('aria-expanded', String(!win.toggleAttribute('data-toolbar-hidden')));
     });
   }
-  const dashboard = root.querySelector<HTMLButtonElement>('[data-dashboard-toggle]')!;
   const gadgets = root.querySelector<HTMLElement>('[data-gadgets]')!;
   function toggleDashboard(show: boolean) {
     root.toggleAttribute('data-dashboard',show);
     dashboard.setAttribute('aria-expanded',String(show));
   }
   dashboard.addEventListener('click',() => toggleDashboard(!root.hasAttribute('data-dashboard')));
-  root.addEventListener('pointerdown',event => {
+  root.addEventListener('click',event => {
+    if (!root.hasAttribute('data-dashboard')) return;
     const target = event.target as Element;
-    if (!dashboard.contains(target) && (!gadgets.contains(target) || target.closest('a'))) toggleDashboard(false);
+    // Links must receive their click before the overlay can disappear.
+    if (!dashboard.contains(target) && (target === gadgets || !gadgets.contains(target) || target.closest('a'))) {
+      toggleDashboard(false);
+    }
   });
   document.addEventListener('keydown',event => {
-    if (event.key === 'Escape' && root.hasAttribute('data-dashboard')) toggleDashboard(false);
+    if (event.key !== 'Escape' || root.dataset.desktopSkin !== 'osx' || document.querySelector('dialog[open]')) return;
+    const current = menus.find(item => item.open);
+    if (root.hasAttribute('data-dashboard')) {
+      toggleDashboard(false);
+      dashboard.focus({preventScroll:true});
+    } else if (current) {
+      close();
+      current.querySelector('summary')?.focus({preventScroll:true});
+    } else return;
+    event.preventDefault();
+    event.stopPropagation();
   },true);
+  setupFolderPreview(finder);
   setupCoverFlow(finder);
+}
+
+function setupFolderPreview(finder: HTMLElement) {
+  const contents = finder.querySelector<HTMLElement>('.volume-contents')!;
+  const label = contents.querySelector('.volume-preview strong')!;
+  const icon = contents.querySelector<HTMLElement>('.volume-preview i')!;
+  const select = (item: HTMLElement | null) => {
+    contents.querySelector('[data-selected]')?.removeAttribute('data-selected');
+    if (!item) return;
+    const glyph = item.querySelector<HTMLElement>('[data-leopard]')!;
+    icon.dataset.leopard = glyph.dataset.leopard;
+    label.textContent = item.textContent!.trim();
+    item.setAttribute('data-selected','');
+  };
+  const sync = () => {
+    contents.scrollTop = 0;
+    select(contents.querySelector('[data-mac-folder]:not([hidden]) :is(a,button)'));
+  };
+  const highlight = (event: Event) => {
+    const item = (event.target as Element).closest<HTMLElement>('a,button');
+    if (item && !item.hasAttribute('data-selected')) select(item);
+  };
+  contents.addEventListener('focusin',highlight);
+  contents.addEventListener('pointerover',highlight);
+  new MutationObserver(sync).observe(finder,{attributes:true,attributeFilter:['data-panel']});
+  sync();
 }
 
 function setupCoverFlow(finder: HTMLElement) {
@@ -108,7 +143,7 @@ function setupCoverFlow(finder: HTMLElement) {
   const modes = finder.querySelectorAll<HTMLButtonElement>('[data-finder-mode]');
   const total = covers.length;
   const previous = { folder:'icons', reading:'flow' };
-  const viewKey = () => finder.dataset.panel==='computer' ? 'folder' : 'reading';
+  const viewKey = () => finder.hasAttribute('data-file-manager') ? 'folder' : 'reading';
   const restoreMode = () => {
     finder.dataset.finderView = previous[viewKey()];
     modes.forEach(button => button.setAttribute('aria-pressed',String(button.dataset.finderMode === finder.dataset.finderView)));

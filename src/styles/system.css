@@ -207,12 +207,12 @@
     & strong:last-of-type ~ button {margin-left:16px}
     & strong:last-of-type ~ button::before {display:none}
     & button {color:white;margin-bottom:5px;text-shadow:0 1px 2px #1238}
-    & [data-sheet]::before {content:'';display:inline-block;vertical-align:middle;width:12px;height:14px;background:conic-gradient(#ffcf1c 0 25%,#145ec3 0 50%,#ffcf1c 0 75%,#145ec3 0);clip-path:polygon(50% 0,100% 12%,90% 70%,50% 100%,10% 70%,0 12%);margin-right:5px}
+    & [data-sheet]::before {content:'';display:inline-block;vertical-align:middle;width:16px;height:16px;background:var(--sprites) 42.85714% 100% / 800% 600%;margin-right:5px}
   }
   & .info-main {padding:16px 22px;position:relative}
   & .info-main .help-button {position:absolute;top:3px;right:4px;min-height:16px;width:16px;height:16px;line-height:14px;color:white;text-align:center;border-radius:50%;background:linear-gradient(#63bcff,#0063c1);font-weight:bold;padding:0}
   & .info-main [data-sheet=name] {float:right}
-  & .info-main [data-sheet=name]::before {content:'';display:inline-block;width:12px;height:14px;vertical-align:middle;background:conic-gradient(#ffcf1c 0 25%,#145ec3 0 50%,#ffcf1c 0 75%,#145ec3 0);clip-path:polygon(50% 0,100% 12%,90% 70%,50% 100%,10% 70%,0 12%);margin-right:5px}
+  & .info-main [data-sheet=name]::before {content:'';display:inline-block;width:16px;height:16px;vertical-align:middle;background:var(--sprites) 42.85714% 100% / 800% 600%;margin-right:5px}
   & .info-main h2 {font:17px/1.5 var(--ui-font);color:#003e81;margin-bottom:12px}
   & .info-main h3 {font:12px/1.5 var(--ui-font);clear:both;display:flex;gap:9px;align-items:center;margin:13px 0 7px}
   & .info-main h3::after {content:'';flex:1;height:1px;background:#ddd}

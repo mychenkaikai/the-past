@@ -43,3 +43,7 @@
 [data-icon98="directory"] { --icon-x: -1312px; }
 [data-icon98="search"] { --icon-x: -1344px; }
 [data-icon98="clock"] { --icon-x: -1376px; }
+[data-icon98="nearby"] { --icon-x: -1408px; }
+[data-icon98="entire"] { --icon-x: -1440px; }
+[data-icon98="host"] { --icon-x: -1472px; }
+[data-icon98="share"] { --icon-x: -1504px; }

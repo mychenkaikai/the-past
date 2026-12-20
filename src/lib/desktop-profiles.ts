@@ -19,6 +19,7 @@ export const machines = {
 export type Machine = typeof machines[Skin];
 
 export const folderNames98 = {
+  dial:'拨号网络', nearby:'邻近的计算机', entire:'整个网络',
   floppy:'3½ 软盘 (A:)', disc:'光盘 (D:)', printers:'打印机', tasks:'计划任务', web:'Web 文件夹',
   briefcase:'我的公文包', services:'联机服务', outlook:'Outlook Express',
 };
@@ -30,8 +31,8 @@ const vista = {
 const classic = { ...vista, computer:'我的电脑', files:'我的文档', network:'网上邻居', appearance:'显示属性', system:'系统属性' };
 export const labels = {
   vista,
-  xp: { ...classic, welcome:'Windows XP 漫游', help:'帮助和支持' },
-  win2000: { ...classic, welcome:'Windows 2000 入门', disc:'光盘 (D:)', help:'帮助' },
+  xp: { ...classic, printers:'打印机和传真', welcome:'Windows XP 漫游', help:'帮助和支持' },
+  win2000: { ...classic, welcome:'Windows 2000 入门', dial:'网络和拨号连接', disc:'光盘 (D:)', help:'帮助' },
   win98: { ...classic, welcome:'欢迎使用 Windows 98', drive:'(C:)', help:'帮助' },
   osx: { ...vista, welcome:'怀旧数字博物馆', computer:'Macintosh HD', drive:'Macintosh HD', files:'文稿', recycle:'废纸篓', appearance:'系统偏好设置', help:'桌面使用帮助', system:'关于本机' },
 };

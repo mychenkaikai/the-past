@@ -143,6 +143,10 @@ archive file names and bit depths.
 | directory | [w98_directory_program_group.ico](https://cdn.jsdelivr.net/gh/trapd00r/win95-winxp_icons@master/icons/w98_directory_program_group.ico) | 8 / 8 |
 | search | [w2k_search.ico](https://cdn.jsdelivr.net/gh/trapd00r/win95-winxp_icons@master/icons/w2k_search.ico) | 8 / 8 |
 | clock | [w98_calendar.ico](https://cdn.jsdelivr.net/gh/trapd00r/win95-winxp_icons@master/icons/w98_calendar.ico) | 8 / 8 |
+| nearby | [w2k_workgroup.ico](https://cdn.jsdelivr.net/gh/trapd00r/win95-winxp_icons@master/icons/w2k_workgroup.ico) | 4 / 4 |
+| entire | [w2k_entire_network.ico](https://cdn.jsdelivr.net/gh/trapd00r/win95-winxp_icons@master/icons/w2k_entire_network.ico) | 8 / 8 |
+| host | [w2k_network_computer.ico](https://cdn.jsdelivr.net/gh/trapd00r/win95-winxp_icons@master/icons/w2k_network_computer.ico) | 8 / 8 |
+| share | [w2k_network_folders.ico](https://cdn.jsdelivr.net/gh/trapd00r/win95-winxp_icons@master/icons/w2k_network_folders.ico) | 8 / 8 |
 
 ## Luna, Aero and Leopard
 

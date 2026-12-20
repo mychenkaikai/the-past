@@ -66,13 +66,13 @@ const destinations = [
     <button data-win98-only class="desktop-shortcut" data-open="briefcase"><i data-icon98="case"></i><span>我的公文包</span></button>
     <button data-win98-only class="desktop-shortcut" data-open="services"><i data-icon98="folder"></i><span>联机服务</span></button>
     <button data-win98-only class="desktop-shortcut" data-open="outlook"><i data-icon98="mail" class="shortcut98"></i><span>Outlook Express</span></button>
-    <button data-classic class="desktop-shortcut" data-open="network"><i data-icon98="connect" class="shortcut98"></i><span>连接到 Internet</span></button>
+    <button data-classic class="desktop-shortcut" data-open="dial"><i data-icon98="connect" class="shortcut98"></i><span>连接到 Internet</span></button>
     <button class="desktop-shortcut" data-open="appearance" title="打开个性化"><VistaIcon name="paint"/><span data-place="appearance">个性化</span></button>
   </div>
 
   <section class="aero-window" data-aero-window data-window="center" data-finder-view="flow" data-panel="welcome" aria-label="欢迎中心" tabindex="-1">
     <header class="aero-titlebar" data-drag-handle>
-      <div class="window-caption"><i data-title98 data-icon98="tour"></i><span class="pc-caption-icon"><VistaIcon name="computer" size={18}/></span><VistaIcon name="documents" size={18}/><i data-mac-only data-leopard="disk"></i><span data-caption>欢迎中心</span></div>
+      <div class="window-caption"><i data-title98 data-icon98="tour"></i><span class="pc-caption-icon"><i data-current-icon data-ui-icon="computer"></i></span><VistaIcon name="documents" size={18}/><i data-mac-only data-leopard="disk"></i><span data-caption>欢迎中心</span></div>
       <button data-mac-only data-toolbar aria-label="切换工具栏" title="切换工具栏" aria-expanded="true"></button>
       <div class="caption-buttons">
         <button data-minimize title="最小化" aria-label="最小化"><span class="minimize-mark"></span></button>
@@ -88,7 +88,7 @@ const destinations = [
       <FinderTools />
       <button class="navigation-caret" data-panel-history title="最近访问的位置" aria-label="最近访问的位置" aria-haspopup="menu">▾</button>
       <div class="xp-tools xp-only">
-        <button data-open="welcome" title="向上" aria-label="向上"><i data-ui-icon="up"></i></button>
+        <button data-open="welcome" data-up-folder title="向上" aria-label="向上"><i data-ui-icon="up"></i></button>
         <button data-site-search-trigger><i data-ui-icon="search"></i>搜索</button>
         <button data-command-pc="folders" aria-pressed="false"><i data-ui-icon="folders"></i>文件夹</button>
         <button data-command-pc="views" title="查看" aria-label="切换查看方式" aria-pressed="false"><i data-ui-icon="views"></i>▾</button>
@@ -98,8 +98,8 @@ const destinations = [
       <button class="help-button" data-open="help" aria-label="帮助" title="桌面使用帮助">?</button>
     </div>
     <div class="xp-location xp-only">
-      地址(<u>D</u>)<button data-open-history><i data-ui-icon="computer"></i><span data-address></span><b>⌄</b></button>
-      <button data-open="computer" aria-label="转到我的电脑"><i data-ui-icon="forward"></i>转到</button>
+      地址(<u>D</u>)<button data-open-history><i data-current-icon data-ui-icon="computer"></i><span data-address></span><b>⌄</b></button>
+      <button data-open="computer" data-folder-go aria-label="转到当前位置"><i data-ui-icon="forward"></i>转到</button>
     </div>
     <div class="window-interior">
       <section data-view="welcome">
@@ -154,12 +154,6 @@ const destinations = [
       </section>
 
       <ComputerPanel />
-      <section data-view="files" hidden>
-        <div class="explorer-toolbar"><button data-open="computer" data-place="computer">计算机</button><i></i><button data-system="general">系统属性</button></div>
-        <div class="explorer-layout"><aside class="explorer-sidebar"><strong>收藏夹链接</strong><button data-open="welcome">桌面</button><a href={getArchivePath()}>文档</a><a href={getTagIndexPath()}>标签索引</a><hr/><span>文件夹</span></aside><div class="explorer-files">{destinations.map(item => <a href={item.href}><VistaIcon name={item.icon} size={64}/><span>{item.title}</span></a>)}</div></div>
-      </section>
-      <section data-view="network" hidden><div class="simple-panel"><VistaIcon name="network" size={72}/><h2 class="panel-title"><span data-win-label>网络连接</span><span data-mac-only>网络</span></h2><p>博物馆模拟局域网</p><div class="network-map"><span data-machine-label></span><span aria-hidden="true">━━━━</span><span data-group-label></span></div><button class="native-button" data-system="name">查看计算机名</button></div></section>
-      <section data-view="recycle" hidden><div class="explorer-toolbar">组织 <span>▾</span><i></i>回收站</div><div class="empty-folder"><VistaIcon name="recycle" size={64}/><p><span data-win-label>回收站是空的。</span><span data-mac-only>废纸篓为空。</span></p></div></section>
       <section data-view="appearance" data-display="themes" hidden>
         <DisplayOptions />
         <div class="skin-panel"><h2 class="panel-title">桌面主题</h2><p>切换主题后，桌面和文章窗口会同时更新。</p>
@@ -262,7 +256,7 @@ const destinations = [
       <button data-open="welcome" title="切换到欢迎中心" aria-label="切换到欢迎中心"><i data-ui-icon="switch"></i></button>
       <a href={getArchivePath()} title="Internet Explorer" aria-label="Internet Explorer"><i data-ui-icon="ie"></i></a>
     </div>
-    <button class:list={["taskbar-window", { active: home }]} data-taskbar-window data-task="center" aria-label="欢迎中心" data-dock="Finder"><i data-title98 data-icon98="tour"></i><i data-mac-only class="dock-image" data-leopard="finder"></i><span class="pc-caption-icon"><VistaIcon name="computer" size={21}/></span><VistaIcon name="documents" size={21}/><span data-taskbar-title>欢迎中心</span></button>
+    <button class:list={["taskbar-window", { active: home }]} data-taskbar-window data-task="center" aria-label="欢迎中心" data-dock="Finder"><i data-title98 data-icon98="tour"></i><i data-mac-only class="dock-image" data-leopard="finder"></i><span class="pc-caption-icon"><i data-current-icon data-ui-icon="computer"></i></span><VistaIcon name="documents" size={21}/><span data-taskbar-title>欢迎中心</span></button>
     <button class:list={["taskbar-window", "browser-task", { active: !home }]} hidden={home} data-browser-task data-task="browser" aria-label="网页浏览器" data-dock="Safari">
       <i data-icon98="ieQuick"></i>
       <i data-mac-only class="dock-image" data-leopard="safari"></i>
@@ -376,19 +370,9 @@ const destinations = [
   .maximized .window-interior { max-height:none; }
   .maximized [data-view="welcome"] { max-width:1020px; margin:auto; }
   .maximized .welcome-banner { min-height:180px; }
-  .explorer-toolbar { background:linear-gradient(#f5fafd,#dce9f4); height:31px; border-bottom:1px solid #c1d0de; display:flex; align-items:center; gap:10px; padding:0 14px; }
-  .explorer-toolbar i { height:16px; width:1px; background:#a9bccb; }
-  .explorer-layout { display:grid; grid-template-columns:150px 1fr; min-height:338px; }
-  .explorer-sidebar { padding:18px 12px; background:linear-gradient(90deg,#eff5fa,#fff); border-right:1px solid #e1e8ef; display:flex; flex-direction:column; align-items:stretch; gap:12px; }
-  .explorer-sidebar strong { font-weight:400; color:#46719a; }
-  .vista-desktop .explorer-sidebar button { text-align:left; padding:0; color:#174b80; }
-  .explorer-sidebar hr { border:0; border-top:1px solid #d5e0e9; }
-  .explorer-files { display:flex; flex-wrap:wrap; align-content:flex-start; gap:20px; padding:28px; }
-  .explorer-files a { display:flex; flex-direction:column; align-items:center; gap:8px; }
   .simple-panel { padding:35px; text-align:center; min-height:370px; }
   .simple-panel .panel-title { margin-top:10px; }
   .simple-panel p { color:#6a7d89; margin-bottom:14px; }
-  .network-map { display:flex; justify-content:center; align-items:center; gap:25px; padding:30px 0; color:#578258; }
   .vista-desktop .native-button { display:inline-block; border:1px solid #8298a7; border-radius:3px; padding:5px 17px; background:linear-gradient(#fff,#e3eaf0); box-shadow:inset 0 0 0 1px white; }
   .empty-folder { min-height:338px; display:flex; align-items:center; justify-content:center; flex-direction:column; gap:12px; color:#697780; }
   .empty-folder small { color:#929da5; }
@@ -435,7 +419,7 @@ const destinations = [
   @media (min-width:1500px) { .aero-window { width:800px; top:17vh; left:19vw; }.windows-sidebar { width:210px; padding-right:35px; gap:30px; }.desktop-shortcuts { top:25px; left:20px; gap:24px; } }
   @media (max-width:1100px) { .aero-window { left:115px; width:calc(100vw - 305px); top:95px; } }
   @media (max-width:850px) { .windows-sidebar { width:160px; padding-left:10px; padding-right:12px; }.aero-window { width:calc(100vw - 265px); left:100px; } }
-  @media (max-width:700px) { .vista-desktop { min-height:0; }.desktop-shortcuts { top:12px; left:8px; right:8px; flex-direction:row; gap:2px; justify-content:space-evenly; }.vista-desktop .desktop-shortcut { width:20%; min-height:72px; font-size:11px; }.desktop-shortcut :global(svg) { width:40px; height:40px; }.aero-window { top:96px; left:12px; width:calc(100% - 24px); }.window-interior { max-height:calc(100dvh - 250px); min-height:350px; }.windows-sidebar { display:none; }.desktop-signature { bottom:51px; font-size:20px; right:17px; }.quick-launch { display:none; }.vista-desktop .taskbar-window { min-width:125px; }.system-tray { gap:9px; padding-right:9px; }.tray-chevron,.tray-language { display:none; }.start-menu { width:min(390px,100%); grid-template-columns:minmax(0,1fr) 126px; max-height:calc(100% - 66px); }.start-program-list :global(svg) { width:29px; }.explorer-layout { grid-template-columns:110px 1fr; }.explorer-files { padding:20px 10px; gap:12px; }.explorer-files :global(svg) { width:48px; }.simple-panel,.appearance-panel { padding:24px 18px; }.network-map { gap:10px; }.wallpaper-choice { grid-template-columns:120px 1fr !important; }.wallpaper-choice img { width:120px; height:75px; }.help-panel ul { line-height:2; }.maximized { top:0 !important; left:0 !important; }.maximized .window-interior { min-height:0; } }
+  @media (max-width:700px) { .vista-desktop { min-height:0; }.desktop-shortcuts { top:12px; left:8px; right:8px; flex-direction:row; gap:2px; justify-content:space-evenly; }.vista-desktop .desktop-shortcut { width:20%; min-height:72px; font-size:11px; }.desktop-shortcut :global(svg) { width:40px; height:40px; }.aero-window { top:96px; left:12px; width:calc(100% - 24px); }.window-interior { max-height:calc(100dvh - 250px); min-height:350px; }.windows-sidebar { display:none; }.desktop-signature { bottom:51px; font-size:20px; right:17px; }.quick-launch { display:none; }.vista-desktop .taskbar-window { min-width:125px; }.system-tray { gap:9px; padding-right:9px; }.tray-chevron,.tray-language { display:none; }.start-menu { width:min(390px,100%); grid-template-columns:minmax(0,1fr) 126px; max-height:calc(100% - 66px); }.start-program-list :global(svg) { width:29px; }.simple-panel,.appearance-panel { padding:24px 18px; }.wallpaper-choice { grid-template-columns:120px 1fr !important; }.wallpaper-choice img { width:120px; height:75px; }.help-panel ul { line-height:2; }.maximized { top:0 !important; left:0 !important; }.maximized .window-interior { min-height:0; } }
   @media (max-width:1020px) {
     .welcome-links { margin:0 14px; }
     .welcome-link small { display:none; }

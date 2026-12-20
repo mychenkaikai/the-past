@@ -4,6 +4,7 @@ import type { WindowManager } from './window-manager';
 const artwork: Record<string,string> = {
   welcome:'tour', computer:'pc', drive:'disk', files:'docs', network:'network', printers:'printers',
   recycle:'bin', control:'control', appearance:'display', help:'help', floppy:'floppy', disc:'cd',
+  dial:'dial', nearby:'nearby', entire:'entire',
   web:'web', tasks:'schedule', services:'folder', briefcase:'case', outlook:'mail'
 };
 
@@ -50,7 +51,8 @@ export function setupWin98(root: HTMLElement, windows: WindowManager, open: (nam
     setSelection();
     if (!active()) return;
     root.querySelectorAll<HTMLElement>('[data-folder-icon],[data-title98]').forEach(icon => {
-      icon.dataset.icon98 = artwork[view] || 'folder';
+      icon.dataset.icon98 = root.dataset.desktopSkin === 'win98' && ['nearby','entire'].includes(view)
+        ? 'network' : artwork[view] || 'folder';
     });
     for (const button of toolbar.querySelectorAll<HTMLButtonElement>('[data-op98]')) {
       if (button.dataset.op98 === 'back') button.disabled = back.disabled;
@@ -116,7 +118,11 @@ export function setupWin98(root: HTMLElement, windows: WindowManager, open: (nam
       case 'back': back.click(); break;
       case 'forward': forward.click(); break;
       case 'history': center.querySelector<HTMLButtonElement>('[data-panel-history]')!.click(); break;
-      case 'up': open(['computer','files','services','recycle','briefcase'].includes(current()) ? 'welcome':'computer'); break;
+      case 'up': {
+        if (['nearby','entire'].includes(current())) open('network');
+        else open(['computer','files','services','recycle','briefcase','network','dial'].includes(current()) ? 'welcome' : 'computer');
+        break;
+      }
       case 'properties': system(current()==='drive' || item?.dataset.open==='drive' ? 'disk':'general'); break;
       case 'all': {
         setSelection();
