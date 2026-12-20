@@ -389,6 +389,21 @@ test('period chrome keeps distinct desktop proportions at 96 dpi', {skip:!base},
       items.map(item=>[item.offsetLeft,item.offsetTop]));
     assert.equal(icons[1][0]-icons[0][0],180);
     assert.equal(icons[3][1]-icons[0][1],92);
+    for (const [width,height] of [[640,480],[667,375],[760,520],[360,740]]) {
+      await page.setViewportSize({width,height});
+      const left = (await box('.mac-volume'))[0];
+      const filesLeft = (await box('.volume-contents'))[0];
+      const sidebar = page.locator('.mac-volume .finder-sidebar');
+      if (width > 600) {
+        assert.ok(await sidebar.isVisible());
+        assert.equal(filesLeft-left,144);
+        assert.deepEqual((await box('.volume-info')).slice(2),[44,22]);
+      } else {
+        assert.ok(await sidebar.isHidden());
+        assert.equal(filesLeft,left);
+      }
+    }
+    await page.setViewportSize({width:1280,height:960});
     for (const skin of ['win2000','xp','vista','osx']) {
       await load(skin,'article');
       const top = (await box('[data-browser-window]'))[1];
