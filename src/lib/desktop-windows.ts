@@ -19,7 +19,7 @@ export function setupBrowser(root: HTMLElement, windows: WindowManager, closePop
   const closeBrowser = () => navigate(home);
   const back = browser.querySelector<HTMLButtonElement>('[data-browser-back]')!;
   const forward = browser.querySelector<HTMLButtonElement>('[data-browser-forward]')!;
-  const menus = browser.querySelectorAll<HTMLDetailsElement>('.browser-menubar details');
+  const menus = browser.querySelectorAll<HTMLDetailsElement>('.browser-tools details');
   const closeMenus = (except?: Element | null) => {
     menus.forEach(menu => { if (menu !== except) menu.open = false; });
   };
@@ -99,7 +99,7 @@ export function setupBrowser(root: HTMLElement, windows: WindowManager, closePop
       windows.show('center', !initial);
       return;
     }
-    browser.querySelector('[data-browser-title]')!.textContent = title;
+    browser.querySelectorAll('[data-browser-title],[data-tab-title]').forEach(el => el.textContent = title);
     browserTask.querySelector('[data-browser-task-title]')!.textContent = title;
     browserTask.title = title;
     browserTask.setAttribute('aria-label', '网页浏览器 · ' + title);

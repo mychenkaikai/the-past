@@ -45,7 +45,8 @@ function action(label: string, onClick: () => void) {
 }
 
 export function setupIE6(root: HTMLElement, browser: HTMLElement, address: HTMLInputElement, status: HTMLElement) {
-  const enabled = () => root.hasAttribute('data-ie6');
+  // IE6 (classic / Luna) and IE7 share history, favorites and address commands.
+  const enabled = () => root.dataset.desktopSkin !== 'osx';
   const toolbar = browser.querySelector<HTMLElement>('.browser-tools')!;
   const popup = toolbar.querySelector<HTMLElement>('[data-ie-popup]')!;
   const pane = browser.querySelector<HTMLElement>('[data-ie-explorer]')!;
@@ -186,10 +187,9 @@ export function setupIE6(root: HTMLElement, browser: HTMLElement, address: HTMLI
   }
 
   // Safari and IE share the same restricted, same-site address field.
-  const canNavigate = () => enabled() || root.dataset.desktopSkin === 'osx';
   function syncSkin() {
     dismiss();
-    address.readOnly = !canNavigate();
+    address.readOnly = false;
     address.value = location.href;
     status.textContent = '完成';
   }
@@ -198,7 +198,7 @@ export function setupIE6(root: HTMLElement, browser: HTMLElement, address: HTMLI
   menu.replaceChildren(...favorites.map(link));
 
   address.addEventListener('keydown', event => {
-    if (!canNavigate() || event.isComposing) return;
+    if (event.isComposing) return;
     if (event.key === 'Enter') go();
     if (event.key === 'Escape') {
       address.setCustomValidity('');
@@ -250,7 +250,7 @@ export function setupIE6(root: HTMLElement, browser: HTMLElement, address: HTMLI
     if (!el) return;
     if (el.dataset.ieDropdown) { dropdown(el); return; }
     closePopup();
-    if (toolbar.contains(el) && el.matches('[data-site-search-trigger]')) {
+    if (root.dataset.desktopSkin !== 'vista' && toolbar.contains(el) && el.matches('[data-site-search-trigger]')) {
       event.stopPropagation();
       showPanel(panel === 'search' ? '' : 'search');
       return;
@@ -274,7 +274,7 @@ export function setupIE6(root: HTMLElement, browser: HTMLElement, address: HTMLI
       case 'bookmark': bookmark(); break;
       case 'dismiss': showPanel(''); break;
       case 'favorites':
-      case 'history': showPanel(panel === command && el.closest('.browser-actions') ? '' : command); break;
+      case 'history': showPanel(panel === command && el.closest('.browser-actions,.ie7-tabs') ? '' : command); break;
       case 'about': browser.querySelector<HTMLDialogElement>('[data-ie-about]')!.showModal(); break;
       case 'stop':
         if (browser.hasAttribute('aria-busy')) void navigate(location.href, { history: 'replace' });

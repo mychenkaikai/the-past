@@ -1,8 +1,8 @@
 /* IE 6 SP1, classic shell. At 96 dpi the client area starts 102px
    below the top edge. The rebar contains three 24px bands. */
-#desktop-shell:not([data-ie6]) [data-ie-only],
-#desktop-shell[data-ie6] [data-modern-only] { display: none !important; }
-#desktop-shell:not([data-ie6]) .browser-surface { display: contents; }
+#desktop-shell[data-desktop-skin=osx] [data-ie-only],
+#desktop-shell[data-desktop-skin=vista] [data-ie-only]:not([data-aero-tool]) { display:none!important }
+#desktop-shell[data-desktop-skin=osx] .browser-surface { display: contents; }
 #desktop-shell:not([data-ie6]) .browser-tools u { text-decoration: none; }
 
 #desktop-shell[data-ie6] {
@@ -205,26 +205,26 @@
   content: ''; width: 8px; height: 5px; margin: 3px 0 0 4px; align-self: start;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0h2l2 2v1L2 5H0l2-2V2zM4 0h2l2 2v1L6 5H4l2-2V2z'/%3E%3C/svg%3E");
 }
-#desktop-shell[data-ie6] .browser-menubar details > div, #desktop-shell[data-ie6] .ie-dropdown {
+#desktop-shell:not([data-desktop-skin=osx]) .browser-menubar details > div, #desktop-shell:not([data-desktop-skin=osx]) .ie-dropdown {
   position: absolute; background: var(--ie-face); color: black; box-shadow: var(--ie-button), 1px 2px #0004;
   z-index: 5; padding: 3px; border: 0; min-width: 150px; max-width: min(300px,100%);
   max-height: min(300px, 50dvh); overflow: auto;
 }
-#desktop-shell[data-ie6] .browser-menubar details > div { max-width: 285px; }
-#desktop-shell[data-ie6] .browser-menubar details :is(a,button),
-#desktop-shell[data-ie6] .ie-dropdown :is(a,button) {
+#desktop-shell:not([data-desktop-skin=osx]) .browser-menubar details > div { max-width: 285px; }
+#desktop-shell:not([data-desktop-skin=osx]) .browser-menubar details :is(a,button),
+#desktop-shell:not([data-desktop-skin=osx]) .ie-dropdown :is(a,button) {
   display: flex; align-items: center; gap: 4px; width: 100%; height: 23px; text-align: left;
   padding: 3px 15px 3px 22px; position: relative; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
-#desktop-shell[data-ie6] .browser-menubar details [aria-pressed="true"]::before { content: '✓'; position: absolute; left: 5px; }
-#desktop-shell[data-ie6] .browser-tools hr { border: 0; border-top: 1px solid #808080; border-bottom: 1px solid #fff; margin: 2px; }
-#desktop-shell[data-ie6] .browser-menubar details :is(a,button):hover,
-#desktop-shell[data-ie6] .ie-dropdown :is(a,button):is(:hover,:focus-visible) { background: var(--ie-choice); color: white; }
-#desktop-shell[data-ie6] .ie-dropdown[data-list="address"] { max-width: none; background: white; border: 1px solid black; padding: 0; box-shadow: none; }
-#desktop-shell[data-ie6] .ie-dropdown[data-list="address"] a { padding-inline: 3px; }
+#desktop-shell:not([data-desktop-skin=osx]) .browser-menubar details [aria-pressed="true"]::before { content: '✓'; position: absolute; left: 5px; }
+#desktop-shell:not([data-desktop-skin=osx]) .browser-tools hr { border: 0; border-top: 1px solid #808080; border-bottom: 1px solid #fff; margin: 2px; }
+#desktop-shell:not([data-desktop-skin=osx]) .browser-menubar details :is(a,button):hover,
+#desktop-shell:not([data-desktop-skin=osx]) .ie-dropdown :is(a,button):is(:hover,:focus-visible) { background: var(--ie-choice); color: white; }
+#desktop-shell:not([data-desktop-skin=osx]) .ie-dropdown[data-list="address"] { max-width: none; background: white; border: 1px solid black; padding: 0; box-shadow: none; }
+#desktop-shell:not([data-desktop-skin=osx]) .ie-dropdown[data-list="address"] a { padding-inline: 3px; }
 
 /* Browser-side explorer bar and page window. */
-#desktop-shell[data-ie6] .browser-surface { display: flex; flex: 1; min-height: 0; gap: 4px; }
+#desktop-shell:not([data-desktop-skin=osx]) .browser-surface { display: flex; flex: 1; min-height: 0; gap: 4px; }
 #desktop-shell[data-ie6] .browser-window .window-interior {
   margin: 1px; padding: 0; background: white;
   border: 1px solid; border-color: var(--ie-dark) var(--ie-light) var(--ie-light) var(--ie-dark);
@@ -253,27 +253,27 @@
 #desktop-shell[data-ie6] [data-browser-viewport]::-webkit-scrollbar-button:vertical:active { box-shadow: var(--ie-sunken); }
 #desktop-shell[data-ie6] [data-browser-viewport]::-webkit-scrollbar-button:vertical:decrement:end,
 #desktop-shell[data-ie6] [data-browser-viewport]::-webkit-scrollbar-button:vertical:increment:start { display: none; }
-#desktop-shell[data-ie6] .ie-explorer {
+#desktop-shell:not([data-desktop-skin=osx]) .ie-explorer {
   display: flex; flex-direction: column; flex: 0 0 202px; min-width: 0;
   border: 1px solid; border-color: #fff #888 #888 white; background: var(--ie-face);
 }
-#desktop-shell[data-ie6] .ie-explorer header { height: 23px; display: flex; align-items: center; justify-content: space-between; padding: 0 5px; border-bottom: 1px solid #808080; }
-#desktop-shell[data-ie6] .ie-explorer header strong { font-weight: 400; }
-#desktop-shell[data-ie6] .ie-explorer button { font: inherit; color: inherit; background: none; border: 0; padding: 4px; border-radius: 0; }
-#desktop-shell[data-ie6] .ie-explorer button:hover { box-shadow: var(--ie-raised); }
-#desktop-shell[data-ie6] .ie-explorer-tools { display: flex; align-items: center; min-height: 25px; box-shadow: var(--ie-raised); gap: 5px; padding: 1px 3px; }
-#desktop-shell[data-ie6] .ie-explorer-content { flex: 1; min-height: 0; overflow: auto; background: white; box-shadow: var(--ie-field); padding: 4px; }
-#desktop-shell[data-ie6] .ie-explorer-content :is(a,button) { text-decoration: none; color: black; display: flex; align-items: center; gap: 3px; padding: 4px; overflow-wrap: anywhere; }
-#desktop-shell[data-ie6] .ie-explorer-content a:hover { background: var(--ie-choice); color: white; }
-#desktop-shell[data-ie6] .ie-explorer-content p { padding: 8px; line-height: 1.65; color: #444; }
-#desktop-shell[data-ie6] .ie-explorer-content .entry { display: flex; align-items: center; }
-#desktop-shell[data-ie6] .entry a { flex: 1; }
-#desktop-shell[data-ie6] .ie-explorer-content .search-box { padding: 6px; font: inherit; text-align: left; }
-#desktop-shell[data-ie6] .ie-explorer-content input { border-radius: 0; padding: 5px; box-shadow: var(--ie-field); font: inherit; }
-#desktop-shell[data-ie6] .ie-explorer-content .search-box small { display: none; }
-#desktop-shell[data-ie6] .ie-explorer-content .search-box li { padding: 2px 0; border: 0; }
-#desktop-shell[data-ie6] .ie-explorer:not([hidden]) + .window-interior .main-layout { grid-template-columns: 1fr; }
-#desktop-shell[data-ie6] .ie-explorer:not([hidden]) + .window-interior .directory { display: none; }
+#desktop-shell:not([data-desktop-skin=osx]) .ie-explorer header { height: 23px; display: flex; align-items: center; justify-content: space-between; padding: 0 5px; border-bottom: 1px solid #808080; }
+#desktop-shell:not([data-desktop-skin=osx]) .ie-explorer header strong { font-weight: 400; }
+#desktop-shell:not([data-desktop-skin=osx]) .ie-explorer button { font: inherit; color: inherit; background: none; border: 0; padding: 4px; border-radius: 0; }
+#desktop-shell:not([data-desktop-skin=osx]) .ie-explorer button:hover { box-shadow: var(--ie-raised); }
+#desktop-shell:not([data-desktop-skin=osx]) .ie-explorer-tools { display: flex; align-items: center; min-height: 25px; box-shadow: var(--ie-raised); gap: 5px; padding: 1px 3px; }
+#desktop-shell:not([data-desktop-skin=osx]) .ie-explorer-content { flex: 1; min-height: 0; overflow: auto; background: white; box-shadow: var(--ie-field); padding: 4px; }
+#desktop-shell:not([data-desktop-skin=osx]) .ie-explorer-content :is(a,button) { text-decoration: none; color: black; display: flex; align-items: center; gap: 3px; padding: 4px; overflow-wrap: anywhere; }
+#desktop-shell:not([data-desktop-skin=osx]) .ie-explorer-content a:hover { background: var(--ie-choice); color: white; }
+#desktop-shell:not([data-desktop-skin=osx]) .ie-explorer-content p { padding: 8px; line-height: 1.65; color: #444; }
+#desktop-shell:not([data-desktop-skin=osx]) .ie-explorer-content .entry { display: flex; align-items: center; }
+#desktop-shell:not([data-desktop-skin=osx]) .entry a { flex: 1; }
+#desktop-shell:not([data-desktop-skin=osx]) .ie-explorer-content .search-box { padding: 6px; font: inherit; text-align: left; }
+#desktop-shell:not([data-desktop-skin=osx]) .ie-explorer-content input { border-radius: 0; padding: 5px; box-shadow: var(--ie-field); font: inherit; }
+#desktop-shell:not([data-desktop-skin=osx]) .ie-explorer-content .search-box small { display: none; }
+#desktop-shell:not([data-desktop-skin=osx]) .ie-explorer-content .search-box li { padding: 2px 0; border: 0; }
+#desktop-shell:not([data-desktop-skin=osx]) .ie-explorer:not([hidden]) + .window-interior .main-layout { grid-template-columns: 1fr; }
+#desktop-shell:not([data-desktop-skin=osx]) .ie-explorer:not([hidden]) + .window-interior .directory { display: none; }
 
 /* Four inset panes: load status, two indicator cells, Internet zone and grip. */
 #desktop-shell[data-ie6] .browser-window .window-status {
@@ -301,16 +301,16 @@
   clip-path: polygon(100% 0,100% 100%,0 100%);
 }
 #desktop-shell[data-ie6] .browser-window.maximized .resize-grip { display:none; }
-#desktop-shell[data-ie6] .ie-about {
+#desktop-shell:not([data-desktop-skin=osx]) .ie-about {
   margin: auto; padding: 3px; color: black; font: 12px var(--ie-type); width: min(345px,90vw);
   background: var(--ie-face); box-shadow: var(--ie-button); border: 0;
 }
-#desktop-shell[data-ie6] .ie-about header {
+#desktop-shell:not([data-desktop-skin=osx]) .ie-about header {
   background: linear-gradient(to right, var(--ie-active), var(--ie-end)); color: white; font-weight: bold;
   padding: 3px 3px 3px 6px; display: flex; justify-content: space-between; align-items:center;
 }
-#desktop-shell[data-ie6] .ie-about button { background: var(--ie-face); border: 0; box-shadow: var(--ie-button); border-radius: 0; padding: 5px 25px; }
-#desktop-shell[data-ie6] .ie-about header button { padding: 4px; }
+#desktop-shell:not([data-desktop-skin=osx]) .ie-about button { background: var(--ie-face); border: 0; box-shadow: var(--ie-button); border-radius: 0; padding: 5px 25px; }
+#desktop-shell:not([data-desktop-skin=osx]) .ie-about header button { padding: 4px; }
 .ie-about-body { padding: 20px; text-align: center; }
 .ie-about-body strong { font: bold 17px Tahoma, sans-serif; }
 .ie-about-body p { margin: 10px; line-height: 1.6; }
@@ -331,8 +331,8 @@
   #desktop-shell[data-ie6] .browser-actions [data-ie-dropdown="overflow"] { display: inline-flex; margin-left: auto; }
   #desktop-shell[data-ie6] .browser-tools .browser-location label { display:none; }
   #desktop-shell[data-ie6] .status-zone { width: 100px; }
-  #desktop-shell[data-ie6] .ie-explorer { flex-basis: 100%; }
-  #desktop-shell[data-ie6] .ie-explorer:not([hidden]) + .window-interior { display: none; }
+  #desktop-shell:not([data-desktop-skin=osx]) .ie-explorer { flex-basis: 100%; }
+  #desktop-shell:not([data-desktop-skin=osx]) .ie-explorer:not([hidden]) + .window-interior { display: none; }
 }
 @media (max-width: 760px), (max-height: 570px) {
   #desktop-shell[data-ie6] .browser-tools .browser-menubar { display: none; }

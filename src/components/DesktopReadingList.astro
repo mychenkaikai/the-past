@@ -23,7 +23,7 @@ const groups = Array.from({ length: Math.ceil(selected.length / 3) }, (_, i) => 
 {groups.length > 0 && (
   <section class="reading-list" data-reading-list>
     <div class="list-heading">
-      <h2>随笔选读</h2>
+      <h2><span class="vista-only">1. </span>随笔选读<span class="vista-only"> ({selected.length})</span></h2>
       {groups.length > 1 && <button type="button" data-next-picks>
         <svg width="14" height="14" viewBox="0 0 16 16" stroke="currentColor" stroke-width="1.5" fill="none" aria-hidden="true">
           <path d="M13 6a5.5 5.5 0 1 0 0 4M13 2v4H9"/>
@@ -63,8 +63,9 @@ const groups = Array.from({ length: Math.ceil(selected.length / 3) }, (_, i) => 
     <div class="reading-rows" aria-live="polite">
       <div data-mac-only class="finder-columns"><span>名称</span><span>日期</span><span>种类</span></div>
       {groups.map((group, i) => <ul hidden={i > 0}>
-        {group.map(({slug, data}) => <li>
+        {group.map(({slug, data}, j) => <li>
           <a href={getPostPath(slug)} style={cover(slug)} data-initial-read={i === 0 || undefined}>
+            <i class="vista-only" data-ui-icon={['documents','computer','music','desktop','messenger','games','folder','network','dvd','person','ie','pictures'][i*3+j]} aria-hidden="true"></i>
             <svg width="18" height="21" viewBox="0 0 18 21" aria-hidden="true">
               <path fill="#f8fcff" stroke="#7d9bb6" d="M1.5 1.5h10l5 5v13h-15z" />
               <path fill="#c7e5f7" stroke="#7d9bb6" d="M11.5 1.5v5h5"/>

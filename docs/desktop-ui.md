@@ -34,6 +34,19 @@ Windows 版还能从「开始」打开系统属性和控制面板。「运行」
 
 参考截图来自不同语言和安装环境。保留各主题的中文菜单、虚拟配置和网站内容。XP 漫游、Vista 欢迎中心与 Finder 中的文章列表为本站改编。应用图标通往相关随笔或站内工具，部分图标和系统图案采用近似素材。没有挂载参考图中的外置硬盘，也不显示真实的序列号。窄屏下收起部分工具栏、侧栏和 Dock 项目。图标、壁纸及来源见[素材说明](../public/icons/desktop/SOURCES.md)。
 
+### 视觉校对
+
+以原图的窗口边缘为基准，对齐标题栏、菜单、工具栏、地址栏和正文。下列尺寸使用桌面模式、100% 缩放的 CSS 像素。移动端可以收起部分按钮，属性窗口仍需在屏幕内。
+
+| 主题 | 视觉锚点与对应参考 |
+| --- | --- |
+| 2000 | [Windows 2000 入门](https://www.zx.net.nz/netware/client/nt5-ms/ins-01.png)采用橙色边框、带尾迹的倾斜旗帜和粗细两种字重。窗口顶部和经典资源管理器沿用 16 像素图标。 |
+| XP | [漫游向导](https://i.computer-bild.de/imgs/1/5/0/3/5/4/7/3/Windows-XP-Tour-2048x1152-e27df86b5de828b6.jpg?impolicy=full_content)左侧彩旗为 164 × 314，底部使用米色操作条。资源管理器窗口 786 × 560，内容自第 117 像素开始。IE6 的菜单、彩色工具栏和地址栏分别为 24、40、24 像素，正文起点为 118。 |
+| Vista | [微软欢迎中心](https://learn.microsoft.com/en-us/windows/win32/uxguide/images/exper-first-exper-image2.png)与 [RTM 系统实图](https://scr.wfcdn.de/2113/Windows-Vista-Build-6000-RTM-1163266403-0-0.jpg)用来校对绿色信息区、显示器和分组线。[IE7 原图](https://scr.wfcdn.de/2113/Windows-Vista-Build-6000-RTM-1163266409-0-0.jpg)用来对照圆形方向键、独立搜索框和标签栏。活动标签显示站内文章标题，旁边的窄按钮打开文章归档。 |
+| OS X | 磁盘窗口 750 × 436，图标中心间距 180 × 92。参考 [Leopard 实机图集](https://512pixels.net/projects/aqua-screenshot-library/mac-os-x-10-5-leopard/)调整菜单栏、银色 Apple 标志、Dock 反射和文稿堆叠。 |
+
+站内文章和虚拟配置保留中文内容。XP 参考图的语言和配色、Vista 的驱动器数量、Mac 的外接磁盘和应用内容会随原机配置不同。旧版菜单的点阵字形仍受浏览器、字体和设备像素比影响。
+
 ### 子文件夹与窗口操作
 
 - Windows 2000 的[网上邻居](https://emoc.org/materiel/modem_routeur_wifi_netgear_DG834T/PCnetworking.pdf#page=53)可展开工作组和邻近的计算机。「连接到 Internet」打开独立的拨号连接目录，里面的链接通往宽带往事和本机配置。

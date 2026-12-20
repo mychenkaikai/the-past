@@ -1,0 +1,197 @@
+/* Windows XP Tour. The original 164 × 314 panel sits flush against the
+   client edges. The museum's links occupy the wizard's white page. */
+#desktop-shell[data-desktop-skin=xp] [data-panel=welcome] {
+  &:not(.maximized) {
+    --tour-width:min(506px,100% - 12px);
+    --tour-height:min(394px,100% - var(--bar-height) - 12px);
+    width:var(--tour-width);height:var(--tour-height);max-height:none;
+    top:round(down,calc((100% - var(--bar-height) - var(--tour-height)) / 2),1px);
+    left:round(down,calc((100% - var(--tour-width)) / 2),1px);
+  }
+  & .navigation-bar,& .window-status,& .caption-buttons :is([data-minimize],[data-maximize]) {display:none}
+  & .window-caption .windows-era-icon {background:url('../assets/desktop/xp-tour-icon.png') center/16px no-repeat}
+  & .window-interior {background:#fff;box-shadow:none;border:0;margin-inline:-2px}
+  & [data-view=welcome] {
+    min-height:100%;display:grid;grid-template-columns:min(164px,33%) minmax(0,1fr);
+    grid-template-rows:auto 1fr auto 45px;color:black
+  }
+  & .welcome-banner {display:contents}
+  & .welcome-landscape {display:none}
+  & .tour-brand {grid-row:1/4;grid-column:1;background:#eee url('../assets/desktop/xp-tour.webp') center/100% 100% no-repeat}
+  & .welcome-copy {padding:13px 15px 0 12px;font:12px/1.5 var(--ui-font)}
+  & .welcome-copy .museum-title {font:bold 16px/22px var(--ui-font);text-shadow:.75px 0 currentColor;-webkit-text-stroke:.25px currentColor;letter-spacing:0;color:black}
+  & .welcome-copy p {max-width:none;font:12px/1.5 var(--ui-font);margin-top:19px;color:black}
+  & .desktop-search {position:absolute;right:12px;top:14px;min-height:0;padding:0;color:#003fa4;font:12px var(--ui-font);text-decoration:underline;box-shadow:none;border:0;border-radius:0;background:none;margin:0}
+  & .desktop-search svg {display:none}
+  & .reading-list {grid-column:2;grid-row:2;padding:8px 14px 0 12px;min-width:0;color:#000}
+  & .list-heading {justify-content:space-between;height:22px}
+  & .list-heading::after,& .list-heading svg,& .reading-list em {display:none}
+  & .reading-list h2 {color:#111;font:12px var(--ui-font)}
+  & .list-heading button {font:12px var(--ui-font);padding:2px 0;text-decoration:underline;color:#003fa4}
+  & .reading-list li {border:0}
+  & .reading-list li a {
+    min-height:0;border:0;border-radius:0;column-gap:6px;padding:6px 0;font:12px/18px var(--ui-font);color:#000;
+    grid-template-columns:16px minmax(0,1fr);
+    & svg {width:16px;height:16px;grid-row:1;align-self:start}
+    & span {color:#003da1}
+    & small {display:block;grid-column:2;font:12px/16px var(--ui-font);color:#555;white-space:normal;overflow-wrap:anywhere;min-width:0}
+    &:hover {background:none;color:#003399}
+  }
+  & .welcome-links {grid-column:2;grid-row:3;display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:4px 0 12px;margin:0 12px;border:0}
+  & .welcome-links a {min-width:0;padding:0;font:12px var(--ui-font);text-decoration:underline;color:#003fa4;border:0}
+  & .welcome-link strong {font:inherit}
+  & .welcome-link :is(small,i) {display:none}
+  & .welcome-bottom {
+    grid-column:1/-1;grid-row:4;background:#ece9d8;border-top:2px groove white;padding:0 10px;
+    font:12px var(--ui-font);color:black;min-height:0;justify-content:flex-end;
+    & > :is(svg,[data-skin-brand]) {display:none}
+    & .personalize-links {display:flex;gap:0}
+    & button {min-width:75px;height:23px;padding:1px 6px;border:1px solid #003c74;border-radius:3px;background:linear-gradient(white,#f7f6ef 57%,#e6e1ce);box-shadow:inset 0 0 0 1px white;font:12px var(--ui-font);color:#111}
+    & button[data-open=appearance] {box-shadow:inset 0 0 0 2px #81b5fa;margin-left:2px;margin-right:10px}
+    & button:hover {box-shadow:inset 0 0 0 2px #ffc73c;text-decoration:none}
+  }
+}
+#desktop-shell[data-desktop-skin=xp] [data-task=center][aria-label="Windows XP 漫游"] > .windows-era-icon {background:url('../assets/desktop/xp-tour-icon.png') center/16px no-repeat}
+@media(max-width:500px) {
+  #desktop-shell[data-desktop-skin=xp] [data-panel=welcome] {
+    &:not(.maximized) {--tour-height:min(442px,100% - var(--bar-height) - 14px)}
+    & [data-view=welcome] {grid-template-columns:23% minmax(0,1fr)}
+    & .tour-brand {background-size:cover}
+    & .welcome-copy {padding-inline:8px}
+    & .welcome-copy .museum-title {font-size:15px}
+    & .reading-list li a small {display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    & .welcome-copy p {margin-top:12px}
+    & .desktop-search {right:6px;font-size:11px}
+    & .reading-list {padding:6px 8px}
+    & .reading-list li a {min-height:53px;padding:7px 0}
+    & .welcome-links {margin-inline:8px;gap:8px}
+    & .welcome-links a {font-size:11px}
+    & .welcome-bottom button {min-width:68px}
+  }
+}
+@media(max-height:425px) {
+  #desktop-shell[data-desktop-skin=xp] [data-panel=welcome] {
+    & .welcome-copy p {display:none}
+    & .reading-list li a {min-height:0;padding:4px 0}
+    & .reading-list li a small {display:none}
+  }
+}
+
+/* Vista Welcome Center. Keep the hardware ribbon and both groups on one
+   white client surface, with the sidebar gadgets visible behind the glass. */
+#desktop-shell[data-desktop-skin=vista] [data-panel=welcome] {
+  &:not(.maximized) {
+    --welcome-width:min(800px,100% - 170px);
+    --welcome-height:min(600px,100% - var(--bar-height) - 16px);
+    width:var(--welcome-width);height:var(--welcome-height);max-height:none;
+    left:round(down,clamp(10px,(100% - var(--welcome-width)) / 2,100% - var(--welcome-width) - 168px),1px);
+    top:round(down,calc((100% - var(--bar-height) - var(--welcome-height)) * .45),1px);
+  }
+  & [data-view=welcome] {
+    --ribbon:200px;min-height:100%;position:relative;display:flex;flex-direction:column;align-items:stretch;
+    font:12px/1.4 var(--ui-font);color:#000;
+  }
+  & .welcome-account {
+    position:absolute;z-index:2;left:4px;top:3px;width:32px;height:32px;border:1px solid #daeaff;
+    box-shadow:0 1px 4px #000b;border-radius:2px;background:url('../assets/desktop/vista-user.webp') center/cover
+  }
+  & .welcome-banner {
+    display:block;min-height:0;height:var(--ribbon);padding:0;flex:none;
+    background:#386b75 url('../assets/desktop/vista-beams.svg') center/100% 100% no-repeat;border-bottom:1px solid #537d88;
+    &::after {
+      content:'welcome';position:absolute;bottom:-5px;right:6px;color:#faffff48;
+      font:300 77px/1 "Segoe UI Light","Segoe UI",Arial,sans-serif;letter-spacing:-3.5px;pointer-events:none
+    }
+  }
+  & .welcome-landscape,& .welcome-copy p,& .desktop-search {display:none}
+  & .welcome-copy {height:40px;display:flex;align-items:center;padding-left:48px;pointer-events:none}
+  & .welcome-copy .museum-title {font:16px/20px var(--ui-font);color:white;letter-spacing:0;text-shadow:1px 1px 2px #173749}
+  & .computer-summary {
+    display:flex;position:absolute;inset:40px 0 0;width:100%;gap:17px;align-items:center;text-align:left;justify-content:start;
+    color:#fff;padding:0 17px;border:0;font:12px/17px var(--ui-font);text-shadow:1px 1px 2px #102531;
+    & i {display:block;width:126px;height:128px;flex:none;background:url('../assets/desktop/vista-computer.webp') center/contain no-repeat;transform:translateY(-8px)}
+    & > span {padding-bottom:6px}
+    & b {position:absolute;right:17px;top:17px;display:flex;gap:6px;align-items:center;font:15px var(--ui-font)}
+    & b::before {content:'➜';font:bold 18px Arial;color:#87f18e;text-shadow:1px 1px 2px #243}
+    &:hover b {text-decoration:underline}
+  }
+  & .reading-list {padding:4px 10px 0;flex:1;display:flex;flex-direction:column}
+  & .list-heading, & .welcome-links .vista-group {
+    display:flex;align-items:center;height:27px;gap:7px;color:#123d86;font:13px var(--ui-font);
+    &::after {content:'';flex:1;height:1px;background:linear-gradient(90deg,#91b1db,#d5e6fa)}
+  }
+  & .list-heading h2 {font:inherit;color:inherit}
+  & .list-heading button {font:12px var(--ui-font);color:#0645ac;text-decoration:underline;padding:2px}
+  & .list-heading svg {display:none}
+  & .reading-rows {display:flex;align-items:center;flex:1}
+  & .reading-rows ul,& .welcome-links,.personalize-links {
+    display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:2px 10px;
+  }
+  & .reading-list li {border:0}
+  & .reading-list li a {
+    display:grid;grid-template-columns:48px minmax(0,1fr);gap:3px 7px;align-items:center;align-content:center;
+    color:#101010;padding:5px 4px;min-height:86px;line-height:1.4;font-size:13px;--glyph:44px;
+    & i {grid-row:1/3;grid-column:1}
+    & svg,& em {display:none}
+    & small {font:12px/1.45 var(--ui-font);grid-column:2;color:#536075}
+    &:hover {background:linear-gradient(#f9fdff,#e5f3fe);border-color:#b5d6ee}
+  }
+  & .welcome-links {padding:3px 10px 0;margin:0;border:0}
+  & .welcome-links .vista-group {grid-column:1/-1}
+  & .welcome-link {padding:4px;gap:8px;min-height:60px;flex-direction:row;text-align:left;color:#111}
+  & .welcome-link .vista-icon {width:46px;height:46px}
+  & .welcome-link strong {font:13px var(--ui-font)}
+  & .welcome-link small {font:12px/1.4 var(--ui-font);color:#536075}
+  & .welcome-bottom {background:white;padding:0 10px 27px;border:0}
+  & .personalize-links {position:relative;align-items:start;justify-content:start;margin:0}
+  & .personalize-links button {--glyph:46px;display:flex;align-items:center;padding:4px;gap:8px;height:60px;font:13px var(--ui-font);color:#111;white-space:nowrap}
+  & .personalize-links button:hover {background:linear-gradient(#f9fdff,#e5f3fe);border-color:#b5d6ee;text-decoration:none}
+  & .personalize-links [data-toggle-gadgets] {position:absolute;top:100%;left:0;height:19px;font-size:12px;color:#185da2;text-decoration:underline}
+  & .welcome-bottom > :is(svg,[data-skin-brand]) {display:none}
+}
+@media(max-width:840px) {
+  #desktop-shell[data-desktop-skin=vista] [data-panel=welcome] {
+    & .computer-summary {padding-inline:10px;gap:7px}
+    & .computer-summary b {font-size:12px;right:10px}
+    & .welcome-banner::after {font-size:54px}
+    & .reading-list li a {display:flex;flex-direction:column;gap:4px;text-align:center}
+    & .reading-list li small,& .welcome-link small {display:none}
+  }
+}
+@media(max-width:700px) {
+  #desktop-shell[data-desktop-skin=vista] .windows-sidebar {display:none}
+  #desktop-shell[data-desktop-skin=vista] [data-panel=welcome] {
+    &:not(.maximized) {--welcome-width:calc(100% - 12px);--welcome-height:min(548px,100% - var(--bar-height) - 12px)}
+    & .computer-summary b,& .personalize-links [data-toggle-gadgets] {display:none}
+    & [data-view=welcome] {--ribbon:163px}
+    & .welcome-bottom {padding-bottom:6px}
+    & .computer-summary i {height:95px;width:94px}
+    & .computer-summary > span {font-size:11px}
+  }
+}
+@media(max-width:540px) {
+  #desktop-shell[data-desktop-skin=vista] [data-panel=welcome] {
+    &:not(.maximized) {left:6px;--welcome-height:min(620px,100% - var(--bar-height) - 12px)}
+    & [data-view=welcome] {--ribbon:145px}
+    & .welcome-banner::after {font-size:36px;bottom:0}
+    & .computer-summary {gap:4px;padding:2px 4px;font-size:10px}
+    & .computer-summary i {width:76px;height:80px}
+    & .computer-summary > span {font:10px/1.4 var(--ui-font);padding:0 0 13px}
+    & .reading-rows ul {grid-template-columns:1fr}
+    & .reading-list li a {text-align:left;flex-direction:row;align-items:center;justify-content:start;min-height:45px;padding:2px;gap:10px;--glyph:34px}
+    & .welcome-link,& .personalize-links button {flex-direction:column;justify-content:center;gap:3px;padding:2px;--glyph:34px;font-size:12px;height:65px}
+    & .welcome-link .vista-icon {width:34px;height:34px}
+    & .welcome-link strong {font-size:12px}
+  }
+}
+@media(max-height:600px) {
+  #desktop-shell[data-desktop-skin=vista] [data-panel=welcome] {
+    & [data-view=welcome] {--ribbon:137px}
+    & .welcome-banner::after {font-size:47px}
+    & .computer-summary i {width:94px;height:91px}
+    & .computer-summary > span {font:11px/1.35 var(--ui-font)}
+    & .reading-list li a {min-height:48px;--glyph:31px}
+    & .welcome-link,& .personalize-links button {height:46px;min-height:0;--glyph:32px}
+    & .welcome-link .vista-icon {height:32px;width:32px}
+  }
+}

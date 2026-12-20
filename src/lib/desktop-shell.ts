@@ -85,7 +85,9 @@ export function setupDesktop(root: HTMLElement) {
     }
     if (skin === skinOf(root) && pending === requested) properties.open(page);
   }
-  center.querySelector('.xp-location [data-open-history]')!.addEventListener('click', () => center.querySelector<HTMLButtonElement>('[data-panel-history]')!.click());
+  const historyMenu = center.querySelector<HTMLButtonElement>('[data-panel-history]')!;
+  center.querySelectorAll('.xp-location [data-open-history],[data-xp-history]').forEach(button =>
+    button.addEventListener('click', () => historyMenu.click()));
   const menus = setupMenus(root, windows, open, system, () => views.map((id, i) => ({
     name: labels[skinOf(root)][id], run: () => showView(i), checked: position === i
   })));

@@ -1,5 +1,5 @@
 ---
-import { getAboutPath, getArchivePath, getHomePath, getTagIndexPath, normalizePathname } from '../lib/routes';
+import { getAboutPath, getArchivePath, getHomePath, getTagIndexPath, withBase, normalizePathname } from '../lib/routes';
 
 const path = normalizePathname(Astro.url.pathname);
 const links = [
@@ -43,13 +43,6 @@ const address = new URL(path === '/' ? getHomePath() : Astro.url.pathname, Astro
         <button data-command="maximize">最大化 / 还原</button>
       </div>
     </details>
-    <details data-modern-only>
-      <summary>转到(<u>G</u>)</summary>
-      <div>
-        <a href={getHomePath()}>桌面</a>
-        {links.map(item => <a href={item.href}>{item.label}</a>)}
-      </div>
-    </details>
     <details data-ie-only>
       <summary>收藏(<u>A</u>)</summary>
       <div>
@@ -83,61 +76,79 @@ const address = new URL(path === '/' ? getHomePath() : Astro.url.pathname, Astro
   </div>
   <div class="browser-actions">
     <button data-ie-icon="back" data-browser-back aria-label="浏览器后退" title="后退" disabled>
-      <svg viewBox="0 0 24 24" aria-hidden="true" class="step"><path d="M11 2 1 12l10 10v-6h11V8H11z"/><path d="M5 11l5-6v4h11" fill="none" stroke="#cff6ab"/></svg>
       <span>后退</span>
     </button>
-    <button data-ie-only data-ie-dropdown="back" aria-label="后退列表" title="后退列表" aria-expanded="false"></button>
+    <button data-ie-only data-aero-tool data-ie-dropdown="back" aria-label="后退列表" title="后退列表" aria-expanded="false"></button>
     <button data-ie-icon="forward" data-browser-forward aria-label="浏览器前进" title="前进" disabled>
-      <svg viewBox="0 0 24 24" aria-hidden="true" class="step"><path d="M13 2 23 12 13 22v-6H2V8h11z"/><path d="M3 9h11V5l5 6" fill="none" stroke="#cff6ab"/></svg>
       <span>前进</span>
     </button>
     <button data-ie-only data-ie-dropdown="forward" aria-label="前进列表" title="前进列表" aria-expanded="false"></button>
-    <button data-ie-only data-ie-icon="stop" data-ie-action="stop" title="停止" aria-label="停止"></button>
+    <button data-ie-only data-aero-tool data-ie-icon="stop" data-ie-action="stop" title="停止" aria-label="停止"></button>
     <button data-ie-icon="refresh" data-command="reload" aria-label="刷新页面" title="刷新">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fefefe" stroke="#526375" d="M4 1h12l5 5v17H4z"/><path stroke="#526375" fill="#b4d0df" d="M16 1v5h5z"/><path fill="#36a245" stroke="#187b3e" d="M7 13a6 6 0 0 1 9-6l2-2v6h-6l2-2a4 4 0 0 0-7 4zm11 0a6 6 0 0 1-9 6l-2 2v-6h6l-2 2a4 4 0 0 0 7-4z"/></svg>
       <span>刷新</span>
     </button>
     <a href={getHomePath()} data-ie-icon="home" aria-label="主页" title="主页">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffe3a7" stroke="#715143" d="M4 10 12 3l8 7v12H4z"/><path fill="#c65330" stroke="#81321d" d="M1 10 12 1l11 9-2 2-9-7-9 7z"/><path fill="#678caf" stroke="#26445a" d="M9 13h6v9H9z"/></svg>
       <span>主页</span>
     </a>
     <i class="divider" aria-hidden="true"></i>
     <button data-ie-icon="search" data-site-search-trigger aria-label="搜索文章" title="搜索文章 (/)" aria-haspopup="dialog">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path stroke="#544136" stroke-width="5" d="m10 14-8 8"/><path stroke="#c58b4c" stroke-width="3" d="m10 14-8 8"/><circle cx="15" cy="9" r="7" fill="#9ee1fc" stroke="#4b5d7d" stroke-width="2"/><path stroke="#fff" stroke-width="2" fill="none" d="M10 10q0-6 6-6"/></svg>
       <span>搜索</span>
     </button>
     <button data-ie-only data-ie-icon="favorites" data-ie-action="favorites" aria-pressed="false" title="收藏夹">收藏夹</button>
+    <a class="xp-only" data-ie-icon="media" href={getArchivePath('怀旧音乐')} title="媒体">媒体</a>
     <button data-ie-only data-ie-icon="history" data-ie-action="history" aria-pressed="false" title="历史记录">历史</button>
     <i data-ie-only class="divider" aria-hidden="true"></i>
     <button data-ie-only data-ie-icon="mail" data-ie-dropdown="mail" aria-expanded="false" aria-label="邮件" title="邮件"></button>
     <button data-ie-only data-ie-icon="print" data-command="print" aria-label="打印" title="打印"></button>
+    <button class="xp-only" data-ie-icon="edit" data-command="copy" aria-label="复制网址" title="复制网址"></button>
     <button data-ie-only data-ie-dropdown="overflow" aria-expanded="false" aria-label="更多按钮" title="更多按钮"></button>
-    {links.map(({name, label, href}) =>
-      <a data-modern-only class="menu-link" data-nav={name} href={href} title={label} aria-label={label}
-         aria-current={path.startsWith('/'+name) || (name === 'archive' && path.startsWith('/posts/')) ? 'true' : undefined}>
-        {name === 'archive' &&
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#ffd678" stroke="#9b6d1e" d="M1 4h8l2 3h10v14H1z"/><path fill="#fff" stroke="#778aa4" d="M6 2h12v14H6z"/><path stroke="#74869a" d="M8 5h8M8 8h7"/><path fill="#fbc451" stroke="#a67c30" d="M1 21l3-10h19l-3 10z"/><path stroke="#fff4a9" d="M5 12h17"/></svg>}
-        {name === 'tags' &&
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fbc53e" stroke="#a26c16" d="m12 1 3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z"/><path fill="#fff598" d="m12 3 1 9-9-2 6-1z"/></svg>}
-        {name === 'about' &&
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#3589cc" stroke="#144378"/><path fill="none" stroke="#c5efff" d="M4 12a8 8 0 0 1 9-8"/><path fill="#fff" d="M11 6h3v3h-3zm-2 5h5v6h2v1H9v-1h2v-5H9z"/></svg>}
-        <span>{label}</span>
-      </a>
-    )}
+    <a data-mac-only class="safari-home" href={getHomePath()} title="主页" aria-label="主页"></a>
+    <button data-mac-only class="safari-clip" data-command="copy" title="复制网址" aria-label="复制网址"></button>
   </div>
   <div class="browser-location">
     <label for="browser-address">地址(<u>D</u>)</label>
     <div class="url-field">
       <span class="browser-icon" aria-hidden="true"></span>
       <input autocomplete="off" spellcheck="false" id="browser-address" aria-label="当前网址" type="text" readonly value={address.href}/>
-      <button data-ie-only data-ie-dropdown="address" aria-label="地址栏历史记录" aria-expanded="false"></button>
+      <a data-mac-only class="safari-rss" data-astro-reload href={withBase('/rss.xml')} title="订阅文章">RSS</a>
+      <button data-ie-only data-aero-tool data-ie-dropdown="address" aria-label="地址栏历史记录" aria-expanded="false"></button>
     </div>
     <button data-ie-only data-ie-icon="go" data-ie-action="go" title="转到">转到</button>
     <button data-ie-only data-ie-dropdown="links" aria-expanded="false" title="链接">链接</button>
-    <button data-modern-only data-command="copy" title="复制当前网址" aria-label="复制当前网址">
-      <svg viewBox="0 0 20 20" aria-hidden="true" fill="#fff" stroke="#335f89"><path d="M2 2h10v12H2z"/><path d="M7 6h10v12H7z"/><path d="M9 9h6M9 12h6M9 15h5"/></svg>
-      <span>复制网址</span>
-    </button>
+
+  </div>
+  <div class="vista-only ie7-tabs">
+    <button data-ie-action="favorites" aria-label="收藏中心" title="收藏中心"><i data-ie7="star"></i></button>
+    <button data-ie-action="bookmark" aria-label="添加到收藏夹" title="添加到收藏夹"><i data-ie7="add"></i></button>
+    <div class="ie7-current"><span class="browser-icon" aria-hidden="true"></span><span data-tab-title></span></div>
+    <a class="ie7-new" href={getArchivePath()} title="打开文章归档" aria-label="文章归档"></a>
+    <div class="ie7-commands">
+      <a href={getHomePath()} title="主页" aria-label="主页"><i data-ie7="home"></i></a>
+      <a href={withBase('/rss.xml')} data-astro-reload title="订阅源" aria-label="订阅源"><i data-ie7="rss"></i></a>
+      <button data-command="print" title="打印" aria-label="打印"><i data-ie7="print"></i></button>
+      <details>
+        <summary><i data-ie7="page"></i>页面</summary>
+        <div>
+          <button data-command="copy">复制网址</button>
+          <button data-command="select">选中正文</button>
+          <button data-command="larger">放大文字</button>
+          <button data-command="smaller">缩小文字</button>
+          <button data-command="reset">恢复字号</button>
+          <button data-command="print">打印…</button>
+        </div>
+      </details>
+      <details>
+        <summary><i data-ie7="tools"></i>工具</summary>
+        <div>
+          <button data-ie-action="history">历史记录</button>
+          <button data-open="appearance">桌面外观…</button>
+          <button data-command="crt">切换扫描线</button>
+          <hr/>
+          {links.map(item => <a href={item.href} data-nav={item.name}>{item.label}</a>)}
+        </div>
+      </details>
+      <button data-ie-dropdown="overflow" title="更多按钮" aria-label="更多按钮" aria-expanded="false">»</button>
+    </div>
   </div>
   <div data-mac-only class="safari-bookmarks">
     <a href={getHomePath()} aria-label="回到桌面" title="回到桌面">
@@ -147,7 +158,7 @@ const address = new URL(path === '/' ? getHomePath() : Astro.url.pathname, Astro
     </a>
     <a href={getHomePath()}>随笔选读</a>
     {links.map(({label, href}) => <a href={href}>{label}</a>)}
-    <button data-command="copy">复制网址</button>
+    <a class="safari-more" href={getTagIndexPath()} aria-label="更多书签">»</a>
   </div>
   <div data-ie-only class="ie-links">
     <button data-ie-action="links">链接</button>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+ <defs>
+   <linearGradient id="paper" x2=".55" y2="1"><stop stop-color="#e2e2e2"/><stop offset="1" stop-color="white"/></linearGradient>
+   <linearGradient id="corner" x2=".55" y2=".5"><stop stop-color="#777"/><stop offset=".85" stop-color="#ddd"/><stop offset="1" stop-color="white"/></linearGradient>
+ </defs>
+ <path fill="#c7c7c7" stroke="#888" d="M19 4h42l16 15v62H19z"/>
+ <path fill="#e8e8e8" stroke="#999" d="M16 8h43l20 15v62H16z"/>
+ <path fill="url(#paper)" stroke="#888" d="M13 12h48l20 16v63H13z"/>
+ <path fill="#999" opacity=".6" d="m58 13 22 17-22 4z"/><path d="m60 12 21 17H59z" fill="url(#corner)" stroke="#ccc"/>
+ <text font-family="sans-serif" font-size="14" font-weight="bold" fill="#5b5b5b" x="47" y="86" text-anchor="middle">RTF</text>
+</svg>

@@ -351,3 +351,71 @@ test('window bounds, folder navigation, menus and saved settings survive everyda
     assert.deepEqual(errors,[]);
   } finally { await browser.close(); }
 });
+
+test('period chrome keeps distinct desktop proportions at 96 dpi', {skip:!base}, async () => {
+  const { chromium } = createRequire(import.meta.url)('playwright-core');
+  const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
+  try {
+    const page = await browser.newPage({locale:'zh-CN',viewport:{width:1280,height:960}});
+    const box = async selector => {
+      const element = page.locator(selector);
+      await element.waitFor();
+      const {x,y,width,height} = await element.boundingBox();
+      return [x,y,width,height].map(Math.round);
+    };
+    const load = async (skin,view='home') => {
+      const path = view==='article' ? 'posts/lamb-skewers-gloves/' : '';
+      await page.goto(new URL(path+'?skin='+skin+'&view='+view, base).href);
+      await page.locator('[data-task=browser][aria-pressed]').waitFor({state:'attached'});
+      await page.evaluate(()=>document.fonts.ready);
+    };
+    await load('win2000');
+    assert.deepEqual((await box('.intro2000-logo')).slice(2),[56,56]);
+    await load('xp');
+    assert.deepEqual((await box('.tour-brand')).slice(2),[164,314]);
+    assert.equal(await page.locator('[data-window=center] [data-maximize]').isVisible(),false);
+    await load('xp','computer');
+    assert.deepEqual((await box('[data-panel=computer]')).slice(2),[786,560]);
+    assert.equal((await box('.computer-pane'))[1]-(await box('[data-panel=computer]'))[1],117);
+    await load('vista');
+    assert.deepEqual((await box('[data-window=center]')).slice(2),[800,600]);
+    assert.equal((await box('.welcome-banner'))[3],200);
+    await load('vista','computer');
+    assert.equal((await box('[data-view=computer] .volumes [data-ui-icon=disk]'))[2],96);
+    await load('osx','computer');
+    assert.deepEqual((await box('[data-panel=computer]')).slice(2),[750,436]);
+    assert.equal((await box('.volume-info'))[2],44);
+    const icons = await page.locator('[data-mac-folder=computer] [data-leopard]').evaluateAll(items =>
+      items.map(item=>[item.offsetLeft,item.offsetTop]));
+    assert.equal(icons[1][0]-icons[0][0],180);
+    assert.equal(icons[3][1]-icons[0][1],92);
+    for (const skin of ['win2000','xp','vista','osx']) {
+      await load(skin,'article');
+      const top = (await box('[data-browser-window]'))[1];
+      const content = (await box('[data-browser-viewport]'))[1] - top;
+      if (skin==='xp') {
+        assert.equal(content,118);
+        assert.deepEqual((await box('.throbber')).slice(2),[39,23]);
+      }
+      if (skin==='vista') {
+        assert.ok(Math.abs(content-100) <= 2);
+        assert.equal((await box('.ie7-tabs'))[3],33);
+        assert.equal(await page.locator('[data-tab-title]').textContent(),await page.locator('[data-browser-title]').textContent());
+      }
+      if (skin==='win2000') assert.equal((await box('.ie-transfer'))[2],38);
+      if (skin==='osx') assert.equal((await box('.safari-home'))[2],29);
+      await page.setViewportSize({width:360,height:740});
+      const controls = page.locator('.browser-tools :is(button,a,input,summary):visible');
+      const outside = await controls.evaluateAll(nodes => {
+        const frame = document.querySelector('[data-browser-window]').getBoundingClientRect();
+        const limit = document.querySelector('[data-browser-viewport]').getBoundingClientRect().top;
+        return nodes.filter(node => {
+          const b = node.getBoundingClientRect();
+          return b.left < frame.left - 1 || b.right > frame.right + 1 || b.bottom > limit + 1;
+        }).map(node=>node.outerHTML.slice(0,100));
+      });
+      assert.deepEqual(outside,[],skin);
+      await page.setViewportSize({width:1280,height:960});
+    }
+  } finally { await browser.close(); }
+});

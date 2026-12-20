@@ -99,7 +99,7 @@
     & .sys-page {padding:0}
     & .classic-general {
       grid-template-columns:51% 49%;padding-top:18px;
-      & .computer-art {width:114px;height:109px;max-width:94%;margin-top:26px}
+      & .computer-art {width:114px;height:109px;max-width:94%;margin-top:28px;transform:translateX(4px)}
       & p {margin:0;line-height:18px}
       & .indent {margin:0 2px 8px 17px}
       & .model-id {display:block;margin-block:16px 18px}
@@ -136,7 +136,7 @@
     & .tab-strip [aria-selected=true] {height:20px}
     &[data-page=general] .classic-general {
       grid-template-columns:49.5% 50.5%;
-      & .computer-art {width:119px;height:104px;margin-top:27px}
+      & .computer-art {width:119px;height:104px;margin-top:27px;transform:translateX(5px)}
       & .model-id {margin-block:13px 7px}
     }
   }
@@ -217,7 +217,7 @@
   & .info-main h3 {font:12px/1.5 var(--ui-font);clear:both;display:flex;gap:9px;align-items:center;margin:13px 0 7px}
   & .info-main h3::after {content:'';flex:1;height:1px;background:#ddd}
   & .info-main p {margin-left:14px;line-height:21px}
-  & .computer-art {float:right;width:121px;height:121px;filter:drop-shadow(3px 5px 5px #0004);margin-bottom:18px}
+  & .computer-art {float:right;width:135px;height:135px;filter:drop-shadow(3px 5px 5px #0004);margin-bottom:18px}
   & .info-main dl {display:grid;grid-template-columns:29% minmax(0,1fr);align-items:center;margin-left:14px;row-gap:4px}
   & dt {text-align:left}
   & dd {overflow-wrap:anywhere}
@@ -240,19 +240,21 @@
   & .property-buttons {position:absolute;left:8px;gap:6px}
   & .property-buttons button {width:14px;height:14px;border-radius:50%;background:radial-gradient(at 50% 70%,white,#bbb);box-shadow:0 1px white,inset 0 1px 2px #0006;font-size:0}
   & .property-buttons::after {content:'';width:14px;height:14px;border-radius:50%;background:linear-gradient(#bcbcbc,#e3e3e3);box-shadow:inset 0 1px 2px #0006,0 1px white,20px 0 #ccc}
+  & .property-buttons::before {content:'';position:absolute;left:40px;width:14px;height:14px;border-radius:50%;background:linear-gradient(#bbb,#eaeaea);box-shadow:inset 0 1px 2px #0008,0 1px white}
+  &[data-overview] .property-buttons::before {left:30px;width:11px;height:11px}
   & .property-buttons [data-close] {order:-1;background:radial-gradient(ellipse 65% 30% at 50% 18%,#fff,transparent),linear-gradient(#da2414,#ff9a86);border:1px solid #b34438}
   & .property-buttons [data-close]:hover {font-size:13px;color:#801605}
   & .property-buttons [data-system-help] {display:none}
   & .mac-about {
     display:flex;flex-direction:column;align-items:center;padding:14px 5px 6px;line-height:1.35;text-align:center;
-    & .computer-art {height:80px;width:68px;flex:none}
-    & strong {font:bold 26px/1.2 var(--mac-font);margin-top:3px}
-    & p {font-size:12px;color:#555}
-    & dl {display:grid;grid-template-columns:36% minmax(0,1fr);font-size:11px;gap:16px 9px;width:100%;margin:19px 0}
-    & dt {font-weight:bold;text-align:right}
-    & dd {text-align:left;margin:0}
+    & .computer-art {height:80px;width:68px;flex:none;filter:drop-shadow(0 2px 2px #0003)}
+    & strong {font:bold 26px/1.2 "Lucida Grande",Arial,sans-serif;margin-top:6px;color:#2c2c2c;letter-spacing:.15px}
+    & p {font-size:12px;color:#555;letter-spacing:.3px;margin:0 0 2px}
+    & dl {display:grid;grid-template-columns:36% minmax(0,1fr);font-size:11px;gap:17px 9px;width:100%;margin:19px 0}
+    & dt {font-weight:600;text-align:right}
+    & dd {text-align:left;margin:0;font:11px/1.4 "Lucida Grande",Arial,var(--mac-font)}
     & small {color:#555;font-size:10px;margin-top:15px}
-    & button[data-sheet] {height:19px;min-width:121px;font-size:11px;line-height:16px;padding:0 14px;margin-top:8px;color:black}
+    & button[data-sheet] {height:19px;box-shadow:0 1px 2px #0005;min-width:121px;font-size:11px;line-height:16px;padding:0 14px;margin-top:8px;color:black}
   }
   & .property-content button {border-radius:14px;border:1px solid #999;background:linear-gradient(white,#eaeaea 51%,#ddd 53%,#fff);padding:3px 18px;box-shadow:0 1px 1px #0002}
   & .property-content button:active {background:var(--selection);color:white}

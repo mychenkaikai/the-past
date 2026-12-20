@@ -53,6 +53,9 @@ export function setupFolders(root: HTMLElement) {
     desktopIcons.forEach(icon => icon.dataset.uiIcon = spec.icon);
     center.querySelector<HTMLElement>('.window-caption [data-leopard]')!.dataset.leopard = spec.mac;
     manager.querySelector('[data-task-group]')!.textContent = spec.task;
+    const contents = pane.querySelector<HTMLElement>('[data-view="'+view+'"]')!;
+    const count = [...contents.querySelectorAll('.volumes > :is(button,a)')].filter(el => !el.matches('.xp-only,[hidden]') && !el.closest('.volumes.xp-only')).length;
+    center.querySelector<HTMLElement>('.window-status')!.dataset.count = count + ' 个项目';
     description = labels[skin][view] + (view==='drive' ? '' : ' · 系统文件夹');
     details.textContent = description;
     pane.scrollTop = 0;

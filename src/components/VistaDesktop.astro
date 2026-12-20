@@ -24,6 +24,8 @@ import '../styles/win2000.css';
 import '../styles/period-icons.css';
 import '../styles/windows-shell.css';
 import '../styles/explorer.css';
+import '../styles/windows-browser.css';
+import '../styles/welcome.css';
 import DesktopReadingList from './DesktopReadingList.astro';
 import { getPublishedPosts, getTags } from '../lib/posts';
 import { getAboutPath, getArchivePath, getHomePath, getPostPath, getTagIndexPath, withBase } from '../lib/routes';
@@ -84,6 +86,7 @@ const destinations = [
     <ExplorerMenu />
     <div class="navigation-bar">
       <button class="back-button" data-back aria-label="后退" title="后退" disabled>←</button>
+      <button class="xp-only xp-back-history" data-xp-history aria-label="后退列表" title="后退列表"></button>
       <button class="forward-button" data-forward aria-label="前进" title="前进" disabled>→</button>
       <FinderTools />
       <button class="navigation-caret" data-panel-history title="最近访问的位置" aria-label="最近访问的位置" aria-haspopup="menu">▾</button>
@@ -98,22 +101,24 @@ const destinations = [
       <button class="help-button" data-open="help" aria-label="帮助" title="桌面使用帮助">?</button>
     </div>
     <div class="xp-location xp-only">
-      地址(<u>D</u>)<button data-open-history><i data-current-icon data-ui-icon="computer"></i><span data-address></span><b>⌄</b></button>
+      <span>地址(<u>D</u>)</span><button data-open-history><i data-current-icon data-ui-icon="computer"></i><span data-address></span><b>⌄</b></button>
       <button data-open="computer" data-folder-go aria-label="转到当前位置"><i data-ui-icon="forward"></i>转到</button>
     </div>
     <div class="window-interior">
       <section data-view="welcome">
         <div data-win98-only class="welcome98-art" aria-hidden="true"><div><small>Microsoft</small><i data-icon98="tour"></i>Windows<span>98</span></div></div>
         <div data-2000 class="intro2000" aria-hidden="true">
-          <i data-icon98="tour"></i><div><small>Microsoft</small>Windows<span>2000</span><b>Professional</b></div>
+          <i class="intro2000-logo"><svg><use href={withBase('/icons/desktop/system.svg#flag')}/></svg></i>
+          <div><small>Microsoft</small><strong>Windows</strong><span>2000</span><b>Professional</b></div>
           <em>Microsoft</em>
         </div>
-        <div class="vista-only welcome-account"><i aria-hidden="true"></i>时光访客</div>
+        <div class="vista-only welcome-account" aria-hidden="true"><i></i></div>
         <div class="welcome-banner">
-          <div class="xp-only tour-brand" aria-hidden="true"><i data-ui-icon="flag"></i><span>Microsoft</span>Windows<sup>xp</sup></div>
+          <div class="xp-only tour-brand" aria-hidden="true"></div>
           <div class="welcome-landscape" aria-hidden="true"></div>
           <button class="vista-only computer-summary" data-system="general" title="查看计算机的详细信息">
-            <i data-ui-icon="computer"></i><span>Windows Vista™ Ultimate<br/>{machines.vista.cpu} @ {machines.vista.speed}<br/>{machines.vista.ram} RAM<br/>计算机名 <span data-summary-name>{machines.vista.name}</span></span>
+            <i aria-hidden="true"></i><span>Windows Vista™ Ultimate<br/>{machines.vista.cpu} @ {machines.vista.speed}<br/>{machines.vista.ram} RAM<br/>{machines.vista.gpu}<br/>计算机名 <span data-summary-name>{machines.vista.name}</span></span>
+            <b>显示更多详细信息</b>
           </button>
           <div class="welcome-copy">
             <Heading class="museum-title">怀旧数字博物馆</Heading>
@@ -129,6 +134,7 @@ const destinations = [
         <DesktopReadingList {posts} />
         <nav class="welcome-links" aria-label="浏览本站">
           <strong data-win98-only>目　录</strong>
+          <strong class="vista-only vista-group">2. 浏览博物馆</strong>
           {destinations.map(item =>
             <a class="welcome-link" href={item.href}>
               <VistaIcon name={item.icon} size={40}/>
@@ -145,10 +151,10 @@ const destinations = [
           <svg class="start-flag" aria-hidden="true"><use href={withBase('/icons/desktop/system.svg#flag')}/></svg><svg class="start-luna" aria-hidden="true"><use href={withBase('/icons/desktop/system.svg#luna')}/></svg>
           <span data-skin-brand>Windows Vista</span>
           <div class="personalize-links">
-            <button data-system="general" data-place="system">系统</button>
-            <button data-open="appearance">更换桌面</button>
+            <button data-system="general"><i class="vista-only" data-ui-icon="computer"></i><span data-place="system">系统</span></button>
+            <button data-open="appearance"><i class="vista-only" data-ui-icon="paint"></i>更换桌面</button>
             <button data-toggle-gadgets>隐藏边栏</button>
-            <button data-open="help">帮助</button>
+            <button data-open="help"><i class="vista-only" data-ui-icon="help"></i>帮助</button>
           </div>
         </div>
       </section>

@@ -25,10 +25,11 @@
   }
 }
 #desktop-shell[data-desktop-skin=xp] [data-file-manager] {
-  --pc-width:min(786px,100% - 12px);--pc-height:min(556px,100% - 42px);
-  & .explorer-menu {height:23px;min-height:0;border:none;background:#f3f1e7}
-  & .explorer-menu > span {border-left:1px solid #d5d0bb}
-  & .navigation-bar {height:39px;padding:4px;gap:1px;background:linear-gradient(#fcfcf8,#efeee7);border-block:1px solid #d7d2bf}
+  --pc-width:min(786px,100% - 12px);--pc-height:min(560px,100% - 40px);
+  & .explorer-menu {height:24px;min-height:0;border:none;margin:0;background:var(--xp-face)}
+  & .explorer-menu > span {border-left:1px solid #d5d0bb;background:white url(../assets/desktop/xp-flag.png) center/22px 18px no-repeat}
+  & .explorer-menu > span svg {display:none}
+  & .navigation-bar {height:40px;padding:4px;gap:1px;background:var(--xp-face);border-block:1px solid #d7d2bf}
   & .navigation-bar :is(.address-bar,.help-button) {display:none}
   & .navigation-bar :is(.back-button,.forward-button) {
     border:0;box-shadow:none;font-size:0;height:28px;background:none;
@@ -39,18 +40,23 @@
   }
   & .navigation-bar .forward-button::before {background-position:85.71429% 80%}
   & .navigation-bar .back-button::after {content:'后退';font:12px var(--ui-font);padding-left:4px}
-  & .navigation-caret {color:black;order:0}
+  & .navigation-caret,& .xp-back-history {font-size:0;display:grid;place-items:center;color:black;width:12px;height:22px;padding:0}
+  & :is(.navigation-caret,.xp-back-history)::after {content:'';border:3px solid transparent;border-top-color:currentColor;border-bottom:0}
+  & .navigation-caret {margin-right:4px}
+  & .window-interior {border:0}
   & .xp-tools {display:flex;align-items:center;gap:3px;--glyph:24px}
   & .xp-tools button {padding:2px 6px;display:flex;align-items:center;gap:4px;border-radius:2px}
   & .xp-tools button:hover,& .xp-tools button[aria-pressed=true] {background:white;border-color:#aeb9ce}
   & .xp-tools button:nth-child(2),& .xp-tools button:last-child {border-left:2px groove white}
   & .xp-location {
-    display:flex;align-items:center;gap:4px;height:26px;flex:none;padding:2px 5px;color:#666;background:#f0eee5;
+    display:flex;align-items:center;gap:4px;height:23px;flex:none;padding:1px 5px;color:#666;background:var(--xp-face);
     & button {padding:0;display:flex;align-items:center;gap:4px;color:black;height:21px}
     & button:first-of-type {flex:1;border:1px solid #7f9db9;background:white;border-radius:0;padding:1px 1px 1px 4px}
+    & [data-folder-go] [data-ui-icon] {width:19px;height:19px;background:var(--xp-tools) -228px 0/342px 19px}
+    & [data-current-icon=computer] {width:16px;height:16px}
     & b {margin-left:auto;background:linear-gradient(120deg,#e2ebfe,#b6cafa);color:#36529e;width:16px;height:17px}
   }
-  & .computer-pane aside {width:211px;padding:12px;background:linear-gradient(#7ba1e6,#6375d6)}
+  & .computer-pane aside {width:211px;padding:12px 13px;background:linear-gradient(#7ba1e6,#6375d6)}
   &[data-panel=computer] .xp-tasks details:first-child :is([data-open=computer],[data-system=disk]),
   &:not([data-panel=drive]) .xp-tasks [data-system=disk] {display:none}
   &:not([data-panel=computer]) .xp-tasks details:first-child [data-system=devices] {display:none}
@@ -64,8 +70,10 @@
   & .pc-description {display:block}
   & .computer-list {display:block;padding:0;background:white}
   & .computer-list h3 {padding:4px 12px;margin:0}
-  & .volumes {display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));padding:4px 12px 15px}
-  & .volumes :is(button,a) {padding:5px;gap:6px;text-align:left}
+  & .volumes {display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,218px),218px));padding:4px 12px 15px}
+  & .volumes :is(button,a) {padding:4px;gap:5px;text-align:left;font:12px var(--ui-font)}
+  & .xp-tasks summary,& .computer-list h3 {text-shadow:.35px 0 currentColor}
+  & .volumes .windows-era-icon {width:48px;height:48px}
   & .volumes :is(button,a):hover {background:#e3efff}
   & .window-status {display:none}
 }
@@ -77,7 +85,7 @@
 #desktop-shell[data-desktop-skin=vista] {
   & [data-window=center] {
     & .window-caption,& .navigation-bar > .help-button,& .window-status {display:none}
-    & .aero-titlebar {height:27px;justify-content:end}
+    & .aero-titlebar {height:29px;justify-content:end}
     & .navigation-bar {gap:3px;height:32px}
     & .address-bar {min-width:0;gap:7px;padding:1px 4px;color:#222;white-space:nowrap;overflow:hidden}
     & .address-bar::after {content:'▾　⟳';margin-left:auto;color:#296cb1}
@@ -88,10 +96,26 @@
     display:flex;width:27%;justify-content:space-between;align-items:center;flex:none;
     height:24px;padding:0 4px;color:#666;font-style:italic;background:#fff;border:1px solid #648993;
     box-shadow:0 0 0 1px #fff8,inset 0 1px 2px #9cbdc680;border-radius:0;
-    &::after {content:'';background:var(--sprites) 57.14286% 20%/800% 600%;width:16px;height:16px}
+    &::after {content:'';background:var(--aero-tools) -144px 0;width:16px;height:16px}
   }
   & [data-file-manager] {
-    --pc-width:min(885px,100% - 16px);--pc-height:min(520px,100% - 46px);
+    --pc-width:min(884px,100% - 16px);--pc-height:min(544px,100% - 46px);
+    & .aero-titlebar {order:-2}
+    & .navigation-bar {order:-1}
+    & .explorer-menu {
+      height:22px;min-height:0;margin:0;box-shadow:0 0 0 1px #557380;
+      background:linear-gradient(#fff,#e9ecf7 46%,#d4dbed 50%,#e5eaf7);
+      & > span,& details:nth-child(4) {display:none}
+      & summary {font:12px var(--ui-font);color:#131818}
+      & details div {background:#eee;border:1px solid #888}
+    }
+    & .window-status {
+      height:20px;display:flex;padding:1px 4px;background:#f0f0f0;color:#111;
+      box-shadow:0 0 0 1px #557380;gap:4px;text-shadow:none;font-size:12px
+    }
+    & [data-status] {order:1;margin-left:auto;border-left:1px solid #aaa;padding-left:6px}
+    & .window-status .resize-grip {order:2;margin-left:0}
+    & .window-status::before {content:attr(data-count);color:#111}
     &[data-panel=computer] .navigation-bar .address-bar :is(button,.crumb-arrow) {display:none}
     & .computer-list > section {display:contents}
     &:not([data-panel=computer],[data-panel=drive]) :is(.drive-details,[data-system=disk]) {display:none}
@@ -102,9 +126,9 @@
       background:linear-gradient(#6a9ca9,#327481 42%,#11515e 48%,#24788c);border-color:#12434d;
       & button {white-space:nowrap;color:white;text-shadow:0 1px 1px #0005}
       & button:hover {background:#fff2;border-color:#fff5}
-      & .help-button {margin-left:auto;height:17px;width:17px;border-radius:50%;padding:0;justify-content:center;border:1px solid #fff7;background:#3a80c8}
+      & .help-button {margin-left:auto;height:17px;width:17px;min-height:0;border-radius:50%;padding:0;justify-content:center;border:1px solid #fff7;background:#3a80c8}
     }
-    & .computer-pane aside {width:207px;padding:0;background:white;border-right:1px solid #b5bdc5;color:#133965}
+    & .computer-pane aside {width:min(35.5%,309px);padding:0;background:white;border-right:1px solid #b5bdc5;color:#133965}
     & .favorites {padding:9px 8px 3px;
       & strong {font-weight:400;color:#666;display:block;margin:0 0 6px 3px}
       & :is(button,a) {padding:2px 4px;color:#174780;width:100%}
@@ -113,11 +137,12 @@
     & .computer-list {display:flex;flex-wrap:wrap;padding:0;--glyph:64px}
     & .drive-headings {display:flex;align-items:center;flex:none;width:100%;color:#374f68;background:linear-gradient(#fff,#efefef);border-bottom:1px solid #d6d6d6}
     & .drive-headings span {padding:2px 10px;width:min(20%,114px);border-right:1px solid #ddd;white-space:nowrap}
-    & .drive-headings span:first-child {background:#daf0fa;width:119px}
+    & .drive-headings span {width:80px}
+    & .drive-headings span:first-child {background:linear-gradient(#f3fcff,#cdebf8);width:80px}
     & .volumes {display:contents}
-    & .volumes :is(button,a) {width:119px;overflow-wrap:anywhere;flex-direction:column;gap:2px;text-align:center;padding:5px 3px}
+    & .volumes :is(button,a) {width:110px;overflow-wrap:anywhere;flex-direction:column;gap:2px;text-align:center;padding:5px 3px}
     &[data-panel=computer] .volumes [data-open=drive],& .volumes :is(button,a):hover {background:linear-gradient(#eff9ff,#d7efff);border-color:#b8dbf4}
-    & .drive-details {display:flex;align-items:center;gap:25px;text-align:left;flex:none;--glyph:48px;
+    & .drive-details {display:flex;align-items:center;gap:25px;min-height:70px;text-align:left;flex:none;--glyph:48px;
       padding:7px 16px;background:linear-gradient(110deg,white,#d6edfaf7 70%,#bddff2dc),var(--wallpaper) bottom/cover;border-top:1px solid #adc8e1;color:#21517b}
     & .disk-meter {margin:0 0 0 8px;display:inline-block;vertical-align:middle}
   }
@@ -136,10 +161,23 @@
     & .drive-details > span:last-child,& .drive-headings span:last-child {display:none}
     & .drive-headings span {width:33.33%}
     & .volumes :is(button,a) {width:102px}
+    & .explorer-menu {display:none}
+    & .drive-details {min-height:56px}
   }
   #desktop-shell[data-desktop-skin=xp] [data-file-manager] {
     & .xp-tools button {padding:2px}
     & .xp-tools button:nth-child(3),& .explorer-menu details:nth-child(4) {display:none}
     & .xp-location button {min-width:0}
   }
+}
+
+#desktop-shell[data-desktop-skin=xp] [data-window=center]:not([data-file-manager]) .xp-back-history {display:none}
+#desktop-shell[data-desktop-skin=vista]:not([data-pc-view=list]) [data-file-manager] .volumes {
+  & :is([data-ui-icon=disk],[data-ui-icon=optical]) {width:96px;height:96px}
+  & [data-ui-icon=disk] {background:url('../assets/desktop/vista-disk.webp') center/contain no-repeat}
+  & [data-ui-icon=optical] {background:url('../assets/desktop/vista-dvd.webp') center/contain no-repeat}
+}
+#desktop-shell[data-desktop-skin=vista] [data-file-manager] .folder-tree {
+  & :is(a,button)::before {content:'';width:6px;height:8px;background:#8f8f8f;clip-path:polygon(0 0,100% 50%,0 100%)}
+  & [aria-current]::before,& button:first-of-type::before {transform:rotate(45deg)}
 }

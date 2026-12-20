@@ -245,3 +245,11 @@ site's SVG artwork.
 | prefs | — | — | `ryos/public/resources/macos-icon-catalogs/lion/applications/pref-app.png` |
 | chat | — | — | `ryos/public/resources/macos-icon-catalogs/tiger/applications/ichat.png` |
 | safari | — | — | `ryos/public/resources/macos-icon-catalogs/lion/applications/safari.png` |
+
+## Period-specific windows and browser toolbars
+
+- `xp-tour.webp` and `xp-tour-icon.png` preserve the original dimensions of the [Tour side panel](https://logonoff.co/projects/windowsxptour/img/side.png) and [title icon](https://logonoff.co/projects/windowsxptour/img/touricon.png) archived with the [Windows XP Tour Simulator](https://logonoff.co/projects/windowsxptour/).
+- `xp-tools.png` packs 24 px icons from the [XP archive](https://github.com/softwarehistorysociety/XPIcons/tree/3887f20148463a100b2cc6fb053fc620fefd0858/XP). Left to right the source PNGs are Back, Forward, IEStop, IERefresh, IEHome, Search, Favorites, IEMedia, IEHistory, Email, Printer, IEEdit, Go, InternetExplorer6, InternetShortcut, Up, FolderView and IEEncoding.
+- `xp-flag.png` is the [Luna flag](https://github.com/ShizukuIchi/winXP/blob/856bb554b3667f62078010b4cee10cc2645761e1/src/assets/windowsIcons/windows-off.png).
+- `vista-computer.webp`, `vista-disk.webp` and `vista-dvd.webp` use the large entries of [Vista imageres.dll](https://github.com/bartekl1/windows-ui-assets/tree/21970f48b8f66b4d44742cb30388c1454512d681/Icons/Windows%20Vista/ico/imageres.dll) ICO files 109, 36 and 37. The Welcome Center beams, Vista program tiles and IE7 control glyphs are site-drawn SVGs.
+- The Dock uses the [Leopard Aqua Blue background](https://github.com/ryokun6/ryos/blob/42be7b4c6f53be697dbe64901353478b92529f31/public/wallpapers/photos/aqua/0-leopard-aqua_blue.jpg) as a stack thumbnail and [the stacked photo icon](https://github.com/ryokun6/ryos/blob/42be7b4c6f53be697dbe64901353478b92529f31/public/icons/macosx/preview.png) for the photo collection. The RTF stack and Spaces tiles are site-drawn SVGs.
