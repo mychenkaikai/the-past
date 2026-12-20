@@ -1,0 +1,70 @@
+#desktop-shell [data-window=myspace] .program-body {
+  font:12px/1.5 Arial,var(--ui-font);color:#111;
+  & .space-url {display:flex;align-items:center;gap:5px;height:31px;flex:none;background:linear-gradient(white,#d0daea);padding:2px 6px;border-bottom:1px solid #90a9c1}
+  & .space-url output {flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:white;border:1px solid #88a0b0;padding:1px 6px;font:13px/17px Arial}
+  & .space-url button {color:white;width:22px;height:22px;border-radius:50%;font:bold 17px/1 Arial;background:linear-gradient(#b6d7fa,#0c4896 50%,#278be3);box-shadow:0 0 0 1px #5592be}
+  & .space-scroll {overflow:auto;background:#e5e5e5;flex:1;overscroll-behavior:contain}
+  & .space-site {max-width:826px;margin:auto;background:white;min-height:100%;padding-bottom:24px}
+  & .space-site header {background:#063796;color:white;display:flex;align-items:center;gap:16px;min-height:65px;padding:10px 16px}
+  & header button {margin-left:auto;background:#fff;color:#2758a2;border:1px solid #7496bc;padding:2px 9px}
+  & .my-logo,& .ms-logo {font:bold 23px/1 Arial;letter-spacing:-1.3px;position:relative;padding-left:38px;--app-icon-size:34px}
+  & .my-logo .program-icon,& .ms-logo i {position:absolute;left:0;top:0}
+  & .my-logo small {display:block;font:10px Arial;letter-spacing:.25px}
+  & .ms-logo {display:none}
+  & .space-site nav {display:flex;justify-content:center;flex-wrap:wrap;gap:0;padding:6px 2px;background:#6698cb;color:white;font-weight:bold}
+  & nav :is(a,button) {padding-inline:12px;border-right:1px solid #9cc6ee}
+  & .space-site :is(button,a):hover {text-decoration:underline}
+  & .space-columns {display:grid;grid-template-columns:36% minmax(0,1fr);gap:22px;padding:16px 20px}
+  & .space-columns h2 {font:bold 19px/1.5 var(--ui-font);margin-bottom:8px}
+  & .profile-data {display:flex;align-items:start;gap:14px}
+  & .profile-data img {width:49%;aspect-ratio:1}
+  & .profile-data b {color:#008300}
+  & .space-columns section {margin-top:16px}
+  & .space-columns aside section {border:2px solid #6698cc}
+  & .space-columns h3 {font-weight:bold;padding:3px 6px;color:white;background:#6698cc}
+  & .space-columns .contact-panel div {display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:7px}
+  & .contact-panel button {font-weight:bold;text-align:left;color:#1749ae;white-space:nowrap}
+  & .music-widget {background:#eee}
+  & .music-widget .space-song {display:flex;align-items:center;padding:7px;gap:8px;background:linear-gradient(#555,#1b1b1b 56%,#414141);color:white;font:bold 12px var(--ui-font)}
+  & .space-song button {width:31px;height:31px;border-radius:50%;background:linear-gradient(white,#97999e);box-shadow:inset 0 0 0 2px #eee,0 1px 3px #000;color:#333;flex:none}
+  & .space-song output {white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+  & .music-widget > button {width:100%;display:flex;justify-content:space-between;border-bottom:1px solid white;padding:5px 7px;color:#234da2;background:#dbe7f5}
+  & .space-interests p {padding:6px;background:#def0ff;border:1px solid white}
+  & .network-banner {border:2px solid black;padding:9px;text-align:center;font-weight:bold}
+  & .space-columns main h3 {background:#ffcc99;color:#e06d10;margin-bottom:6px}
+  & .space-columns main :is(button,a,summary) {color:#06469d;font-weight:bold}
+  & .space-columns main details {margin-block:7px}
+  & .space-columns main summary {cursor:pointer;list-style:none}
+  & .space-columns main summary small {float:right;color:#666;font-weight:400}
+  & .space-columns main p {padding:5px 2px;line-height:1.75;overflow-wrap:anywhere}
+  & :is([data-part=photos],[data-part=friends]) > div {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  & [data-part] img {width:100%;height:auto;aspect-ratio:1;margin-top:3px}
+  & [data-part=photos] img {aspect-ratio:4/3}
+  & .space-comments p {border-bottom:1px dotted #c99}
+  & form {display:flex;gap:7px;margin-top:6px}
+  & form input {flex:1;padding:3px 6px;min-width:0;border:1px solid #99b3cb}
+  & .space-photo {padding:15px;text-align:center;& img {max-width:100%;margin:9px auto}}
+  & .spaces-theme {
+    background:linear-gradient(#d6eefa,#fff 270px);
+    & header {background:linear-gradient(#fff,#e9f6fa 42%,#b3daff);color:#1d4779}
+    & .my-logo {display:none}
+    & .ms-logo {display:block;font-style:italic}
+    & .ms-logo i {width:33px;height:33px;background:url('../../assets/apps/butterfly.png') center/contain}
+    & nav {background:linear-gradient(#6096d3,#2558a2 55%,#4a83c3);justify-content:start}
+    & .space-columns section {border:1px solid #97badf;background:white;padding:6px;border-radius:4px}
+    & .space-columns section h3 {background:linear-gradient(#e6f3ff,#c2def9);color:#143e80;margin:-6px -6px 6px}
+    & .network-banner {border:1px solid #9fc0dd;background:white;color:#245fa1}
+  }
+}
+@container program (max-width:630px) {
+  #desktop-shell [data-window=myspace] .program-body {
+    & .space-columns {grid-template-columns:minmax(0,1fr);padding:14px}
+    & .space-site header > span {display:none}
+    & .space-site header {gap:4px;padding:8px}
+    & .space-site nav {gap:6px 0}
+    & .space-site nav :is(a,button) {padding-inline:6px}
+    & .profile-data img {max-width:122px}
+    & [data-part=friends] div {grid-template-columns:repeat(3,minmax(0,1fr))}
+    & .space-interests {display:none}
+  }
+}

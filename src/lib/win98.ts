@@ -77,7 +77,7 @@ export function setupWin98(root: HTMLElement, windows: WindowManager, open: (nam
   });
 
   // Classic Explorer selects on one mouse click. Keyboard and touch open directly.
-  const targets = '.desktop-shortcut,.shell98-folder > :is(a,button)';
+  const targets = '.desktop-shortcut:not([data-launch]),.shell98-folder > :is(a,button)';
   root.addEventListener('pointerdown', event => {
     if (!active()) return;
     const el = event.target as Element;

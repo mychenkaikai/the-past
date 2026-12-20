@@ -42,8 +42,8 @@ export function setupMenus(root: HTMLElement, windows: WindowManager, open: (pla
     const matches = new Set<string>();
     start.querySelectorAll<HTMLElement>('[data-program]').forEach(el => {
       const hiddenForSkin = el.classList.contains(skinOf(root) === 'xp' ? 'vista-only' : 'xp-only');
-      el.hidden = hiddenForSkin || !(el.dataset.program + el.textContent).toLowerCase().includes(query);
-      const key = el.dataset.open || el.dataset.system || el.dataset.program!;
+      el.hidden = hiddenForSkin || !(el.dataset.program + el.textContent + (el.dataset.launch==='player' ? ' 播放器' : el.dataset.launch==='media-center' ? ' 媒体中心' : '')).toLowerCase().includes(query);
+      const key = el.dataset.launch || el.dataset.open || el.dataset.system || el.dataset.program!;
       if (query && matches.has(key)) el.hidden = true;
       if (!el.hidden) { hits++; matches.add(key); }
     });
@@ -236,7 +236,10 @@ export function setupMenus(root: HTMLElement, windows: WindowManager, open: (pla
     // Leave article text, links, editable fields and the browser's own menus alone.
     if (el !== root && !el.closest('.desktop-shortcuts,.desktop-signature,.vista-taskbar,.windows-sidebar')) return false;
     menu([
-      { name:mac ? '显示桌面图标' : '显示桌面图标(D)', checked:!shortcuts.hidden, run:() => {shortcuts.hidden = !shortcuts.hidden;} },
+      { name:mac ? '显示桌面图标' : '显示桌面图标(D)', checked:!shortcuts.hidden, run:() => {
+        shortcuts.hidden = !shortcuts.hidden;
+        root.querySelector<HTMLElement>('.program-shortcuts')!.hidden = shortcuts.hidden;
+      } },
       { name:'刷新',run:() => {shortcuts.getAnimations().forEach(a=>a.cancel());shortcuts.animate([{opacity:.25},{opacity:1}],120);} },
       { name:'显示桌面',run:windows.showDesktop,divider:true },
       ...(root.hasAttribute('data-ie6') ? [] : [{ ...info,divider:true }]), {...appearance,divider:root.hasAttribute('data-ie6')}
@@ -365,6 +368,7 @@ function setupTray(root: HTMLElement, tray: HTMLElement, toggle: (button: HTMLEl
   slider.oninput = () => {
     const player = root.querySelector<HTMLInputElement>('[data-role="volume-slider"]');
     writeLocal('bgm_volume',String(slider.valueAsNumber / 100));
+    root.dispatchEvent(new CustomEvent('desktop:volume',{detail:slider.valueAsNumber/100}));
     if (player) { player.value = slider.value; player.dispatchEvent(new Event('input')); }
     level();
   };

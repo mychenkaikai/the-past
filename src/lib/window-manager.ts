@@ -1,5 +1,7 @@
+import type { Program } from './apps/catalog';
+
 // Window order and focus are independent of the page being read.
-export type WindowId = 'center' | 'browser' | 'system';
+export type WindowId = 'center' | 'browser' | 'system' | Program;
 export type WindowManager = ReturnType<typeof setupWindowManager>;
 
 export function setupWindowManager(root: HTMLElement, closeStart: () => void, closeReader: () => void) {
@@ -48,6 +50,7 @@ export function setupWindowManager(root: HTMLElement, closeStart: () => void, cl
     if (close) {
       task.hidden = id !== 'center' || root.dataset.desktopSkin !== 'osx';
       restore(frame);
+      frame.dispatchEvent(new Event('desktop:closed'));
     }
     sync();
     if (focused) {

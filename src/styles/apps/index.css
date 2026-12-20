@@ -1,0 +1,133 @@
+@import './media.css';
+@import './cinema.css';
+@import './photos.css';
+@import './messenger.css';
+@import './space.css';
+
+#desktop-shell {
+  & .program-icon {
+    display:inline-block;flex:none;position:relative;width:var(--app-icon-size,16px);height:var(--app-icon-size,16px);
+    vertical-align:middle;background-position:center;background-size:contain;background-repeat:no-repeat;pointer-events:none
+  }
+  & [data-program-icon=msn],& [data-program-icon=msn-chat] {background-image:url('../../assets/apps/msn.png')}
+  &[data-desktop-skin=vista] :is([data-program-icon=msn],[data-program-icon=msn-chat]) {background-image:url('../../assets/apps/live.png')}
+  & [data-program-icon=player] {background-image:url('../../assets/apps/player.png')}
+  & [data-program-icon=media-center] {
+    background:radial-gradient(ellipse at 52% 92%,#bcf75d,#6bab19 34%,#417712 62%,#254e0d 84%,#478705);border-radius:50%;
+    box-shadow:inset 0 1px 1px #d2fd9b,0 1px 2px #112611aa;
+    &::before,&::after {content:'';position:absolute}
+    &::before {inset:20% 13%;background:url('../../assets/desktop/xp-flag.png') center/contain no-repeat;filter:saturate(1.22) drop-shadow(0 1px 1px #18300088)}
+    &::after {inset:5% 9% 53%;border-radius:50%;background:linear-gradient(#ffffffb6,transparent)}
+  }
+  & [data-program-icon=photos] {background:url('../../assets/desktop/vista-programs.svg') 50% center / 500% 100% no-repeat}
+  &[data-desktop-skin=xp] [data-program-icon=player] {background-image:url('../../assets/apps/playerxp.png')}
+  & [data-program-icon=myspace] {background-image:url('../../assets/apps/myspace.svg')}
+  & .start-program-list .program-icon {--app-icon-size:var(--glyph)}
+  & .fly98 .program-icon {margin-right:5px}
+  & .program-task {min-width:0;cursor:default}
+  & .vista-taskbar:has(.program-task:not([hidden])) .program-task {min-width:0}
+  & .program-window :is(textarea,input):focus-visible {outline:1px dotted #6482a0;outline-offset:-1px}
+  & .program-task span {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  & .program-window .window-caption {min-width:0}
+  & .program-window .window-caption span {line-height:18px}
+  & .program-window .window-caption span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  & .program-window .caption-buttons {flex:none}
+  & .program-window[data-window]:not(.maximized) {
+    --app-width:842px;--app-height:577px;
+    --app-w:min(var(--app-width),100% - 22px);--app-h:min(var(--app-height),100% - var(--bar-height) - 24px);
+    width:var(--app-w);height:var(--app-h);max-height:none;
+    left:round(down,clamp(8px,(100% - var(--app-w))/2 - 22px,100% - var(--app-w) - 8px),1px);
+    top:round(down,calc((100% - var(--bar-height) - var(--app-h))*.44),1px);
+    &[data-window=msn] {--app-width:307px;--app-height:566px;left:max(10px,100% - var(--app-w) - clamp(18px,100% - 900px,168px))}
+    &[data-window=msn-chat] {--app-width:562px;--app-height:441px;left:max(11px,50% - 455px)}
+    &[data-window=player] {--app-width:858px;--app-height:572px}
+    &[data-window=media-center] {--app-width:954px;--app-height:min(566px,56.25vw + 27px)}
+    &[data-window=photos] {--app-width:906px;--app-height:618px}
+    &[data-window=myspace] {--app-width:888px;--app-height:681px}
+  }
+  & .program-body {
+    min-width:0;min-height:0;position:relative;flex:1;display:flex;flex-direction:column;overflow:hidden;color:#172337;
+    border:1px solid #485e6a;background:#fff;box-shadow:0 0 0 1px #fff7;container: program / size;
+    line-height:1.4;font-family:var(--ui-font);isolation:isolate;
+    & :is(h2,h3,h4,p,ul,ol,figure,dl,dd) {margin:0;padding:0}
+    & :is(h2,h3,h4) {font:inherit}
+    & :is(button,input,select,textarea) {font:inherit}
+    & :is(button,a) {padding:0;background:none;border:0;border-radius:0;color:inherit;cursor:pointer;text-decoration:none}
+    & :is(button,a):disabled {cursor:default;opacity:.52}
+    & button:focus-visible,& a:focus-visible {outline:1px dotted currentColor;outline-offset:-2px}
+    & :is(ul,ol) {list-style:none}
+    & [aria-hidden=true],& img {user-select:none}
+    & img {display:block;object-fit:cover}
+    &[aria-busy=true] {cursor:progress;background:linear-gradient(#d8ebf7,#fff)}
+    &[aria-busy=true]::before {content:'';position:absolute;top:47%;left:48%;width:21px;height:21px;border:3px solid #5aacd9;border-left-color:#1c518a;border-top-color:transparent;border-radius:50%;animation:app-wait .8s linear infinite}
+    & .program-error {margin:auto}
+    & .program-error button {padding:3px 12px;color:navy;text-decoration:underline}
+  }
+  & .program-shortcuts {
+    position:absolute;inset:88px auto var(--bar-height) 0;width:84px;display:flex;align-content:start;flex-flow:column wrap;
+    gap:5px 0;--app-icon-size:48px;pointer-events:none
+  }
+  & .program-shortcut {
+    width:84px;min-height:82px;padding:2px 0;display:flex;flex-direction:column;justify-content:start;align-items:center;gap:2px;
+    border:1px solid transparent;color:#fff;font:12px/15px var(--ui-font);text-shadow:1px 1px 2px #111,0 0 4px #001226;cursor:default;
+    word-break:normal;text-align:center;pointer-events:auto;user-select:none;touch-action:manipulation;
+    & span {pointer-events:none;line-height:15px;word-break:keep-all}
+    & .launch-short {display:none}
+    & i::after {pointer-events:none}
+    &::after {content:'↗';position:absolute;transform:translate(-17px,33px);width:14px;height:13px;background:white;
+      box-shadow:0 1px 2px #2347;border-radius:2px;border:1px solid #657796;color:#14509c;font:bold 14px/12px Arial;text-shadow:none}
+    &:hover,&:focus-visible {border-color:#c9efffa3;background:linear-gradient(#c7ecff33,#aaedff24);box-shadow:inset 0 0 0 1px #fff3}
+  }
+}
+#desktop-shell[data-desktop-skin=xp] {
+  & .program-shortcuts {top:3px;--app-icon-size:32px;gap:0}
+  & .program-shortcut {width:76px;min-height:75px;&::after {transform:translate(-10px,19px);color:#000;font-size:11px;width:10px;height:10px;line-height:10px}}
+  & .program-shortcut:hover {background:none;box-shadow:none;border-color:transparent}
+  & .program-shortcut:hover span {background:#316ac5}
+  & .program-body {box-shadow:none;border:0}
+}
+#desktop-shell[data-ie6] .program-body {box-shadow:var(--ie-field);border:1px inset #eee}
+#desktop-shell[data-desktop-skin=vista] {
+  & .program-window .aero-titlebar {height:28px}
+  & .program-window .window-caption {font:12px var(--ui-font);padding-bottom:3px;color:#141a20;text-shadow:0 0 5px white,0 0 9px #fff}
+  & [data-window=msn].program-window .window-caption {color:white;text-shadow:0 1px 3px #175776}
+  & .program-window .window-caption .program-icon {margin-right:1px}
+}
+@media(min-width:881px) {
+  #desktop-shell[data-desktop-skin=vista] [data-window=center][data-panel=welcome]:not(.maximized) {
+    --welcome-width:min(800px,100% - 258px);
+    left:round(down,clamp(88px,(100% - var(--welcome-width))/2,100% - var(--welcome-width) - 164px),1px);
+  }
+}
+@media(min-width:701px) and (max-width:880px) {
+  #desktop-shell[data-desktop-skin=vista] [data-window=center][data-panel=welcome]:not(.maximized) {--welcome-width:calc(100% - 241px);left:82px}
+}
+@media(max-width:700px), (max-height:539px) {
+  #desktop-shell:is([data-desktop-skin=vista],[data-desktop-skin=xp]) {
+    & .program-shortcuts {inset:5px 4px auto 73px;width:auto;flex-flow:row nowrap;justify-content:space-evenly;gap:0;--app-icon-size:33px}
+    & .program-shortcut {
+      width:min(19%,90px);min-width:0;min-height:56px;gap:3px;
+      &::after {width:10px;height:10px;font-size:10px;line-height:9px;transform:translate(-11px,21px)}
+      & .launch-title {display:none}
+      & .launch-short {display:block;font-size:11px;white-space:nowrap}
+    }
+    & [data-window=center][data-panel=welcome]:not(.maximized) {
+      top:max(69px,(100% - var(--bar-height) - var(--welcome-height, var(--tour-height)))/2);
+      max-height:calc(100% - var(--bar-height) - 75px)
+    }
+    & .vista-taskbar:has(.program-task:not([hidden])) {gap:1px;
+      & .quick-launch,& .network-tray,& .volume-tray {display:none}
+      & .taskbar-window {padding:0;justify-content:center;min-width:0;flex:1}
+      & .taskbar-window span:not(.browser-icon,.pc-caption-icon) {display:none}
+    }
+  }
+  #desktop-shell .program-window[data-window]:not(.maximized) {
+    --app-w:calc(100% - 10px);--app-h:calc(100% - var(--bar-height) - 10px);
+    left:5px;top:5px;
+    &[data-window] {left:5px}
+  }
+}
+@media(max-width:385px) {
+  #desktop-shell[data-desktop-skin=vista] .program-shortcuts {left:63px}
+}
+@keyframes app-wait {to{transform:rotate(360deg)}}

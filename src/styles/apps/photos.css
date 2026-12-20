@@ -1,0 +1,37 @@
+#desktop-shell [data-window=photos] .program-body {
+  & .media-strip {height:31px;& > button {flex:0 1 122px;gap:4px}}
+  & .photo-body {display:flex;flex:1;min-height:0;background:#ecf2f9}
+  & .media-tree {width:184px;padding-top:9px;border-right:1px solid #b8cad9}
+  & .media-tree details {margin-bottom:8px}
+  & .media-tree button {margin-left:23px;min-height:23px}
+  & .media-tree button .photo-tag {display:block;background:linear-gradient(100deg,#f6fcff,#c5d7e9);transform:rotate(-42deg);width:14px;height:9px;border-radius:5px 1px 1px 5px;border:1px solid #628cb8;margin-right:3px;
+    &::before {content:'';display:block;margin:2px;width:3px;height:3px;border-radius:50%;background:#628cb8}}
+  & .media-tree button .photo-calendar {background:url('../../assets/apps/collection.png') -96px 0;width:16px;height:16px}
+  & .picture-library {flex:1;display:flex;flex-direction:column;min-width:0}
+  & .media-path {border:none}
+  & .picture-grid {flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(126px,1fr));padding:4px 10px 10px;gap:8px 3px;align-content:start;overflow:auto;
+    &.big {grid-template-columns:repeat(auto-fill,minmax(184px,1fr))}
+    & button {display:grid;padding:6px;gap:5px;justify-items:center;border:1px solid transparent;border-radius:3px}
+    & button:hover {border-color:#9dbce0;background:#d2e8fa}
+    & img {width:100%;aspect-ratio:4/3;border:2px solid white;box-shadow:0 1px 3px #1c253d99}
+    & h3 {grid-column:1/-1;color:#586077;display:flex;align-items:center;gap:8px}
+    & h3::after {content:'';flex:1;height:1px;background:#ced6e7}
+  }
+  & .photo-total {padding:3px 10px}
+  & .photo-stage {background:#10161a;position:relative;flex:1;min-height:0;display:grid;place-items:center;overflow:hidden;color:#fff;
+    & img {position:absolute;max-width:100%;width:100%;height:100%;object-fit:contain;transition:transform .25s}
+    & button,& output {position:absolute;z-index:1;color:white;background:#0008;padding:5px 10px;border-radius:3px}
+    & button {left:12px;top:10px}
+    & output {bottom:10px}
+  }
+  & .transport {height:59px;display:flex;justify-content:center;align-items:center}
+  & .deck [data-action=play]::after {width:24px;height:20px;clip-path:none;background:linear-gradient(130deg,#b6e5ff,#3984e1 58%,#156975 59%,#a9df5e);border:2px solid white;margin:0}
+  &.sliding .deck [data-action=play]::after {background:linear-gradient(90deg,white 0 38%,transparent 38% 62%,white 62%);width:15px;border:0}
+}
+@container program (max-width:560px) {
+  #desktop-shell [data-window=photos] .program-body {
+    & .media-strip > button {gap:2px;& i {display:none}}
+    & .picture-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+    & .media-path input {width:53%}
+  }
+}

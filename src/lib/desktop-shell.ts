@@ -1,4 +1,5 @@
 import { navigate } from 'astro:transitions/client';
+import { setupApps } from './apps/desktop-apps';
 import { setupDisplay } from './display-options';
 import { setupFolders } from './desktop-folders';
 import { setupClock, setupHeadlines } from './desktop-clock';
@@ -92,6 +93,7 @@ export function setupDesktop(root: HTMLElement) {
     name: labels[skinOf(root)][id], run: () => showView(i), checked: position === i
   })));
   setupBrowser(root, windows, menus.dismiss);
+  const previewApp = setupApps(root, windows, menus.dismiss);
   setupWin98(root,windows,open,system,menus.dismiss);
   setupClock(root);
   setupHeadlines(root);
@@ -161,6 +163,7 @@ export function setupDesktop(root: HTMLElement) {
         // A deliberate choice ends the shared preview, including on reload.
         url.searchParams.delete('skin');
         url.searchParams.delete('view');
+        url.searchParams.delete('app');
         history.replaceState(history.state, '', url);
         const address = root.querySelector<HTMLInputElement>('#browser-address')!;
         address.value = url.href;
@@ -182,6 +185,7 @@ export function setupDesktop(root: HTMLElement) {
   if (windows.active() === 'center') {
     const params = new URLSearchParams(location.search);
     const view = isSkin(params.get('skin')) ? params.get('view') : null;
+    if (previewApp(params.get('app'))) return;
     if (view === 'computer') open('computer');
     else if (view === 'desktop' || view === 'start' || view === 'system') {
       windows.close('center');

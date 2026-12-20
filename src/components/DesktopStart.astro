@@ -1,5 +1,6 @@
 ---
 import Win98Start from './Win98Start.astro';
+import { isProgram } from '../lib/apps/catalog';
 import { getAboutPath, getArchivePath, getTagIndexPath, getPostPath } from '../lib/routes';
 
 const programs = [
@@ -8,12 +9,12 @@ const programs = [
   ['recycle','recycle','回收站'], ['help','help','帮助'],
 ];
 const featured = [
-  ['msn','MSN Explorer',getPostPath('msn-signature-status'),'xp'],
-  ['center','Windows Media Center',getArchivePath('怀旧影视'),'vista'],
+  ['msn','MSN Messenger','msn','xp'],
+  ['center','Windows Media Center','media-center','vista'],
   ['games','Windows Ultimate Extras',getArchivePath('怀旧游戏'),'vista'],
-  ['player','Windows Media Player',getArchivePath('怀旧音乐'),'both'],
-  ['pictures','Windows 照片库',getArchivePath('怀旧物件'),'vista'],
-  ['messenger','Windows Live Messenger',getPostPath('msn-signature-status'),'vista'],
+  ['player','Windows Media Player','player','both'],
+  ['pictures','Windows 照片库','photos','vista'],
+  ['messenger','Windows Live Messenger','msn','vista'],
   ['dvd','Windows DVD Maker',getPostPath('floppy-discs-burned-cds'),'vista'],
   ['movie','Windows Movie Maker',getArchivePath('怀旧影视'),'xp'],
 ];
@@ -29,13 +30,16 @@ const featured = [
       </a>
       <hr/>
       <button class="vista-only" data-open="welcome" data-program="欢迎中心"><i data-ui-icon="welcome"></i>欢迎中心</button>
-      {featured.map(([icon,name,href,skin]) =>
+      {featured.map(([icon,name,href,skin]) => !isProgram(href) ?
         <a href={href} class:list={[skin!=='both' && skin+'-only']} data-program={name} title={name+' · 阅读相关随笔'}>
           <i data-ui-icon={icon}></i>{name}
-        </a>
+        </a> :
+        <button data-launch={href} class:list={[skin!=='both' && skin+'-only']} data-program={href+' '+name} title={name}>
+          <i data-program-icon={href} class="program-icon"></i>{name}
+        </button>
       )}
       <button class="xp-only" data-open="welcome" data-program="Windows XP 漫游"><i data-ui-icon="welcome"></i>Windows XP 漫游</button>
-      <button class="xp-only" data-open="files" data-program="文件和设置转移向导" title="浏览个人文档"><i data-ui-icon="transfer"></i>文件和设置转移向导</button>
+      <button data-launch="myspace" data-program="MySpace 我的空间"><i class="program-icon" data-program-icon="myspace"></i>MySpace</button>
       <button class="xp-only" data-open="appearance" data-program="画图" title="桌面外观与颜色"><i data-ui-icon="paint"></i>画图</button>
       <a class="vista-only" href={getArchivePath('校园记忆')} data-program="Windows 会议室" title="浏览校园记忆"><i data-ui-icon="meeting"></i>Windows 会议室</a>
       <div class="program-catalog">

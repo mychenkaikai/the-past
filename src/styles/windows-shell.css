@@ -200,7 +200,8 @@
 }
 
 #desktop-shell:is([data-desktop-skin=xp],[data-desktop-skin=vista]) .start-menu {
-  &[data-expanded]:not([data-filter]) .start-program-list > :is(a,button,hr):not(:first-child) {display:none}
+  &[data-expanded]:not([data-filter]) .start-program-list > :is(a,button,hr):not(:first-child,[data-launch]) {display:none}
+  &[data-expanded]:not([data-filter]) .program-catalog :is([data-open=computer],[data-open=network],[data-open=files],[data-open=control],[data-open=help]) {display:none}
   &:is([data-expanded],[data-filter]) .start-program-list :is(a,button) {
     min-height:22px;height:auto;padding-block:1px;
   }

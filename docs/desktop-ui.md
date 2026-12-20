@@ -76,3 +76,20 @@ DESKTOP_TEST_URL=http://127.0.0.1:4379/ CHROMIUM_PATH=/path/to/chromium node --t
 ```
 
 用例覆盖五套主题的属性入口、选项卡、阅读位置与返回流程，也检查预览隔离、默认图标排列、开始菜单或 Dock、磁盘视图与属性窗口尺寸。新增的连续操作用例覆盖拖动后切换目录、主题切换及后退、最近文档、保存或放弃改名、菜单边界和 Dashboard 文章链接。人工检查时可在 Chromium 的 Rendered Fonts 面板分别查看「我的电脑」、系统版本文字和文章标题，确认中文字形以及西文的实际字体。
+
+## 经典软件
+
+Vista 桌面和开始菜单中有 Messenger、Windows Media Player、Windows Media Center、Windows 照片库和 MySpace。XP 桌面保留 Messenger、播放器与 MySpace。Windows 98 和 2000 的「开始 → 程序」也有 Messenger 与 MySpace。软件窗口按需加载，沿用桌面已有的任务栏、窗口层级和主题切换机制。打开应用不会导致首页预加载音频；只有主动播放才请求曲目。
+
+| 预览地址 | 对照与取舍 |
+| --- | --- |
+| [XP 聊天](https://www.tinynote.cn/?skin=xp&app=msn) | 参考 [MSN 7.x 联系人栏](https://images.sftcdn.net/images/t_app-cover-l%2Cf_auto/p/4683ab80-9a64-11e6-9f44-00163ed833e7/824592599/msn-messenger-7-screenshot.jpg) 和 [7.5 对话窗口](https://cdn.lo4d.com/t/screenshot/800/msn-messenger-7.5-2.png)，采用蝴蝶标志、侧栏、联系人分组和独立会话。98 和 2000 使用同一套早期界面与各自的窗口外框。 |
+| [Vista 聊天](https://www.tinynote.cn/?skin=vista&app=msn) | 对照 [Windows Live Messenger 8.1](https://cdn.lo4d.com/t/screenshot/full/windows-live-messenger-8.1.webp) 的蓝色渐变栏、头像、搜索框、工具按钮与底部横幅。我的共享空间和 MySpace 采用两个不同的站点样式。 |
+| [媒体播放器](https://www.tinynote.cn/?skin=vista&app=player) | [Vista 版 WMP 11](https://i.gzn.jp/img/2006/09/20/vista_ui/wmp3.png) 的黑色标签栏、媒体树、96 像素封面和玻璃控制条。八首短曲为本站原创演示音乐。正在播放页的频谱从播放器实时取样。打开本地音乐只会创建浏览器内部的临时链接，刷新后清空。 |
+| [媒体中心](https://www.tinynote.cn/?skin=vista&app=media-center) | 对照 [Vista 起始菜单](https://upload.wikimedia.org/wikipedia/en/e/e0/Windows_Media_Center_-_Vista.png) 和 [电视与电影](https://news-cdn.softpedia.com/images/news2/Free-Internet-TV-Beta-for-Windows-Vista-Media-Center-2.jpg)，保留深蓝背景、横向玻璃磁贴与纵向栏目。方向键、鼠标和触屏可切换栏目。模拟节目表通往站内影视文章。 |
+| [照片库](https://www.tinynote.cn/?skin=vista&app=photos) | 对照 [Windows 照片库](https://shopdd.net/img/webp/Windows_Photo_Gallery_vista_001.webp) 的左栏、缩略图网格和底部控制条。提供 15 张 Vista 风景图，可放大、旋转、收藏与放映。 |
+| [MySpace](https://www.tinynote.cn/?skin=vista&app=myspace) | 虚构音乐主页「夜航电台」有日志、相册、Top 8 好友、音乐盒与留言板。头像与好友均为模拟内容。 |
+
+聊天、快捷回复、振屏、好友和留言只供体验，关闭页面后清空。播放器、媒体中心与音乐主页共享一条播放流。不会连接即时通讯服务器、登录真实账号、读取光盘或执行刻录和设备同步。照片分组年份、专辑名称及节目时间是为展品编排的内容。
+
+入口在 [catalog.ts](../src/lib/apps/catalog.ts) 与 [desktop-apps.ts](../src/lib/apps/desktop-apps.ts)，素材见[来源记录](../public/icons/desktop/SOURCES.md)。在同一个静态预览与 Chromium 环境下运行 `node --test tests/desktop-ui.test.mjs tests/desktop-apps.test.mjs`。

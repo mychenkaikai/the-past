@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="592" viewBox="0 0 1050 592" preserveAspectRatio="none">
+  <defs>
+    <filter id="soft" x="-40%" y="-100%" width="180%" height="300%"><feGaussianBlur stdDeviation="11"/></filter>
+    <linearGradient id="stream" x2=".72" y2=".83">
+      <stop stop-color="#1459aa" stop-opacity="0"/><stop offset=".6" stop-color="#1485d3" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#81dbff" stop-opacity=".45"/>
+    </linearGradient>
+    <radialGradient id="glow"><stop stop-color="#6eeaff" stop-opacity=".6"/><stop offset="1" stop-color="#2abadb" stop-opacity="0"/></radialGradient>
+  </defs>
+  <g filter="url(#soft)">
+    <path d="M-60 318Q290 300 916 485Q320 373-60 318M-21 345Q567 430 913 484L-40 356" fill="url(#stream)"/>
+    <path d="M324 -77Q590 158 912 487Q705 220 680-33L390-99" fill="url(#stream)" opacity=".39"/>
+    <path d="M916 484Q837 215 928-66Q952 276 916 484M917 480Q956 278 1106 200L1104 276Q951 390 917 480" fill="url(#stream)" opacity=".6"/>
+    <ellipse fill="url(#glow)" cx="916" cy="478" rx="83" ry="50"/>
+    <ellipse fill="url(#glow)" cx="812" cy="485" rx="195" ry="12"/>
+    <ellipse fill="url(#glow)" cx="909" cy="437" rx="18" ry="113" transform="rotate(-14 909 437)"/>
+  </g>
+</svg>
