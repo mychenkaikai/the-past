@@ -12,7 +12,7 @@
   --ie-active: #000080;
   --ie-end: #1084d0;
   --ie-choice: #000080;
-  --ie-type: "MS Sans Serif", "Microsoft Sans Serif", Arial, SimSun, sans-serif;
+  --ie-type: var(--ui-font);
   --ie-raised: inset 1px 1px white, inset -1px -1px #808080;
   --ie-sunken: inset 1px 1px #808080, inset -1px -1px white;
   --ie-button: inset -1px -1px var(--ie-dark), inset 1px 1px white,
@@ -27,7 +27,7 @@
   --ie-active: #0a246a;
   --ie-end: #a6caf0;
   --ie-choice: #0a246a;
-  --ie-type: Tahoma, Arial, SimSun, sans-serif;
+  --ie-type: var(--ui-font);
 }
 #desktop-shell[data-ie6] .aero-window.browser-window {
   font: 12px/1.2 var(--ie-type);
@@ -47,11 +47,11 @@
   padding: 0 2px;
   background: linear-gradient(to right, var(--ie-active), var(--ie-end) 91%, var(--ie-end));
 }
-#desktop-shell[data-ie6][data-active-window="browser"] [data-window="center"] .aero-titlebar,
+#desktop-shell[data-ie6] [data-window="center"][data-inactive] .aero-titlebar,
 #desktop-shell[data-ie6]:not([data-active-window="browser"]) .browser-window .aero-titlebar {
   background: linear-gradient(to right, #808080, var(--ie-face));
 }
-#desktop-shell[data-ie6][data-active-window="browser"] [data-window="center"] .window-caption,
+#desktop-shell[data-ie6] [data-window="center"][data-inactive] .window-caption,
 #desktop-shell[data-ie6]:not([data-active-window="browser"]) .browser-window .window-caption { color: #dedede; }
 #desktop-shell[data-ie6] .browser-window .window-caption {
   font: bold 12px/16px var(--ie-type);

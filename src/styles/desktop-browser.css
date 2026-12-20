@@ -32,8 +32,6 @@
   --browser-name: "Microsoft Internet Explorer";
 }
 #desktop-shell[data-desktop-skin="win2000"] { --browser-ui: #d4d0c8; }
-#desktop-shell[data-active-window="center"] [data-window="center"],
-#desktop-shell[data-active-window="browser"] [data-window="browser"] { z-index: 10; }
 #desktop-shell .aero-window.browser-window:not(.maximized) {
   width: var(--browser-width);
   height: var(--browser-height, min(900px, calc(100% - var(--bar-height) - var(--menu-height) - 2 * var(--window-gap))));
@@ -95,7 +93,7 @@
 }
 #desktop-shell .browser-tools {
   color: var(--toolbar-text); background: var(--browser-ui); flex: none; position: relative; z-index: 1;
-  font: 13px/1.35 "Segoe UI", Tahoma, "Microsoft YaHei", sans-serif; user-select: none;
+  font: 12px/1.35 var(--ui-font); user-select: none;
 }
 #desktop-shell .browser-tools :is(button,a,summary) {
   cursor: pointer; color: inherit; background: none; padding: 0; border: 1px solid transparent;
@@ -140,7 +138,6 @@
 }
 #desktop-shell .browser-location button { padding: 3px 7px; min-height: 26px; }
 .browser-location button svg { width: 16px; height: 16px; }
-#desktop-shell[data-desktop-skin="xp"] .browser-tools { font-family: Tahoma, "Microsoft YaHei", sans-serif; }
 #desktop-shell[data-desktop-skin="xp"] .browser-actions .step { fill: #6ebd38; }
 #desktop-shell[data-desktop-skin="xp"] .url-field { border-color: #7f9db9; }
 #desktop-shell[data-desktop-skin="vista"] .browser-menubar { display: none; }

@@ -54,19 +54,12 @@
 #desktop-shell[data-desktop-skin="xp"] .taskbar-window { background:#387ced; border-color:#1654c0; box-shadow:inset 1px 1px #75a4f4; }
 #desktop-shell[data-desktop-skin="xp"] .taskbar-window.active { background:#1752b6; box-shadow:inset 1px 1px 2px #103c8b; }
 #desktop-shell[data-desktop-skin="xp"] .system-tray { background:linear-gradient(#24b8f6,#1594e7); border-left:1px solid #115dba; }
-#desktop-shell[data-desktop-skin="xp"] .start-menu { background:#2870d4; border:2px solid #1552ad; padding:53px 0 35px; border-radius:7px 7px 0 0; }
-#desktop-shell[data-desktop-skin="xp"] .start-menu:before { content:'时光访客'; position:absolute; top:10px; left:19px; color:white; text-shadow:1px 1px #174a85; font-size:18px; }
-#desktop-shell[data-desktop-skin="xp"] .start-programs { border:0; border-radius:0; }
-#desktop-shell[data-desktop-skin="xp"] .start-places { background:#d3e5fa; padding:10px 4px; border-left:1px solid #a6c6e6; }
-#desktop-shell[data-desktop-skin="xp"] .start-places>a,#desktop-shell[data-desktop-skin="xp"] .start-places>button { color:#173b6a; text-shadow:none; }
-#desktop-shell[data-desktop-skin="xp"] .user-tile,#desktop-shell[data-desktop-skin="xp"] .user-name { display:none; }
 /* Classic Windows: compact rectangular controls, solid desktop, bevels. */
 #desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) { background:#008080; }
 #desktop-shell[data-desktop-skin="win2000"] { background:#3a6ea5; }
-#desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) { font-family:Tahoma,"SimSun",sans-serif; }
 #desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .aero-window { background:#c0c0c0; border:1px solid; border-color:#fff #000 #000 #fff; padding:3px; border-radius:0; box-shadow:inset -1px -1px #808080,inset 1px 1px #dfdfdf,2px 3px 0 #0004; backdrop-filter:none; }
 #desktop-shell[data-desktop-skin="win2000"] .aero-window { background:#d4d0c8; }
-#desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .aero-titlebar { height:24px; padding:0 3px; background:linear-gradient(90deg,#000080,#1084d0); }
+#desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .aero-titlebar { height:19px; padding:0 2px; background:linear-gradient(90deg,#000080,#1084d0); }
 #desktop-shell[data-desktop-skin="win2000"] .aero-titlebar { background:linear-gradient(90deg,#0a246a,#a6caf0); }
 #desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .window-caption { color:white; text-shadow:none; font-weight:bold; }
 #desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .caption-buttons { gap:2px; align-self:center; }
@@ -78,7 +71,7 @@
 #desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) :is(.address-bar,.window-interior) { border:2px solid; border-color:#808080 #fff #fff #808080; box-shadow:inset 1px 1px #000; }
 #desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .window-status { border:1px solid; border-color:#808080 #fff #fff #808080; margin-top:3px; height:22px; text-shadow:none; color:#222; }
 #desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .welcome-banner { background:#fff; border-bottom:1px solid #808080; }
-#desktop-shell[data-desktop-skin="win98"] .welcome-banner .museum-title { font-family:Georgia,"SimSun",serif !important; color:#000080; }
+#desktop-shell[data-desktop-skin="win98"] .welcome-banner .museum-title { font-family:var(--reading-font); color:#000080; }
 #desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .welcome-bottom { background:#dfdfdf; color:#111; border-color:#999; }
 #desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .vista-taskbar { background:#c0c0c0; height:30px; border-top:2px solid #fff; box-shadow:0 -1px #c0c0c0; padding:2px; gap:5px; backdrop-filter:none; }
 #desktop-shell[data-desktop-skin="win2000"] .vista-taskbar { background:#d4d0c8; }
@@ -91,13 +84,6 @@
 #desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .taskbar-window.active { background:repeating-conic-gradient(#eee 0 25%,#ddd 0 50%) 0/2px 2px; border-color:#000 #fff #fff #000; box-shadow:none; font-weight:bold; }
 #desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .system-tray { border:1px solid; border-color:#808080 white white #808080; color:black; box-shadow:none; height:24px; }
 #desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .volume-tray { color:black; }
-#desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .start-menu { bottom:30px; width:260px; height:auto; max-height:calc(100% - 60px); padding:3px 3px 3px 27px; background:#c0c0c0; border:2px solid; border-color:#fff #000 #000 #fff; border-radius:0; box-shadow:2px 2px #0004; display:block; backdrop-filter:none; }
-#desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .start-menu:before { content:'Windows 98'; position:absolute; left:2px; bottom:2px; top:2px; width:22px; writing-mode:vertical-rl; transform:rotate(180deg); padding:10px 2px; font-size:17px; font-weight:bold; color:#eee; background:linear-gradient(#000080,#1084d0); }
-#desktop-shell[data-desktop-skin="win2000"] .start-menu:before { content:'Windows 2000'; background:linear-gradient(#000080,#7d99c7); }
-#desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .start-programs { background:transparent; border:0; border-radius:0; }
-#desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .start-program-list :is(button,a):hover { background:#000080; border-color:transparent; color:white; border-radius:0; }
-#desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .start-places { display:none; }
-#desktop-shell:is([data-desktop-skin="win98"],[data-desktop-skin="win2000"]) .start-search { background:#c0c0c0; }
 #desktop-shell:not([data-desktop-skin="vista"]) .windows-sidebar { display:none; }
 
 #desktop-shell:not([data-desktop-skin="vista"]).alternate-wallpaper { background-blend-mode:normal; }

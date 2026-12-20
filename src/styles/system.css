@@ -1,0 +1,214 @@
+/* Windows property sheets and About This Mac have their own chrome, but use
+   the same desktop stack and geometry as the reading windows. */
+#desktop-shell .property-window {
+  --sheet-width:418px;
+  --space: calc(100% - var(--bar-height) - var(--menu-height));
+  --w:min(var(--sheet-width),100% - 12px);
+  --h:min(468px,var(--space) - 10px);
+  position:absolute;left:calc((100% - var(--w)) / 2);top:calc(var(--menu-height) + (var(--space) - var(--h)) * .42);
+  width:var(--w);height:var(--h);display:flex;flex-direction:column;
+  font:12px/1.5 var(--ui-font);outline:none;
+  color:black;background:var(--face);padding:4px;box-shadow:var(--ie-button,0 5px 11px #0006);
+  & > header {
+    display:flex;align-items:center;justify-content:space-between;flex:none;height:19px;padding:0 2px;
+    background:linear-gradient(90deg,var(--ie-active),var(--ie-end));color:white;font-weight:bold;touch-action:none;user-select:none;
+  }
+  & p {margin:0}
+  & .property-buttons {display:flex;align-items:center;gap:2px}
+  & .property-buttons button {
+    display:grid;place-items:center;font:bold 14px/1 Arial;color:black;
+    background:var(--face);border:0;border-radius:0;width:16px;height:14px;box-shadow:var(--ie-button)
+  }
+  & .property-buttons :is([data-minimize],[data-maximize]) {display:none}
+  & .property-content {min-height:0;flex:1;display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain}
+  & form {padding:10px 7px 6px;display:flex;flex-direction:column;min-height:0;flex:1}
+  & form button {
+    color:black;background:var(--face);box-shadow:var(--ie-button);padding:4px 10px;min-width:75px;
+    height:24px;border-radius:0;border:0;line-height:1.1;
+  }
+  & button:focus-visible {outline:1px dotted currentColor;outline-offset:-4px}
+  & button:disabled {color:#888;text-shadow:1px 1px white;cursor:default}
+  & button:active:enabled {box-shadow:var(--ie-sunken,inset 1px 1px 3px #0007)}
+  & .sys-tabs {padding-inline:2px;flex:none}
+  & .tab-strip {display:flex;align-items:end;flex-wrap:wrap}
+  & .tab-strip button {
+    flex:0 1 auto;min-width:0;height:22px;position:relative;white-space:nowrap;
+    border-radius:3px 3px 0 0;padding:2px 8px;
+    box-shadow:inset 1px 1px white,inset -1px 0 #444,inset -2px 0 #aaa;
+  }
+  & .tab-strip [aria-selected=true] {
+    z-index:1;height:25px;margin:-2px -2px -1px;padding-inline:10px;
+  }
+  & .sys-page {
+    flex:1;min-height:0;overflow:auto;padding:14px;box-shadow:var(--ie-button);scrollbar-width:thin;
+  }
+  & .sys-page > p {margin:6px 0 12px}
+  & .sys-page h3 {font:bold 13px var(--reading-font);margin:8px 0 15px;}
+  & .sys-actions {display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap;flex:none}
+  & .sys-actions [data-return] {margin-right:auto}
+  & .sys-actions [type=submit] {outline:1px solid black}
+  & [data-sys-status] {font-size:12px;margin:4px 0;min-height:18px;color:#474747;}
+  & .classic-general {
+    display:grid;grid-template-columns:44% 56%;height:100%;align-items:start;
+    & .computer-art {width:94%;max-width:142px;aspect-ratio:135/118;display:block;margin:24px auto}
+    & p {margin:0 0 4px;line-height:18px;overflow-wrap:anywhere}
+    & .indent {margin-left:15px;margin-bottom:26px}
+    & .indent:last-child {margin-bottom:0}
+  }
+  & fieldset {
+    border:2px groove #fff;min-width:0;margin:8px 0 16px;padding:9px 12px;
+    & legend {padding-inline:4px}
+    & p {margin:0 0 7px}
+  }
+  & label {display:flex;align-items:center;gap:7px;margin:7px 0}
+  & input:not([type=checkbox]) {
+    background:#fff;min-width:0;color:black;flex:1;box-shadow:var(--ie-sunken,inset 1px 1px 2px #0002);
+    border-radius:0;border:1px solid #989898;padding:3px 5px;max-width:100%;margin-left:auto
+  }
+  & [data-setting]:not([type=checkbox]) {max-width:68%}
+  & .sys-data {display:grid;grid-template-columns:42% 1fr;gap:9px 15px;margin:18px 0;}
+  & dt {text-align:right}
+  & .device-tree,& .system-list {background:white;box-shadow:var(--ie-field,inset 0 0 0 1px #909cab);padding:8px;margin-bottom:12px}
+  & .device-tree details {margin-left:9px;border-left:1px dotted #888;padding-left:9px}
+  & .device-tree summary {cursor:pointer;line-height:24px;list-style:none}
+  & .device-tree summary::before {content:'+';display:inline-block;font:12px/10px Arial;background:#fff;width:11px;height:11px;border:1px solid #888;margin:0 6px 0 -15px;text-align:center}
+  & .device-tree details[open] summary::before {content:'−'}
+  & .device-tree details div {padding:2px 8px 4px 20px;color:#143c75}
+  & .system-list {min-height:64px}
+  & .used-key::before,& .free-key::before {display:inline-block;content:'';vertical-align:middle;width:13px;height:13px;background:#00f;margin-right:8px}
+  & .free-key::before {background:#f0f}
+  & .disk-pie {margin:30px auto 0;width:155px;height:82px;border-radius:50%;background:conic-gradient(#00f var(--used),#f0f 0);border:1px solid black;box-shadow:0 9px #080882,0 10px black}
+  &[data-page=run] {--h:min(231px,var(--space) - 12px);& .sys-page {box-shadow:none;padding:2px}}
+  & .rating {display:grid;grid-template-columns:30% 50% 12%;gap:4%;margin:10px 0;align-items:center}
+  & meter {width:100%}
+}
+#desktop-shell[data-ie6] .property-window {
+  --sheet-width:394px;
+  &[data-inactive] > header {background:linear-gradient(90deg,#808080,var(--ie-face));color:#eee}
+  & .property-buttons [data-close] {font:bold 17px/13px Arial}
+}
+#desktop-shell[data-desktop-skin=win98] .property-window {--sheet-width:372px; &:not([data-page=run]) {--h:min(418px,var(--space) - 10px)}}
+#desktop-shell[data-desktop-skin=xp] .property-window {
+  padding:0 3px 3px;background:#ece9d8;box-shadow:inset 0 0 0 3px #0751d8,2px 5px 14px #0006;
+  border-radius:8px 8px 0 0;
+  & > header {
+    margin:0 -3px;padding:0 5px 0 9px;height:30px;color:white;text-shadow:1px 1px #112b70;
+    border-radius:7px 7px 0 0;background:linear-gradient(#80b8ff,#1964ee 13%,#0054e6 47%,#034ed1 90%,#0039a2);
+    font:bold 12px "Trebuchet MS",var(--ui-font);
+  }
+  &[data-inactive] > header {filter:saturate(.5) brightness(1.25)}
+  & .property-buttons button {font:bold 18px Arial; width:21px;height:21px;color:white;border:1px solid white;box-shadow:inset 1px 1px 2px #ffffff90;border-radius:3px;background:linear-gradient(135deg,#89b4f5,#1258e9 80%)}
+  & .property-buttons [data-close] {background:linear-gradient(135deg,#f59772,#d33d17 70%,#c33815)}
+  & .sys-tabs {padding-inline:1px}
+  & .sys-page {background:linear-gradient(130deg,#fff,#f5f4f0);border:1px solid #9095a4;box-shadow:1px 1px 2px #0002;padding:17px 12px}
+  & .tab-strip button {flex:1;box-shadow:none;border:1px solid #949aab;border-bottom:0;background:linear-gradient(#fff,#deded7);height:21px}
+  & .tab-strip [aria-selected=true] {height:25px; border-top:3px solid #eea22d;background:white;padding-top:0}
+  & .classic-general {grid-template-columns:47% 53%}
+  & .computer-art {max-width:121px}
+  & fieldset {border:1px solid #c9c7bb;border-radius:5px}
+  & legend {color:#0451b1}
+}
+#desktop-shell:is([data-desktop-skin=xp],[data-desktop-skin=vista]) .property-window form button:not([role=tab]) {
+  border-radius:3px;border:1px solid #354567;box-shadow:inset 1px 1px white,1px 1px 2px #0002;
+  background:linear-gradient(#fff,#f6f5ec 65%,#dfded1);padding:3px 10px;
+  &:disabled {border-color:#b7b4a6;background:#f5f4ed}
+  &:hover:enabled {box-shadow:inset 0 0 0 2px #f4bd62}
+  &[type=submit] {box-shadow:inset 0 0 0 2px #77b2f6;outline:0}
+}
+#desktop-shell[data-desktop-skin=vista] .property-window {
+  --face:#f0f0f0;
+  padding:0 6px 6px; border-radius:8px;border:1px solid #1a2d3999;
+  background:linear-gradient(118deg,#fff5,#fff0 30%,#fff3 31%,#fff0 48%),var(--glass-tint);
+  box-shadow:0 14px 30px #0006,inset 0 0 0 1px #fffa;backdrop-filter:blur(12px);
+  &[data-inactive] {background:#b2c8d7ab;box-shadow:0 6px 20px #0004}
+  & > header {height:29px;background:transparent;text-shadow:0 0 4px white,0 0 9px white;color:#101419;font-weight:400}
+  & .property-buttons {align-self:start;gap:0}
+  & .property-buttons button {
+    height:19px;width:28px;text-shadow:0 1px 1px #000;border:1px solid #ffffff80;
+    background:linear-gradient(#ffffff8c,#ffffff2b 49%,#354d65aa 51%,#98adc3aa);
+    color:white;box-shadow:0 0 0 1px #38536799
+  }
+  & .property-buttons [data-close] {width:44px;font:21px/15px Arial;border-radius:0 0 4px 0;background:linear-gradient(#ec977b,#ba4a34 49%,#8a2e1b 51%,#e18977)}
+  & .property-buttons button:hover {filter:brightness(1.3)}
+  & [data-system-help] {display:none}
+  & .property-content {border:1px solid #616e7b;background:var(--face);box-shadow:0 0 0 1px #fff8}
+  & .sys-page {border:1px solid #aaa;background:white}
+  & .tab-strip button {background:linear-gradient(#fff,#ddd);border:1px solid #aaa;border-bottom:none;box-shadow:none}
+  & .tab-strip button[aria-selected=true] {background:white}
+  &[data-overview] {
+    --sheet-width:790px;--h:min(555px,var(--space) - 12px);
+    & .property-buttons :is([data-minimize],[data-maximize]) {display:grid}
+    & [data-minimize]::before {content:'';border-bottom:3px solid white;width:10px;margin-top:6px}
+    & [data-maximize]::before {content:'';width:9px;height:7px;border:1px solid white;border-top-width:3px}
+    & .property-buttons :first-child {border-radius:0 0 0 4px}
+  }
+  &.maximized {top:0!important;left:0!important;width:100%!important;height:var(--space);border-radius:0}
+  & .vista-path {padding:5px 13px;background:linear-gradient(white,#e9f3fb);border-bottom:1px solid #b0bcc4;color:#143651}
+  & .vista-path button {color:#143651;padding:1px 4px}
+  & .vista-path button:hover {border-color:#91b7d4;background:#e0edfa}
+  & .vista-info {display:grid;flex:1;grid-template-columns:181px minmax(0,1fr);color:#101010;background:white}
+  & .vista-info button {color:#0066ac;display:block;min-height:23px;text-align:left}
+  & .vista-info button:hover {text-decoration:underline;}
+  & .vista-info aside {
+    padding:12px 11px;background:linear-gradient(135deg,#3067a1ed,#4297ae7d 55%,#6bc54296),var(--wallpaper) center/cover;
+    & button {color:white;margin-bottom:5px;text-shadow:0 1px 2px #1238}
+    & [data-sheet]::before {content:'';display:inline-block;vertical-align:middle;width:12px;height:14px;background:conic-gradient(#ffcf1c 0 25%,#145ec3 0 50%,#ffcf1c 0 75%,#145ec3 0);clip-path:polygon(50% 0,100% 12%,90% 70%,50% 100%,10% 70%,0 12%);margin-right:5px}
+  }
+  & .info-main {padding:16px 22px}
+  & .info-main h2 {font:18px/1.5 var(--reading-font);color:#003e81;margin-bottom:12px}
+  & .info-main h3 {font:600 13px/1.5 var(--reading-font);clear:both;display:flex;gap:9px;align-items:center;margin:13px 0 7px}
+  & .info-main h3::after {content:'';flex:1;height:1px;background:#ddd}
+  & .info-main p {margin-left:14px;line-height:21px}
+  & .computer-art {float:right;width:88px;height:88px}
+  & .info-main dl {display:grid;grid-template-columns:29% minmax(0,1fr);align-items:center;margin-left:14px;row-gap:7px}
+  & dt {text-align:left}
+  & dd {overflow-wrap:anywhere}
+  & .vista-info dd button {display:inline-block}
+  & .win-score {display:inline-block;border:1px solid #669fbd;padding:0 4px;background:linear-gradient(#48acde,#065c9e 55%,#6ad9f9);color:white;text-shadow:0 1px #264f76;font:bold 16px/22px Arial}
+}
+#desktop-shell[data-desktop-skin=osx] .property-window {
+  --face:#ededed;--h:min(430px,var(--space) - 10px);font:13px var(--mac-font);background:var(--face);
+  box-shadow:0 16px 36px #0009,0 0 0 1px #3338; padding:0;border-radius:5px;top:calc(var(--menu-height) + min(6%, (var(--space) - var(--h)) / 2));
+  &[data-overview] {--sheet-width:320px;--h:min(345px,var(--space) - 10px)}
+  & > header {background:linear-gradient(#f1f1f1,#b7b7b7);box-shadow:inset 0 1px white;border-radius:5px 5px 0 0;height:23px;justify-content:center;font-weight:normal;position:relative;color:#222;text-shadow:0 1px white}
+  & .property-buttons {position:absolute;left:8px;gap:6px}
+  & .property-buttons button {width:14px;height:14px;border-radius:50%;background:radial-gradient(at 50% 70%,white,#bbb);box-shadow:0 1px white,inset 0 1px 2px #0006;font-size:0}
+  & .property-buttons::after {content:'';width:14px;height:14px;border-radius:50%;background:linear-gradient(#bcbcbc,#e3e3e3);box-shadow:inset 0 1px 2px #0006,0 1px white,20px 0 #ccc}
+  & .property-buttons [data-close] {order:-1;background:radial-gradient(ellipse 65% 30% at 50% 18%,#fff,transparent),linear-gradient(#da2414,#ff9a86);border:1px solid #b34438}
+  & .property-buttons [data-close]:hover {font-size:13px;color:#801605}
+  & .property-buttons [data-system-help] {display:none}
+  & .mac-about {display:grid;justify-items:center;gap:9px;padding:11px 7px;line-height:1.25;text-align:center}
+  & .mac-about .computer-art {height:66px;width:60px}
+  & .mac-about strong {font:bold 23px var(--mac-font);line-height:1}
+  & .mac-about small {color:#777}
+  & .property-content button {border-radius:14px;border:1px solid #999;background:linear-gradient(white,#eaeaea 51%,#ddd 53%,#fff);padding:3px 18px;box-shadow:0 1px 1px #0002}
+  & .property-content button:active {background:var(--selection);color:white}
+}
+@media(max-width:650px) {
+  #desktop-shell[data-desktop-skin=vista] .property-window {
+    & .vista-info {display:block}
+    & .vista-info aside {display:flex;flex-wrap:wrap;padding:5px 8px;column-gap:10px}
+    & .vista-info aside button {margin:0}
+    & .info-main {padding:11px}
+    & .info-main h2 {font-size:16px;}
+    & .info-main p,& .info-main dl {margin-left:0}
+    & .computer-art {width:50px;height:50px}
+  }
+  #desktop-shell:not([data-desktop-skin=osx]) .property-window .property-buttons [data-close] {min-width:23px;min-height:20px;position:relative}
+  #desktop-shell[data-desktop-skin=osx] .property-window .property-buttons [data-close] {position:relative}
+  #desktop-shell .property-window .property-buttons [data-close]::after {content:'';position:absolute;inset:-6px}
+  #desktop-shell[data-ie6] .property-window > header {height:25px}
+}
+@media(max-width:425px) {
+  #desktop-shell .property-window {
+    & form {padding:7px 4px}
+    & .sys-page {padding:8px}
+    & .classic-general {grid-template-columns:35% minmax(0,1fr)}
+    & .classic-general .computer-art {max-width:95%}
+    & .classic-general .indent {margin:0 0 13px 6px}
+    & .tab-strip button,& .tab-strip [aria-selected=true] {padding-inline:4px;min-height:27px}
+    & .sys-actions button {min-width:57px;padding-inline:5px;height:28px}
+    & .sys-actions {gap:4px}
+    & [data-setting]:not([type=checkbox]) {max-width:60%}
+  }
+}

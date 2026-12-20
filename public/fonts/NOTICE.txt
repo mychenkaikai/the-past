@@ -1,0 +1,23 @@
+WenQuanYi Bitmap Song 12px  /  文泉驿点阵宋体
+Copyright WenQuanYi Board of Trustees, FangQ and Firefly.
+TTF conversion by AmusementClub. Distributed as a WOFF2 subset of the
+12px glyphs for the Chinese UI and titles used by this site.
+Source and build instructions
+https://github.com/AmusementClub/WenQuanYi-Bitmap-Song-TTF
+https://raw.githubusercontent.com/AmusementClub/WenQuanYi-Bitmap-Song-TTF/master/WenQuanYi%20Bitmap%20Song%2012px.ttf
+Licensed under GNU GPL v2 with the font embedding exception. See GPL-2.txt.
+As a special exception, if you create a document which uses this font,
+and embed this font or unaltered portions of this font into the document,
+this font does not by itself cause the resulting document to be covered
+by the GNU General Public License. This exception does not however
+invalidate any other reasons why the document might be covered by the
+GNU General Public License. If you modify this font, you may extend this
+exception to your version of the font, but you are not obligated to do so.
+If you do not wish to do so, delete this exception statement from your version.
+
+MS Sans Serif and MS Sans Serif Bold by lou, distributed with 98.css.
+https://fontstruct.com/fontstructions/show/1384746
+https://fontstruct.com/fontstructions/show/1384862
+The two WOFF2 files are redistributed without changes from 98.css under
+Creative Commons Attribution-ShareAlike 3.0.
+https://creativecommons.org/licenses/by-sa/3.0/

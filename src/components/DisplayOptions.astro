@@ -1,0 +1,32 @@
+---
+const shades = [
+  ['默认',''], ['青绿','#008080'], ['经典蓝','#3a6ea5'], ['深蓝','#000080'],
+  ['墨绿','#28524b'], ['酒红','#800000'], ['深灰','#444444'], ['黑色','#000000']
+];
+---
+<div class="display-tabs" role="group" aria-label="显示属性">
+  <button data-display-tab="themes" aria-pressed="true">主题</button>
+  <button data-display-tab="background" aria-pressed="false">桌面背景</button>
+  <button data-display-tab="saver" aria-pressed="false">屏幕保护程序</button>
+</div>
+<div class="display-page">
+  <div class="display-monitor" aria-hidden="true">
+    <div class="display-screen"><span>怀旧数字博物馆</span></div>
+  </div>
+  <fieldset data-background-page>
+    <legend>桌面颜色</legend>
+    <div class="display-swatches">
+      {shades.map(([name,color]) => <button data-shade={color} style={color ? `background:${color}` : undefined}
+        aria-label={name} title={name}>{color ? '' : name}</button>)}
+    </div>
+    <p>只更改这套主题的桌面背景。</p>
+  </fieldset>
+  <fieldset data-saver-page>
+    <legend>屏幕保护程序</legend>
+    <label>三维文字<input type="text" value="怀旧数字博物馆" maxlength="18" data-saver-text /></label>
+    <button class="native-button" data-preview-saver>预览</button>
+    <p>移动鼠标、轻触屏幕或按任意键退出预览。</p>
+  </fieldset>
+  <button class="native-button" data-display-tab="themes">返回主题</button>
+  <dialog data-saver-preview aria-label="屏幕保护程序预览"><span></span></dialog>
+</div>

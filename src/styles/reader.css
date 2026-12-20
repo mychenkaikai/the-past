@@ -12,7 +12,7 @@
   --link-hover-text: #943d17;
   color: var(--ink);
   background: #fff;
-  font: 16px/1.6 "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font: 16px/1.6 var(--reading-font, sans-serif);
   min-height: 100%;
   container-type: inline-size;
 }
@@ -28,7 +28,6 @@
   --directory-heading: #c0c0c0;
   --muted: #515c70;
   --ink: #141414;
-  font-family: Tahoma, SimSun, sans-serif;
 }
 #desktop-shell[data-desktop-skin="win2000"] .reader { --directory-heading: #d4d0c8; --selection: #0a246a; }
 #desktop-shell[data-desktop-skin="xp"] .reader {
@@ -42,7 +41,7 @@
 #desktop-shell .reader[data-paper="winxp"] { --accent: #175197; --panel: #eaf1ff; }
 #desktop-shell .reader[data-paper="vista"] { --accent: #145783; --panel: #edf7fa; }
 #desktop-shell .reader[data-paper="macos9"] { --accent: #253c60; --panel: #e1e3e6; }
-#desktop-shell .reader[data-paper="web1"] { --accent: #039; --panel: #f5f5f5; --book: "Microsoft YaHei", sans-serif; }
+#desktop-shell .reader[data-paper="web1"] { --accent: #039; --panel: #f5f5f5; --book: var(--reading-font, sans-serif); }
 #desktop-shell .reader[data-paper="retro-web"] { --accent: #0000ce; --panel: #fff; }
 #desktop-shell .reader[data-paper="retro-web"] a { text-decoration: underline; }
 .reader .main-layout { min-height: 100cqh; }

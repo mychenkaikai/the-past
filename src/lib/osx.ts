@@ -1,10 +1,12 @@
 export function setupMac(root: HTMLElement) {
   const finder = root.querySelector<HTMLElement>('[data-window="center"]')!;
   const safari = root.querySelector<HTMLElement>('[data-window="browser"]')!;
+  const properties = root.querySelector<HTMLElement>('[data-window="system"]')!;
   const menu = root.querySelector<HTMLElement>('.mac-menubar')!;
   const app = menu.querySelector<HTMLElement>('[data-mac-app]')!;
   const menus = [...menu.querySelectorAll('details')];
-  const active = () => root.dataset.activeWindow === 'browser' ? safari : finder;
+  const active = () => root.dataset.activeWindow === 'system' ? properties
+    : root.dataset.activeWindow === 'browser' ? safari : finder;
   const close = (keep?: HTMLDetailsElement) => {
     for (const item of menus) if (item !== keep) item.open = false;
   };
@@ -12,19 +14,25 @@ export function setupMac(root: HTMLElement) {
   function target(button: HTMLElement) {
     const action = button.dataset.windowAction!;
     const prefix = active() === safari && ['back', 'forward'].includes(action) ? 'browser-' : '';
-    return active().querySelector<HTMLButtonElement>(`[data-${prefix}${action}]`)!;
+    return active().querySelector<HTMLButtonElement>(`[data-${prefix}${action}]`);
   }
 
   const updateMenu = () => {
     close();
     if (root.dataset.desktopSkin !== 'osx') return;
-    const preferences = !finder.hidden && finder.dataset.panel === 'appearance';
+    const systemMenu = menu.querySelector<HTMLButtonElement>('[data-mac-window="system"]')!;
+    systemMenu.hidden = root.querySelector<HTMLButtonElement>('[data-system-task]')!.hidden;
+    systemMenu.textContent = properties.querySelector('[data-system-title]')!.textContent;
+    const preferences = active() === finder && !finder.hidden && finder.dataset.panel === 'appearance';
     app.textContent = active() === safari ? 'Safari' : preferences ? '系统偏好设置' : 'Finder';
     menu.querySelector('[data-mac-go]')!.textContent = active() === safari ? '历史记录' : '前往';
     menu.querySelector<HTMLButtonElement>('[data-mac-window="browser"]')!.hidden =
       root.querySelector<HTMLButtonElement>('[data-browser-task]')!.hidden;
   };
-  new MutationObserver(updateMenu).observe(root, { attributes: true, attributeFilter: ['data-active-window','data-desktop-skin'] });
+  const menuState = new MutationObserver(updateMenu);
+  menuState.observe(root, { attributes: true, attributeFilter: ['data-active-window','data-desktop-skin'] });
+  menuState.observe(finder, { attributes: true, attributeFilter: ['data-panel'] });
+  menuState.observe(properties.querySelector('[data-system-title]')!, { childList:true });
   updateMenu();
 
   for (const item of menus) {
@@ -32,7 +40,8 @@ export function setupMac(root: HTMLElement) {
       if (!item.open) return;
       close(item);
       item.querySelectorAll<HTMLButtonElement>('[data-window-action]').forEach(button => {
-        button.disabled = active().hidden || target(button).disabled;
+        const control = target(button);
+        button.disabled = active().hidden || !control || !control.offsetWidth || control.disabled;
       });
     });
     item.addEventListener('mouseenter', () => {
@@ -55,11 +64,11 @@ export function setupMac(root: HTMLElement) {
     const el = (event.target as Element).closest<HTMLElement>('a,button');
     if (!el) return;
     close();
-    if (el.dataset.windowAction) target(el).click();
+    if (el.dataset.windowAction) target(el)?.click();
     if (el.dataset.safariAction) safari.querySelector<HTMLButtonElement>(`[data-command="${el.dataset.safariAction}"]`)?.click();
     const name = el.dataset.macWindow;
     if (name && root.dataset.activeWindow !== name) {
-      root.querySelector<HTMLButtonElement>(name === 'browser' ? '[data-browser-task]' : '[data-taskbar-window]')!.click();
+      root.querySelector<HTMLButtonElement>(`[data-task="${name}"]`)?.click();
     }
   });
   for (const win of [finder, safari]) {

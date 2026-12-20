@@ -22,10 +22,10 @@
   color: #141414;
   font: 13px/1.4 var(--mac-font);
   & :is(.vista-icon, [data-win-label], .desktop-signature, .start-button, .quick-launch, .system-tray,
-    .start-menu, .navigation-caret, .address-bar, .help-button, .explorer-toolbar, .browser-menubar,
+    .system-task, .start-menu, .navigation-caret, .address-bar, .help-button, .explorer-toolbar, .browser-menubar,
     .browser-icon, .browser-app, .status-zone) { display: none; }
   & .desktop-shortcuts { top: 32px; left: auto; right: 12px; }
-  & .desktop-shortcut:not([data-open="welcome"]) { display: none; }
+  & .desktop-shortcut:not([data-open="computer"]) { display: none; }
   & .desktop-shortcut {
     width: 106px; white-space: nowrap; font: bold 12px var(--mac-font); text-shadow: 0 1px 3px #000, 0 1px 1px #111;
     &:hover { background: none; box-shadow: none; border-color: transparent; }
@@ -371,7 +371,7 @@
       background: repeating-linear-gradient(#fff9 0 3px,transparent 3px 6px);
       clip-path: polygon(34% 0,66% 0,100% 100%,0 100%);
     }
-    & [data-browser-task]:not([hidden]) + .safari-launch { display: none; }
+    & [data-browser-task]:not([hidden]) ~ .safari-launch { display: none; }
     & [data-dock] {
       position: relative; flex: none; width: var(--dock-size); height: var(--dock-size);
       display: block; min-width: 0; padding: 0; border: 0; box-shadow: none; background: none;

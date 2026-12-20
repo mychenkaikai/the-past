@@ -9,6 +9,7 @@ import { getAboutPath, getArchivePath, getTagIndexPath } from '../lib/routes';
       </svg>
     </summary>
     <div>
+      <button data-system="general">关于本机</button>
       <a href={getAboutPath()}>关于本站</a>
       <hr />
       <button data-open="appearance">系统偏好设置…</button>
@@ -83,6 +84,7 @@ import { getAboutPath, getArchivePath, getTagIndexPath } from '../lib/routes';
       <hr />
       <button data-mac-window="center">Finder</button>
       <button data-mac-window="browser">Safari</button>
+      <button data-mac-window="system" hidden>关于本机</button>
     </div>
   </details>
   <details class="mac-help">

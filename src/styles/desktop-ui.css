@@ -1,0 +1,472 @@
+/* Native fonts first. The bitmap fallbacks fit 12px Chinese dialog metrics.
+   See public/fonts/NOTICE.txt. Never stretch the bitmap face into body type. */
+@font-face {
+  font-family: 'WQY Song 12';
+  src: url('../assets/fonts/song-12.woff2') format('woff2');
+  size-adjust:125%; ascent-override:72%; descent-override:15%; line-gap-override:0%;
+  font-display:swap;
+}
+@font-face {
+  font-family: 'Classic Latin'; font-display:swap;
+  src:url('../assets/fonts/ms_sans_serif.woff2') format('woff2'); size-adjust:91.667%;
+}
+@font-face {
+  font-family:'Classic Latin'; font-weight:bold; font-display:swap;
+  src:url('../assets/fonts/ms_sans_serif_bold.woff2') format('woff2'); size-adjust:91.667%;
+}
+[data-site-shell] {
+  --vista-type: "Segoe UI","Microsoft YaHei","微软雅黑","PingFang SC","Noto Sans CJK SC",sans-serif;
+  --song: SimSun,"宋体",NSimSun,"新宋体";
+  --classic-type: Tahoma,"Microsoft Sans Serif",var(--song),"WQY Song 12",sans-serif;
+  --ui-font: var(--vista-type);
+  --reading-font: var(--vista-type);
+}
+[data-site-shell]:has([data-desktop-skin="osx"]) {
+  --reading-font:"Lucida Grande","Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;
+}
+[data-site-shell]:has(:is([data-ie6],[data-desktop-skin="xp"])) {
+  --ui-font:var(--classic-type);
+  --reading-font:Tahoma,var(--song),"Songti SC","Noto Serif CJK SC",serif;
+}
+[data-site-shell]:has([data-desktop-skin="win98"]) {
+  --ui-font:"MS Sans Serif","Classic Latin","Microsoft Sans Serif",var(--song),"WQY Song 12",sans-serif;
+  --reading-font:"Microsoft Sans Serif",var(--song),"Songti SC","Noto Serif CJK SC",serif;
+}
+[data-site-shell] [data-search-modal-root] {font-family:var(--reading-font)}
+#desktop-shell:not([data-desktop-skin="osx"]) {
+  font:12px/1.4 var(--ui-font);
+  & .reader { --book:var(--reading-font); }
+  & :is(.reading-list,.welcome-copy,.welcome-links,.simple-panel,.skin-panel,.appearance-panel,.help-panel) { font-family:var(--reading-font); }
+  & :is(.desktop-shortcut,.window-caption,.window-status,.system-tray,.system-tray time,.navigation-bar,.personalize-links,.tray-language,.browser-tools) {font-size:12px}
+  & .window-caption { white-space:nowrap;overflow:hidden;min-width:0; }
+  & .navigation-caret { font:12px Arial; padding:0 1px; }
+  & .navigation-caret:hover { background:#b8d6f2; border-color:#8298a8; }
+  & .taskbar-window { min-width:0;max-width:180px;overflow:hidden; }
+  & .taskbar-window span:not(.browser-icon) {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  & .system-tray {gap:5px;padding:0 7px;flex:none}
+  & .system-tray button {border-radius:0;padding:0 2px;color:inherit;display:grid;place-items:center;height:100%}
+  & .system-tray button:hover {background:#ffffff36}
+  & .volume-tray {width:21px}
+  & .desktop-shortcut[data-context-active] span {background:#2854ae;text-shadow:none;}
+  & .desktop-shortcut {touch-action:manipulation;user-select:none;-webkit-touch-callout:none;}
+  &:not([data-desktop-skin=vista]) .desktop-signature {display:none}
+  & .start-luna {width:22px;height:22px;filter:drop-shadow(0 1px 1px #142d51a1)}
+}
+#desktop-shell .start-flag {display:none;width:22px;height:17px}
+#desktop-shell[data-ie6] {
+  & .start-flag {display:block}
+  & .start-luna {display:none}
+  & .window-status, & .window-status span, & .start-label, & .taskbar-window {font-size:12px}
+  & .system-tray {padding:0 3px;gap:3px;}
+  & .vista-taskbar,.taskbar-window,.start-button {background:var(--ie-face)}
+  & .taskbar-window.active {background:repeating-conic-gradient(#fff 0 25%,var(--ie-face) 0 50%) 0/2px 2px}
+  & .desktop-shortcut {text-shadow:1px 1px 1px #0005;gap:1px}
+  & .desktop-shortcut:hover {background:none;border-color:transparent;box-shadow:none}
+  & .desktop-shortcut:is(:hover,:focus-visible) span {background:var(--ie-active);text-shadow:none;outline:1px dotted #fff}
+  & [data-window="center"] .aero-titlebar {height:19px;padding:0 2px}
+  & [data-window="center"] .caption-buttons button {width:16px;height:14px;box-shadow:var(--ie-button);background:var(--ie-face);border:0}
+  & [data-window="center"] .caption-buttons :active {box-shadow:var(--ie-sunken)}
+  & [data-window="center"] .window-caption {color:white;font:bold 12px var(--ui-font)}
+  & .desktop-search, & .native-button, & .navigation-bar :is(.back-button,.forward-button,.help-button) {
+    color:#000; background:var(--ie-face); box-shadow:var(--ie-button);border:0;border-radius:0;text-shadow:none
+  }
+  & .desktop-search:active, & .native-button:active {box-shadow:var(--ie-sunken)}
+  & .personalize-links button {color:navy}
+  & .start-button[aria-expanded="true"] {box-shadow:var(--ie-sunken)}
+}
+#desktop-shell[data-desktop-skin="osx"] :is(.start-luna,.system-task,.start-menu) {display:none}
+#desktop-shell[data-desktop-skin="xp"] {
+  & .window-caption {font:bold 12px "Trebuchet MS",var(--ui-font)}
+  & [data-inactive] .aero-titlebar {filter:saturate(.58) brightness(1.3)}
+  & .system-tray {color:white;}
+}
+#desktop-shell[data-desktop-skin="vista"] {
+  & .start-button :is(.start-luna) {width:27px;height:27px}
+  & [data-inactive].aero-window {--glass-tint:#ccd9de78;box-shadow:0 4px 14px #0005}
+}
+#desktop-shell.motion-off .aero-window {animation:none!important;transition:none!important}
+
+/* The three generations of Start menu share the same command targets. */
+#desktop-shell {
+  --menu-border:#8292a5;
+  --menu-bg:#f4f4f4;
+  --menu-hover:linear-gradient(#f4fbff,#d6ecfc);
+  --face:var(--ie-face,#ece9d8);
+  & .start-menu {
+    position:absolute; left:0; bottom:var(--bar-height); width:min(398px,100%);
+    height:min(480px,100% - var(--bar-height) - 20px);
+    display:grid;grid-template-columns:minmax(0,1.7fr) minmax(108px,1fr);grid-template-rows:minmax(0,1fr) auto;
+    padding:7px;z-index:35;gap:4px;border:1px solid #1119;border-radius:7px 7px 0 0;
+    box-shadow:0 4px 15px #0007,inset 0 0 0 1px #ffffff80;
+    background:linear-gradient(117deg,#93bfd491,#21577ac2 72%,#85afc888),#264b5d9e;
+    backdrop-filter:blur(14px);color:white;
+    & hr {height:1px;margin:4px 6px;border:none;background:#8ea7bd80;box-shadow:0 1px #fff4}
+    & :is(a,button) {
+      display:flex; align-items:center;text-align:left; padding:6px;gap:8px;
+      font:12px var(--ui-font);color:inherit;border:1px solid transparent;text-decoration:none;
+      border-radius:3px;min-height:29px;width:100%;
+    }
+    & :is(a,button):hover {color:#102538;background:var(--menu-hover);border-color:#b6d2eb}
+  }
+  & .start-user {position:absolute;top:-15px;right:50px;filter:drop-shadow(1px 2px 3px #0007);}
+  & .start-user strong {display:none}
+  & .start-programs {grid-row:1 / -1;display:flex;flex-direction:column;background:white;color:#16212e;min-height:0;border-radius:4px;overflow:hidden}
+  & .start-program-list {padding:3px;overflow:auto;flex:1;min-height:0}
+  & .start-places {padding:32px 3px 4px; overflow:auto;}
+  & .start-places strong {display:block;margin:4px 8px 10px;text-shadow:0 1px 2px #152c47}
+  & .start-menu .all-programs {border-top:1px solid #ddd;border-radius:0;padding-left:14px}
+  & .all-programs::before {content:'▶';font-size:11px}
+  & [data-expanded] .all-programs::before {content:'◀'}
+  & .start-search {padding:10px;background:#e1ebf4}
+  & .start-search input {width:100%;padding:4px;border-radius:0;background:white;color:#222;border:1px solid #7c9cb7;box-shadow:inset 0 1px 2px #0003}
+  & .start-empty {padding:14px 8px}
+  & .start-bottom {display:flex;gap:4px;align-items:center;justify-content:flex-end}
+  & .start-bottom button {width:auto;min-height:24px;white-space:nowrap;color:white;background:linear-gradient(#ffffff40,#0004);border:1px solid #0005;padding:4px}
+  & .start-bottom [data-power] span {
+    height:13px;width:13px;border-radius:50%;border:2px solid currentColor;position:relative;
+    &::before {content:'';position:absolute;top:-3px;left:4px;width:2px;height:7px;background:currentColor;box-shadow:0 0 0 1px #345668}
+  }
+  & :is(.start-help-icon,.start-search-icon,.start-run-icon) {display:grid;place-items:center;margin:0 7px;width:18px;height:18px}
+  & .start-help-icon {background:radial-gradient(at 40% 22%,#a6d9ff,#2373c1 48%,#0a488a);color:white;border-radius:50%;font:bold 15px Georgia}
+  & .start-search-icon {background:#a3dcf9;border:2px solid #164c86;border-radius:50%;position:relative;transform:scale(.76) translate(2px,-2px)}
+  & .start-search-icon::after {content:'';position:absolute;width:12px;height:5px;bottom:-6px;left:-9px;background:#444;transform:rotate(-45deg)}
+  & .start-run-icon {border:1px solid #777;background:linear-gradient(#094f9c 0 3px,white 3px 10px,#ddd 10px);height:14px}
+  &:not([data-ie6]) .start-menu:not([data-expanded],[data-filter]) .start-program-list :is([data-open="computer"],[data-open="control"],[data-open="help"],[data-system],[data-open="network"]) {display:none}
+  & .start-menu .start-program-list :is(a,button) {padding:4px 6px}
+  &:not([data-ie6]) .start-menu:not([data-expanded]) .start-program-list :is(.windows-era-icon,.vista-icon) {width:30px;height:30px}
+  & .start-menu .start-program-list :is(a,button):focus-visible {outline-offset:-2px}
+  & .start-menu .start-places :is(button,a):hover {background:#ffffff2b;border-color:#cde1f57a;color:white}
+  & .start-menu:is([data-expanded],[data-filter]) .start-program-list :is(a,button) {min-height:26px;padding:2px 5px}
+  & .start-menu:is([data-expanded],[data-filter]) .start-program-list :is(svg,i) {width:20px;height:20px}
+  & .start-menu:is([data-expanded],[data-filter]) .start-program-list :is(.start-help-icon,.start-search-icon,.start-run-icon) {margin-inline:1px}
+}
+#desktop-shell[data-desktop-skin="xp"] {
+  & .start-menu {grid-template-rows:55px minmax(0,1fr) 33px;padding:0;gap:0; border:2px solid #1261c0;border-top-color:#4089da;background:linear-gradient(#1361c8,#3888e9 54px,#0952b8);border-radius:7px 7px 0 0}
+  & .start-user {position:static;display:flex;grid-column:1/-1;align-items:center;gap:9px;padding-left:8px;border-bottom:2px solid #f09239}
+  & .start-user strong {display:block;font:bold 16px var(--reading-font)}
+  & .start-programs {grid-row:2;border-radius:0}
+  & .start-places {padding-top:10px;color:#0b3982;background:#d3e5fa;border-left:1px solid #a5bbdc}
+  & .start-menu .start-places :is(button,a) {padding:9px;font-weight:bold}
+  & .start-places strong,& .start-search {display:none}
+  & .start-menu :is(button,a):hover {color:white;background:#316ac5;border-color:transparent}
+  & .all-programs {justify-content:center;font-weight:bold;flex-direction:row-reverse}
+  & .all-programs::before {color:#5cab32}
+  & .start-bottom {grid-column:1/-1;padding-right:8px}
+  & .start-bottom button {background:none;border:none}
+}
+#desktop-shell[data-ie6] {
+  --menu-border:#777; --menu-bg:var(--ie-face); --menu-hover:var(--ie-active);
+  & .start-menu {
+    width:min(218px,100%);height:auto;max-height:calc(100% - var(--bar-height));padding:3px 3px 3px 25px;
+    display:flex;flex-direction:column;gap:0;box-shadow:var(--ie-button);background:var(--ie-face);
+    border:0;border-radius:0;color:black;backdrop-filter:none
+  }
+  & .start-menu::before {
+    content:'Windows 98';writing-mode:vertical-rl;transform:rotate(180deg);position:absolute;inset:3px auto 3px 3px;
+    background:linear-gradient(#001578,#2187cc);color:white;font:bold 17px Arial;padding:6px 1px;letter-spacing:.3px;
+  }
+  &[data-desktop-skin="win2000"] .start-menu::before {content:'Windows 2000 Professional';font-size:15px}
+  & .start-menu :is(.start-user,.start-search,.start-places) {display:none}
+  & .start-programs {display:contents}
+  & .start-menu .start-program-list {background:none;overflow:auto;flex:auto;min-height:0;padding:0}
+  & .start-menu :is(.start-program-list,.start-bottom) :is(button,a),& .start-menu .all-programs {
+    color:black;border:none;box-shadow:none;border-radius:0;min-height:30px;width:100%;padding:3px 8px;gap:9px;background:none;
+  }
+  & .start-menu:not([data-expanded]) .start-program-list :is([data-open="computer"],[data-open="control"],[data-open="help"],[data-system="run"]) {display:flex}
+  & .start-menu:not([data-expanded]) .start-program-list :is([data-open="appearance"],[data-open="network"],[data-open="recycle"]) {display:none}
+  & .start-menu :is(a,button) :is(svg,.windows-era-icon) {width:22px;height:22px}
+  & .start-menu :is(.start-help-icon,.start-search-icon,.start-run-icon) {margin:0 2px}
+  & .start-menu .all-programs {order:-1;justify-content:space-between;flex-direction:row-reverse;padding-left:39px}
+  & .start-bottom {border-top:2px groove #fff;margin:3px;flex-direction:column;gap:0}
+  & .start-menu :is(.start-program-list,.start-bottom) :is(a,button):hover,& .start-menu .all-programs:hover {color:white;background:var(--ie-active)}
+  & .start-menu hr {height:2px;background:none;border-top:2px groove white;margin:3px}
+}
+#desktop-shell .desk-popup,#desktop-shell .tray-popover {
+  position:absolute; z-index:45;color:#111;padding:3px;background:var(--menu-bg);border:1px solid var(--menu-border);
+  box-shadow:2px 3px 7px #0005,inset 1px 1px white;max-height:calc(100% - var(--bar-height) - var(--menu-height) - 3px);
+  overflow:auto;font:12px/1.4 var(--ui-font);
+}
+#desktop-shell .desk-popup {
+  min-width:174px;outline:none;
+  & button {display:block;white-space:nowrap;text-align:left;padding:4px 22px 4px 27px;width:100%;color:#121212;border-radius:0}
+  & button:first-child {font-weight:bold}
+  & button:hover,& button:focus-visible {background:var(--menu-hover);border-color:#84b9dc;outline:none}
+  & .menu-divider {border-top:1px solid #aaa;margin-top:4px}
+  & [aria-checked=true]::before {content:'✓';position:absolute;left:8px}
+}
+#desktop-shell[data-ie6] .desk-popup {
+  box-shadow:var(--ie-button);border:0;
+  & button {padding-block:3px}
+  & button:hover,& button:focus-visible {color:white;border-color:var(--ie-active)}
+  & .menu-divider {border-top:2px groove white}
+}
+#desktop-shell[data-desktop-skin=xp] .desk-popup {background:white;box-shadow:3px 3px 4px #0005; & button:hover {color:white;background:#316ac5}}
+#desktop-shell[data-desktop-skin=osx] .desk-popup {border-radius:5px;background:#fffffff2;font:13px var(--mac-font); & button:hover {color:white;background:var(--selection)}}
+#desktop-shell .tray-popover {
+  right:2px;bottom:var(--bar-height);padding:12px;
+  & header {display:flex;align-items:center;justify-content:space-between}
+  & button:hover {background:#c1daf9;color:#111}
+  & .month-grid {display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:4px;margin:9px 0}
+  & .month-grid :is(span,b) {padding:4px 6px;line-height:18px}
+  & [aria-current] {background:#285ea7;color:#fff}
+  & input {display:block;margin:10px auto 5px}
+}
+#desktop-shell .desk-power {
+  margin:auto;padding:16px;min-width:min(320px,95%);background:var(--face);color:#111;
+  border:1px solid #456;box-shadow:var(--ie-button,0 8px 32px #0006);
+  & p {margin:18px 0}
+  & button {padding:5px 17px;background:#eee;box-shadow:var(--ie-button,inset 0 0 0 1px #aaa);margin-right:10px}
+  &::backdrop {background:#0006}
+}
+#desktop-shell .desk-off {position:absolute;inset:0;z-index:60;background:#06090b;display:grid;place-items:center}
+#desktop-shell .desk-off button {color:#eee;border:1px solid #999;border-radius:2px;padding:8px 20px}
+
+/* Explorer and control panel */
+#desktop-shell {
+  & .pc-actions {display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:4px 10px;min-height:32px;border-bottom:1px solid #a3b9ce;background:linear-gradient(#f6faff,#d7e6f6)}
+  & .pc-actions button {display:flex;align-items:center;gap:5px;padding:3px 6px}
+  & .pc-actions button:hover {background:#fff7;border-color:#93aec8}
+  & .computer-pane {display:flex;min-height:290px}
+  & .computer-pane aside {display:none}
+  & .computer-list {flex:1;min-width:0;padding:18px 22px;}
+  & .computer-list h3 {color:#155082;font:14px var(--reading-font);margin:0;display:flex;align-items:center;gap:10px}
+  & .computer-list h3::after {content:'';flex:1;height:1px;background:linear-gradient(90deg,#9db4d1,transparent)}
+  & .disk-row {display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:8px 0 26px}
+  & .disk-row button:first-child {display:flex;align-items:center;gap:14px;text-align:left;padding:6px}
+  & .disk-row b {font-weight:normal}
+  & .disk-icon {width:46px;height:29px;display:inline-block;background:linear-gradient(#747878,#f5f6f8 15%,#949797 46%,#545459 50%,#bac0c4 58%,#9b9ea2);border:1px solid #343945;box-shadow:inset 1px 1px white,1px 2px 2px #0003;position:relative;border-radius:4px}
+  & .disk-icon::after {content:'';position:absolute;left:4px;right:4px;bottom:5px;height:3px;background:linear-gradient(90deg,#baff38 12%,transparent 12% 25%,#555 25%);border-bottom:1px solid #eee}
+  & .disk-row .native-button {border:1px solid #8a9aaa;padding:4px 13px;background:linear-gradient(white,#e3eaf0);border-radius:3px}
+  & .disk-row .native-button:hover {border-color:#4d86bf}
+  &[data-ie6] .disk-row .native-button {background:var(--ie-face);border:0;border-radius:0}
+  & .disk-meter {display:block;width:165px;max-width:42vw;height:14px;margin:4px 0;background:linear-gradient(transparent,#0002 45%,#0003 51%,transparent),linear-gradient(to right,#57cff4 var(--used),#fafafa var(--used));border:1px solid #aaa;box-shadow:inset 0 1px 2px #0004}
+  & [data-free] {display:block;color:#595959}
+  & .pc-items {display:flex;align-items:flex-start;flex-wrap:wrap;gap:15px;padding:18px 8px;min-height:160px}
+  & .pc-items :is(button,a) {display:flex;flex-direction:column;gap:10px;text-align:center;text-decoration:none;align-items:center;justify-content:center;color:#111;width:98px;min-height:84px;padding:6px;border:1px solid transparent}
+  & .disk-row button:first-child:hover,& .pc-items :is(button,a):hover {background:#e0efff;border-color:#aacff5}
+  &[data-desktop-skin=xp] .computer-pane aside {display:flex;flex-direction:column;gap:6px;width:170px;background:linear-gradient(#7596df,#6079d6);padding:12px}
+  & .computer-pane aside button {text-align:left;color:#fff}
+  & .computer-pane aside button:hover {text-decoration:underline}
+  &[data-ie6] .pc-actions {background:var(--ie-face);border:0}
+  &[data-ie6] .computer-list h3 {font:bold 12px var(--ui-font);color:black}
+  &:not([data-desktop-skin=vista]) .disk-meter {display:none}
+  &[data-ie6] .disk-row {margin-bottom:14px}
+  &[data-ie6] .disk-icon {height:19px;width:32px;box-shadow:inset 1px 1px white,1px 1px black;border-radius:0;}
+  &[data-ie6] .disk-row button:first-child:hover [data-free] {color:inherit}
+  &[data-ie6] .disk-row button:first-child:hover,&[data-ie6] .pc-items :is(button,a):hover {color:white;background:var(--ie-active)}
+}
+@media(max-width:760px) {
+  #desktop-shell {
+    & .vista-taskbar:has(.system-task:not([hidden])) .quick-launch {display:none}
+    &:not([data-desktop-skin=osx]) .vista-taskbar .system-tray :is(.network-tray,.volume-tray,.tray-language) {display:none}
+    & .property-window .sys-page {overscroll-behavior:contain}
+    & .system-tray {padding-inline:3px}
+    & .computer-pane aside {display:none!important}
+    & .pc-items {gap:4px}
+    & .pc-items :is(button,a) {width:83px}
+    & .pc-actions {gap:0;padding:2px}
+    & .computer-list {padding:12px}
+    & .personalize-links {gap:2px}
+    & .personalize-links button {padding:4px}
+    & .start-menu {height:calc(100% - var(--bar-height) - 20px)}
+    & .start-menu .start-bottom button {font-size:11px;padding-inline:2px}
+    & .welcome-bottom {flex-wrap:wrap}
+  }
+}
+@media(max-width:500px) {
+  #desktop-shell .vista-taskbar:has(.system-task:not([hidden])) .taskbar-window {justify-content:center;min-width:0}
+  #desktop-shell:not([data-desktop-skin=osx]) .vista-taskbar:has(.system-task:not([hidden])) .taskbar-window span:not(.browser-icon,.pc-caption-icon) {display:none}
+}
+
+#desktop-shell {
+  & .pc-caption-icon, & .display-tabs, & .display-page {display:none}
+  & .pc-media {display:flex;flex-wrap:wrap;gap:18px;margin:12px 0 21px}
+  & .pc-media a {display:flex;align-items:center;gap:12px;min-width:158px;padding:7px;text-decoration:none;color:#111;border:1px solid transparent}
+  & .pc-media a:hover {background:#e0efff;border-color:#aacff5}
+  & .pc-media small {display:block;font:inherit;color:#555}
+  & .cd-icon {display:block;width:37px;height:37px;border:1px solid #535a68;border-radius:50%;box-shadow:1px 1px 2px #0005;
+    background:radial-gradient(#fff 0 11%,#777 12%,#bbb 14% 21%,#ddd 23%,#888 24%,transparent 25%),conic-gradient(#ccc,#fff,#adc9ff,#d5c4fd,#ffce8f,#ffe,#a4a7ac,#fff,#c7fbff,#baadff,#fff,#aaa,#ccc)}
+  &[data-ie6] .pc-media a:hover {background:var(--ie-active);color:white; & small {color:inherit}}
+  &[data-desktop-skin=vista] .pc-media a:first-child {display:none}
+  &[data-exploring]:not([data-desktop-skin=osx]) [data-task=center],
+  &:not([data-desktop-skin=osx]) :is([data-panel=computer],[data-panel=drive]) .window-caption {
+    & > :is(.windows-era-icon,.vista-icon) {display:none}
+    & .pc-caption-icon {display:flex}
+  }
+  & .skin-save-status {display:flex;align-items:center;gap:10px;justify-content:space-between}
+  & .skin-save-status button {white-space:nowrap}
+  & .display-monitor {position:relative;margin:8px auto 38px;width:194px;height:155px;border-radius:7px;padding:12px 12px 20px;
+    background:linear-gradient(110deg,#d6d4cb,#fff 54%,#bab7ac);box-shadow:var(--ie-button,0 1px 2px #555);border:1px solid #aaa}
+  & .display-monitor::after {content:'';position:absolute;bottom:-20px;left:33px;width:125px;height:20px;background:linear-gradient(#8b8c85,#efeee8 70%,#c0c0bb);clip-path:polygon(22% 0,78% 0,100% 90%,96% 100%,4% 100%,0 90%)}
+  & .display-screen {height:100%;overflow:hidden;background:#008080;border:4px ridge #999;border-radius:4px;display:grid;place-items:center}
+  &[data-desktop-skin=win2000] .display-screen {background:#3a6ea5}
+  &[data-desktop-skin=xp] .display-screen {background:var(--xp-wallpaper) center / cover}
+  &[data-solid] .display-screen {background:var(--solid)}
+  & [data-display=background] .display-screen span {display:none}
+  & [data-display=saver] .display-screen {background:#000;text-align:center;overflow-wrap:anywhere}
+  & [data-display=saver] .display-screen span, & [data-saver-preview] span {
+    color:#ffcd63;font-weight:bold;text-shadow:0 1px #df8616,1px 2px #b34b00,2px 3px #6f3400;
+    animation:sample-rotation 8s linear infinite;
+  }
+  & [data-saver-preview] {background:#000;color:white;padding:0;border:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none}
+  & [data-saver-preview][open] {display:grid;place-items:center;font:bold clamp(20px,5vw,76px) var(--reading-font);text-align:center}
+  & [data-saver-preview] span {max-width:80%;overflow-wrap:anywhere}
+  & [data-display=saver] [data-background-page], & [data-display=background] [data-saver-page] {display:none}
+  & .display-page {padding:18px}
+  & .display-page fieldset {padding:18px;margin:0 auto 16px;max-width:415px;min-width:0;border:2px groove #fff}
+  & .display-page label {display:inline-flex;align-items:center;gap:1em;flex-wrap:wrap}
+  & .display-page input {background:white;color:black;border-radius:0;padding:4px;box-shadow:var(--ie-field,inset 0 0 0 1px #aaa);width:15em;max-width:100%}
+  & .display-page p {margin:12px 0 0;color:#333}
+  & .display-page > button {display:block;margin:auto}
+  & .display-swatches {display:flex;gap:8px;flex-wrap:wrap}
+  & .display-swatches button {width:34px;height:27px;border-radius:0;box-shadow:var(--ie-button,0 0 0 1px #aaa)}
+  & .display-swatches [aria-pressed=true] {outline:2px solid navy;outline-offset:1px}
+}
+#desktop-shell:is([data-ie6],[data-desktop-skin=xp]) {
+  &[data-solid] {background:var(--solid)}
+  &:has([data-panel=appearance]) [data-panel=appearance] > .window-interior {background:var(--face);padding:9px;border:0;box-shadow:none}
+  & .display-tabs {display:flex;align-items:flex-end;padding-inline:3px}
+  & .display-tabs button {padding:3px 11px;border-radius:3px 3px 0 0;background:var(--face);box-shadow:inset 1px 1px white,inset -1px 0 #666;border:0}
+  & .display-tabs [aria-pressed=true] {padding:5px 12px;position:relative;margin:0 -2px -1px}
+  & [data-display] :is(.skin-panel,.display-page) {background:var(--face);box-shadow:var(--ie-button,inset 0 0 0 1px #9c9c9c);font:12px var(--ui-font)}
+  & [data-display] .skin-panel {padding:16px}
+  & .skin-panel :is(h2,p) {font:inherit;color:black}
+  & .skin-panel h2 {font-weight:bold}
+  & .skin-choice {border-radius:0;box-shadow:none;background:none;border-color:transparent;color:#111}
+  & .skin-choice[aria-pressed=true] {background:var(--ie-active,#316ac5);color:white}
+  & .skin-choice:hover {border-color:#666}
+  & .skin-choice :is(strong,small) {font:12px var(--ui-font);color:inherit}
+  & [data-display]:not([data-display=themes]) .skin-panel {display:none}
+  & [data-display]:not([data-display=themes]) .display-page {display:block}
+}
+#desktop-shell[data-desktop-skin=xp] {
+  & [data-display] :is(.skin-panel,.display-page) {background:linear-gradient(#fff,#f4f3ee)}
+  & .display-tabs button {background:linear-gradient(white,#ddd);box-shadow:none;border:1px solid #999;border-bottom:0}
+  & .display-tabs [aria-pressed=true] {border-top:3px solid orange;background:white}
+}
+#desktop-shell[data-ie6] {
+  & .desktop-search,& .native-button {padding:6px 13px;font:12px var(--ui-font)}
+  & .skin-check {display:none}
+  & .display-page button.native-button {padding:5px 12px}
+}
+@keyframes sample-rotation {
+  from {transform:perspective(600px) rotateY(0deg)}
+  to {transform:perspective(600px) rotateY(360deg)}
+}
+@media(prefers-reduced-motion: reduce) {
+  #desktop-shell [data-display=saver] .display-screen span,#desktop-shell [data-saver-preview] span {animation:none}
+}
+@media(max-width:560px) {
+  #desktop-shell .pc-media {gap:3px;}
+  #desktop-shell .pc-media a {min-width:124px;padding:2px;gap:4px}
+  #desktop-shell:is([data-ie6],[data-desktop-skin=xp]) [data-display] .skin-panel {padding:10px}
+  #desktop-shell:is([data-ie6],[data-desktop-skin=xp]) .display-tabs button {padding-inline:8px}
+  #desktop-shell .display-page {padding:8px}
+  #desktop-shell .skin-panel .skin-choice small {font:11px var(--reading-font)}
+}
+
+#desktop-shell :is(.explorer-menu,.pc-description) {display:none}
+#desktop-shell .pc-actions :is(.pc-home,.pc-search) {display:none}
+#desktop-shell:is([data-ie6],[data-desktop-skin=xp]) {
+  & [data-panel=computer] .explorer-menu {
+    display:flex;align-items:center;position:relative;flex-shrink:0;background:var(--face);
+    border-block:1px solid #fff;box-shadow:0 -1px #999;min-height:24px;margin-top:1px;
+    & summary {list-style:none;padding:2px 7px;white-space:nowrap;cursor:default}
+    & summary::-webkit-details-marker {display:none}
+    & details {position:relative}
+    & summary:hover {box-shadow:var(--ie-raised,inset 0 0 1px #666)}
+    & details[open] summary {box-shadow:var(--ie-sunken);background:#0001}
+    & details div {
+      position:absolute;left:0;top:100%;z-index:3;padding:3px;min-width:136px;background:var(--menu-bg);box-shadow:var(--ie-button,2px 2px 5px #0004)
+    }
+    & details :is(button,a) {display:block;padding:4px 12px;width:100%;text-align:left;border:0;border-radius:0;text-decoration:none;color:#111}
+    & details :is(button,a):hover {background:var(--ie-active,#316ac5);color:white}
+    & hr {border:0;border-top:2px groove white;margin:2px}
+    & > span {margin-left:auto;width:38px;height:22px;display:grid;place-items:center;background:white;}
+  }
+  & [data-panel=computer] .navigation-bar {height:30px;padding:2px 4px;gap:3px}
+  & [data-panel=computer] :is(.back-button,.forward-button) {width:23px;height:23px;line-height:18px}
+  & .computer-list {display:flex;flex-direction:column;padding:10px 15px}
+  & .pc-actions :is(.pc-home,.pc-search) {display:flex}
+  & .pc-actions :is(.pc-search,.pc-home)::before {
+    content:'';width:16px;height:16px;display:block;background:var(--ie-icons) -80px 0 / 224px 16px
+  }
+  & .pc-actions .pc-home::before {background-position:0;transform:rotate(90deg)}
+  & .pc-actions button {min-height:23px;white-space:nowrap}
+  & .pc-actions button:hover {box-shadow:var(--ie-raised,inset 0 0 0 1px #75a5cf);border-color:transparent}
+  & .computer-pane aside {font:12px/1.5 var(--ui-font)}
+  & .computer-pane aside button {text-align:left}
+  & .computer-list .pc-items {min-height:0}
+  &[data-pc-view=list] .computer-list {
+    display:flex;flex-direction:column;align-items:stretch;
+    & h3 {display:none}
+    & :is(.disk-row,.pc-items,.pc-media) {display:contents}
+    & :is(.disk-row,.pc-items,.pc-media) > :is(a,button) {
+      grid-column:auto;display:flex;flex-direction:row;justify-content:start;align-items:center;width:100%;min-height:36px;gap:8px;padding:4px;text-align:left;
+    }
+    & :is(.cd-icon,.disk-icon,.windows-era-icon,svg:not(.vista-icon,.mac-desktop-icon)) {width:20px;height:20px;margin:0}
+    & [data-free],& small {display:none}
+  }
+}
+#desktop-shell[data-ie6] {
+  & [data-panel=computer] .explorer-menu > span {background:black}
+  & [data-panel=computer] .pc-actions {padding:1px 3px;border-bottom:2px groove white;gap:3px;min-height:26px}
+  & [data-panel=computer] .pc-actions button:not(:hover) { & svg, & i, &::before {filter:grayscale(1)} }
+  & .computer-pane {min-height:266px}
+  & .computer-pane aside {display:flex;flex-direction:column;padding:14px 10px;flex:0 0 166px;gap:3px;overflow-wrap:anywhere}
+  & .computer-pane aside button {color:navy;text-decoration:underline;padding:0 4px}
+  & .computer-pane aside summary {font-weight:bold;color:#111;cursor:pointer;margin-top:4px}
+  & .computer-pane aside button {display:block}
+  & .pc-description {display:block;}
+  & .pc-description h2 {font:bold 18px/1.6 var(--reading-font);margin:4px 0 13px;border-bottom:2px solid #4a8ed2}
+  & .pc-description p {min-height:45px;margin:0 0 14px}
+  &:not([data-pc-view=list]) .computer-list {
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(95px,1fr));align-content:start;padding:8px;
+    & h3,& .disk-row [data-system],& .pc-media small,& [data-free] {display:none}
+    & :is(.disk-row,.pc-items,.pc-media) {display:contents}
+    & :is(.disk-row,.pc-media,.pc-items) > :is(a,button):not([data-system]) {
+      grid-row:auto;min-width:0;min-height:80px;width:100%;padding:4px;display:flex;
+      flex-direction:column;justify-content:start;text-align:center;align-items:center;gap:6px;color:#000;border-radius:0;
+      &:hover {color:white;background:var(--ie-active)}
+    }
+    & .disk-row b {white-space:nowrap}
+    & .pc-media a:first-child {order:-1}
+    & .cd-icon {width:32px;height:32px;box-shadow:1px 1px #333}
+    & .disk-icon {margin-top:13px}
+  }
+  &[data-desktop-skin=win98] .computer-pane aside {
+    background:linear-gradient(138deg,#82bceb 0,#e2f4ff77 23%,white 41%);
+    & h2 {font-size:22px;border:0;padding-bottom:6px;background:linear-gradient(90deg,red,orange,green,#07f) bottom / 100% 1px no-repeat}
+  }
+  &[data-desktop-skin=win2000] .computer-pane aside {
+    background:linear-gradient(125deg,#e6f3ff,#fff 43%) top/100% 80px no-repeat;
+    & .pc-description p {background:#ffffdd; padding:4px;border:1px solid #dedec3}
+  }
+}
+#desktop-shell[data-desktop-skin=xp] {
+  & [data-panel=computer] .pc-actions {background:var(--face);border-bottom:1px solid #aaa;padding:2px 4px}
+  & .computer-pane aside {padding:11px;gap:0;width:194px}
+  & .computer-pane aside button {width:100%;background:#d6dff7;color:#1641a5;border:0;border-radius:0;padding:6px 10px}
+  & .computer-pane aside summary {background:linear-gradient(90deg,#fff,#bcccf5);color:#173b9b;padding:5px 9px;border-radius:4px 4px 0 0;border:1px solid #fff}
+  & .computer-pane aside details + details {margin-top:15px}
+  & .computer-pane aside summary {list-style:none;cursor:pointer;font-weight:bold}
+  & .computer-pane aside summary::-webkit-details-marker {display:none}
+  & .computer-pane aside details:not([open]) summary::after {transform:rotate(180deg)}
+  & .computer-pane aside summary::after {content:'⌃';float:right;color:#2164c4;border-radius:50%;background:white;box-shadow:1px 1px 2px #7192bf;width:17px;text-align:center}
+  & .computer-list h3 {color:#111;font:bold 12px var(--ui-font);padding:3px 0 5px 6px;background:linear-gradient(90deg,#91a8db,transparent 75%) bottom / 100% 1px no-repeat}
+  & .computer-list h3::after {display:none}
+  & .computer-list .pc-items,& .computer-list h3:last-of-type {order:-1}
+  & .computer-list .pc-items {padding:6px 0;flex-wrap:wrap}
+  & .computer-list .pc-items :is(button,a) {min-height:52px;width:auto;flex-direction:row}
+  & .computer-list .pc-items .windows-era-icon {width:40px;height:40px}
+  & .computer-list .disk-row {margin-bottom:12px}
+}
+@media (max-width:600px){
+  #desktop-shell:is([data-ie6],[data-desktop-skin=xp]) [data-panel=computer] .explorer-menu {
+    & summary {padding:4px}
+    & > span {display:none}
+    & details:nth-last-of-type(-n+2) div {left:auto;right:0}
+  }
+  #desktop-shell:is([data-ie6],[data-desktop-skin=xp]) [data-panel=computer] .pc-actions button {padding-inline:3px}
+  #desktop-shell:is([data-ie6],[data-desktop-skin=xp]) [data-panel=computer] .pc-actions :is(.pc-home,.pc-search) {display:none}
+}

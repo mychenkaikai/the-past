@@ -1,4 +1,5 @@
 import { Howl } from 'howler';
+import { readLocal, writeLocal } from './desktop-profiles';
 
 export function initMusicPlayer(rootElement: Element) {
   const container = rootElement as HTMLElement;
@@ -27,7 +28,7 @@ export function initMusicPlayer(rootElement: Element) {
   let isMinimized = false;
 
   // 加载保存的音量
-  const savedVolume = localStorage.getItem('bgm_volume');
+  const savedVolume = readLocal('bgm_volume');
   const initialVolume = savedVolume ? parseFloat(savedVolume) : 0.5;
   volumeSlider.value = (initialVolume * 100).toString();
 
@@ -86,7 +87,7 @@ export function initMusicPlayer(rootElement: Element) {
     sound = new Howl({
       src: [track.src],
       html5: true,
-      volume: initialVolume,
+      volume: volumeSlider.valueAsNumber / 100,
       onplay: () => {
         playBtn.style.display = 'none';
         pauseBtn.style.display = 'inline-block';
@@ -176,7 +177,7 @@ export function initMusicPlayer(rootElement: Element) {
     if (sound) {
       sound.volume(value);
     }
-    localStorage.setItem('bgm_volume', value.toString());
+    writeLocal('bgm_volume', value.toString());
   });
 
   // 进度条控制
